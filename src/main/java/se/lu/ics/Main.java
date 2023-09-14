@@ -31,6 +31,8 @@ public class Main {
             + "encrypt=true;" // Required for JDBC driver v10.2
             + "trustServerCertificate=true;"; // Required for JDBC driver v10.2
 
+            System.out.println(connectionURL);
+
             String query = "SELECT *" 
             + "FROM PRODUCT";
 
