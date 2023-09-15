@@ -25,7 +25,7 @@ public class Main {
             String connectionURL = "jdbc:sqlserver://"
             + databaseServerName + ":"
             + databaseServerPort + ";"
-            + "database=" + databaseName + ";"
+            + "database=" + databaseName + ";" 
             + "user=" + databaseUserName + ";"
             + "password=" + databaseUserPassword + ";"
             + "encrypt=true;" // Required for JDBC driver v10.2
@@ -56,6 +56,7 @@ public class Main {
             connection.close();
 
         } catch (Exception e) {
+            e.printStackTrace();
             System.out.println("Could not load properties file");
             System.exit(1);
 
