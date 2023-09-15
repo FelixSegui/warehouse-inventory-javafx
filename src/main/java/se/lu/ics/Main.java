@@ -33,21 +33,24 @@ public class Main {
 
             System.out.println(connectionURL);
 
-            String query = "SELECT *" 
-            + "FROM PRODUCT";
 
+
+            String query = "SELECT * " 
+            + "FROM Product";
+
+      
             Connection connection = DriverManager.getConnection(connectionURL);
 
             PreparedStatement preparedStatement = connection.prepareStatement(query);
 
             ResultSet resultSet = preparedStatement.executeQuery();
 
-            while ( resultSet.next()) {
-                System.out.println("product name: " + resultSet.getString("ProductName"));
-                System.out.println("product ID:  " + resultSet.getString("ProductID"));
+            while (resultSet.next()) {
+                System.out.println("productName: " + resultSet.getString("ProductName"));
+                System.out.println("productID:  " + resultSet.getString("ProductID"));
                 
             }
-            
+      
             resultSet.close();           
             preparedStatement.close();
             connection.close();
