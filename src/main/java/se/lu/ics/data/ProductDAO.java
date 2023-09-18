@@ -11,16 +11,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class ProductDAO {
-
-    private static ObservableList<Product> productList = FXCollections.observableArrayList();
-
     private Connection connection;
-
-
-
-    public ProductDAO(Connection connection) {
+  
+       public ProductDAO(Connection connection) {
         this.connection = connection;
     }
+  
+    private static ObservableList<Product> productList = FXCollections.observableArrayList();
+
 
     // Create new product
 public void createProduct(Product product) throws SQLException {
@@ -97,7 +95,7 @@ public void deleteProduct(String productId) throws SQLException {
     }
 }
 
-
+// list for products by a certain category
 public List<Product> getProductsByCategory(String productCategory) throws SQLException {
     String sql = "SELECT * FROM products WHERE productCategory = ?";
     List<Product> productsByCategory = new ArrayList<>();
@@ -116,7 +114,56 @@ public List<Product> getProductsByCategory(String productCategory) throws SQLExc
     return productsByCategory;
 }
 
+   // calcualate total products
+   public int getTotalProductCount() throws SQLException {
+    String sql = "SELECT COUNT(*) AS total FROM products";
+    try (Statement statement = connection.createStatement();
+         ResultSet resultSet = statement.executeQuery(sql)) {
+        if (resultSet.next()) {
+            return resultSet.getInt("total");
+        }
+        return 0;
+    }
+}
 
+   // list of products from a certain supplier
+   public List<Product> getProductsBySupplier(String supplierId) throws SQLException {
+    List<Product> products = new ArrayList<>();
+    String sql = "SELECT * FROM products WHERE supplierId = ?";
+    try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        statement.setString(1, supplierId);
+        try (ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                Product product = mapResultSetToProduct(resultSet);
+                products.add(product);
+            }
+        }
+    }
+    return products;
+}
+
+    // to get products below 50
+    public List<Product> getProductsBelowStockThreshold() throws SQLException {
+        List<Product> products = new ArrayList<>();
+        String sql = "SELECT * FROM products WHERE stock < 50";
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(sql)) {
+            while (resultSet.next()) {
+                Product product = mapResultSetToProduct(resultSet);
+                products.add(product);
+            }
+        }
+        return products;
+    }
+    // helpmethod
+    private Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
+        String productId = resultSet.getString("productId");
+        String productName = resultSet.getString("productName");
+        String productCategory = resultSet.getString("productCategory");
+        int stock = resultSet.getInt("stock");
+        // create and return product object 
+        return new Product(productId, productName, productCategory, stock);
+    }
 
     public ObservableList<Product> getProductList() {
         return productList;
