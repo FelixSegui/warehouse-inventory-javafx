@@ -6,15 +6,17 @@
 <?import javafx.scene.text.Text?>
        
    
-<Anchorpane xmlns = "http: //javafx.com/fxml"
+<AnchorPane xmlns = "http://javafx.com/fxml"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller= "src/main/java/se/lu/ics/controllers/WareHouseController.java"
-            prefleight="400.0" prefwidth="600.0">
+            fx:controller= "src/main/java/se/lu/ics/controllers/WareHouseController"
+            prefHeight="400.0" prefWidth="600.0">
 
-<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+</AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+         <children>
+                  <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
+               </children>     
+</AnchorPane>
                <children>
                   <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
-               </children></AnchorPane>
-               <children>
-                  <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
-               </children></AnchorPane>
+          </children>
+</AnchorPane>

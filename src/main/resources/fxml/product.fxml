@@ -6,10 +6,10 @@
 <?import javafx.scene.text.Text?>
        
    
-<Anchorpane xmlns = "http: //javafx.com/fxml"
+<AnchorPane xmlns = "http://javafx.com/fxml"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller= "src/main/java/se/lu/ics/controllers/ProductController.java"
-            prefleight="400.0" prefwidth="600.0">
+            fx:controller= "src/main/java/se/lu/ics/controllers/ProductController"
+            prefHeight="400.0" prefWidth="600.0">
 
               <minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
