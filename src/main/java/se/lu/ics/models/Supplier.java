@@ -1,5 +1,8 @@
 package se.lu.ics.models;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public class Supplier {
    
     private String supplierId;
