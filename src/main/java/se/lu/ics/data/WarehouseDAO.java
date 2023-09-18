@@ -1,6 +1,7 @@
 package se.lu.ics.data;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,8 +15,6 @@ public class WarehouseDAO {
 
     private static ObservableList<Warehouse> warehouseList = FXCollections.observableArrayList();
 
-
-    
     private Connection connection;
 
     public WarehouseDAO(Connection connection) {
@@ -23,16 +22,28 @@ public class WarehouseDAO {
     }
 
     // Create Warehouse
-    public void createWarehouse(Warehouse warehouse) throws SQLException {
-        String sql = "INSERT INTO warehouses (warehouseId, warehouseName, maxCapacity) VALUES (?, ?, ?)";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, warehouse.getWarehouseId());
-            statement.setString(2, warehouse.getWarehouseName());
-            statement.setInt(3, warehouse.getMaxCapacity());
-            statement.executeUpdate();
+    public static void createWarehouse(String warehouseId, String warehouseName, int warehouseMaxCapacity) {
+        String query = "INSERT INTO Employee (EmpId, EmpName, EmpSalary) VALUES ('" + warehouseId + "', '"
+                + warehouseName + "', " + warehouseMaxCapacity + ")";
+
+        try (Connection connection = DriverManager.getConnection()) {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, warehouseId);
+            statement.setString(2, warehouseName);
+            statement.setInt(3, warehouseMaxCapacity);
+            int rowsInserted = statement.executeUpdate();
+
+            if (rowsInserted > 0) {
+                Warehouse warehouse = new Warehouse(warehouseId, warehouseName, warehouseMaxCapacity);
+                warehouseList.add(warehouse);
+            }
+        } catch (SQLException e) {
+
+            // TODO: Error handling
+            e.printStackTrace();
         }
     }
-  
+
     // Fetch Warehouse by id ------Behövs ej, right??
     public Warehouse getWarehouseById(String warehouseId) throws SQLException {
         String sql = "SELECT * FROM warehouses WHERE warehouseId = ?";
@@ -52,7 +63,7 @@ public class WarehouseDAO {
         String sql = "SELECT * FROM warehouses";
         List<Warehouse> warehouses = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+                ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 warehouses.add(mapResultSetToWarehouse(resultSet));
             }
@@ -60,38 +71,33 @@ public class WarehouseDAO {
         return warehouses;
     }
 
-    // Retrieve information on warehouses that store every type of product. 
+    // Retrieve information on warehouses that store every type of product.
     public List<Warehouse> getWarehousesStoringEveryProduct() throws SQLException {
-    String sql = "SELECT w.* FROM warehouses w JOIN products p " +
-                 "LEFT JOIN warehouse_products wp ON p.productId = wp.productId AND w.warehouseId = wp.warehouseId " +
-                 "GROUP BY w.warehouseId " +
-                 "HAVING COUNT(DISTINCT p.productId) = (SELECT COUNT(*) FROM products)";
-    
-    List<Warehouse> warehouses = new ArrayList<>();
-    
-    try (PreparedStatement statement = connection.prepareStatement(sql);
-         ResultSet resultSet = statement.executeQuery()) {
-        while (resultSet.next()) {
-            warehouses.add(mapResultSetToWarehouse(resultSet));
+        String sql = "SELECT w.* FROM warehouses w JOIN products p " +
+                "LEFT JOIN warehouse_products wp ON p.productId = wp.productId AND w.warehouseId = wp.warehouseId " +
+                "GROUP BY w.warehouseId " +
+                "HAVING COUNT(DISTINCT p.productId) = (SELECT COUNT(*) FROM products)";
+
+        List<Warehouse> warehouses = new ArrayList<>();
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                warehouses.add(mapResultSetToWarehouse(resultSet));
+            }
         }
+
+        return warehouses;
     }
-    
-    return warehouses;
-}
-
-
-
-
-
 
     // Övriga metoder för att uppdatera eller radera Warehouses kan läggas till här
 
-    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt ----------vet ej om denna kommer behövas.
+    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt ----------vet ej om
+    // denna kommer behövas.
     private Warehouse mapResultSetToWarehouse(ResultSet resultSet) throws SQLException {
         Warehouse warehouse = new Warehouse(
-            resultSet.getString("warehouseId"),
-            resultSet.getString("warehouseName")
-        );
+                resultSet.getString("warehouseId"),
+                resultSet.getString("warehouseName"));
         warehouse.setMaxCapacity(resultSet.getInt("maxCapacity"));
         return warehouse;
     }
@@ -99,6 +105,8 @@ public class WarehouseDAO {
     public static ObservableList<Warehouse> getWarehouseList() {
         return warehouseList;
     }
-    //om vi inte ska ha denna som static måste vi skapa en instans av WarehouseDAO i WareHouseController
-    //och sedan skriva WarehouseDAO.getWarehouseList() i warehouseTable.setItems(WarehouseDAO.getWarehouseList());
+    // om vi inte ska ha denna som static måste vi skapa en instans av WarehouseDAO
+    // i WareHouseController
+    // och sedan skriva WarehouseDAO.getWarehouseList() i
+    // warehouseTable.setItems(WarehouseDAO.getWarehouseList());
 }
