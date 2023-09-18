@@ -35,7 +35,4 @@ public class Product {
     public void setProductName(String name) {
         this.productName = name;
     }
-
-    
-
 }
