@@ -14,6 +14,11 @@ public class WarehouseDAO {
 
     private static ObservableList<Warehouse> warehouseList = FXCollections.observableArrayList();
 
+    
+    public static ObservableList<Warehouse> getWarehouseList() {
+        return warehouseList;
+    }
+
     private Connection connection;
 
     public WarehouseDAO(Connection connection) {
