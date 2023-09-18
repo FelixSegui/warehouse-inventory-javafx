@@ -6,6 +6,14 @@
 <AnchorPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="se.lu.ics.controllers.ProductController">
 
+
+
+ <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+
+                <children>
+                  <Text layoutX="173.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PRODUCT ANCHOR PANE" wrappingWidth="253.17626953125" />
+               </children></AnchorPane>
+
     <!-- Other UI elements for the main layout -->
 
     <fx:include source="TabPaneLayout.fxml"/>
