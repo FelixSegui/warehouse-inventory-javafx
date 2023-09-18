@@ -9,30 +9,17 @@
   <tabs>
     <Tab text="Product">
       <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <Text layoutX="275.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PRODUCT" />
-               </children></AnchorPane>
-      </content>
+      <fx:include source="product.fxml"/>
+      </content> 
     </Tab>
     <Tab text="Warehouse">
       <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
-               </children></AnchorPane>
+        <fx:include source="warehouse.fxml"/>
       </content>
     </Tab>
       <Tab text="Supplier">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <AnchorPane layoutX="2.0" layoutY="40.0" prefHeight="328.0" prefWidth="600.0">
-                     <children>
-                        <Text layoutX="278.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" />
-                     </children></AnchorPane>
-               </children>
-            </AnchorPane>
+        <fx:include source="supplier.fxml"/>
         </content>
       </Tab>
   </tabs>
