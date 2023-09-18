@@ -14,11 +14,8 @@ public class WarehouseDAO {
 
     private static ObservableList<Warehouse> warehouseList = FXCollections.observableArrayList();
 
-    
-    public static ObservableList<Warehouse> getWarehouseList() {
-        return warehouseList;
-    }
 
+    
     private Connection connection;
 
     public WarehouseDAO(Connection connection) {
@@ -99,7 +96,9 @@ public class WarehouseDAO {
         return warehouse;
     }
 
-    public ObservableList<Warehouse> getWarehouseList() {
+    public static ObservableList<Warehouse> getWarehouseList() {
         return warehouseList;
     }
+    //om vi inte ska ha denna som static måste vi skapa en instans av WarehouseDAO i WareHouseController
+    //och sedan skriva WarehouseDAO.getWarehouseList() i warehouseTable.setItems(WarehouseDAO.getWarehouseList());
 }
