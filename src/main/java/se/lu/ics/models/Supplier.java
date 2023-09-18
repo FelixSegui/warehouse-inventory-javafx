@@ -2,37 +2,24 @@ package se.lu.ics.models;
 
 public class Supplier {
    
-    private String productId;
-    private String productName;
-    private String productCategory;
+    private String supplierId;
+    private String supplierName;
+   
 
-    public Supplier(String productId, String productName, String productCategory) {
-        this.productId = productId;
-        this.productName = productName;
-        this.productCategory = productCategory;
+   public Supplier(String supplierId, String supplierName) {
+       this.supplierId = supplierId;
+       this.supplierName = supplierName;
+   }    
+   public String getSupplierId() {
+       return supplierId;
+   }
+   public void setSupplierId(String supplierId) {
+       this.supplierId = supplierId;
+   }
+    public String getSupplierName() {
+         return supplierName;
     }
-
-    public String getProductId() {
-        return productId;
-    }
-
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
-
-    public String getProductName() {
-        return productName;
-    }
-
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
-
-    public String getProductCategory() {
-        return productCategory;
-    }
-
-    public void setProductCategory(String productCategory) {
-        this.productCategory = productCategory;
+    public void setSupplierName(String supplierName) {
+         this.supplierName = supplierName;
     }
 }
