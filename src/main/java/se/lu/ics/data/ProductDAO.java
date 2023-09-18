@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import se.lu.ics.models.Product;
@@ -155,15 +156,33 @@ public List<Product> getProductsByCategory(String productCategory) throws SQLExc
         }
         return products;
     }
-    // helpmethod
-    private Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
-        String productId = resultSet.getString("productId");
-        String productName = resultSet.getString("productName");
-        String productCategory = resultSet.getString("productCategory");
-        int stock = resultSet.getInt("stock");
-        // create and return product object 
-        return new Product(productId, productName, productCategory, stock);
+
+    // list of all products in a certain warehouse
+    public List<Product> getProductsByWarehouse(String warehouseId) throws SQLException {
+        List<Product> products = new ArrayList<>();
+        String sql = "SELECT p.* FROM products p JOIN warehouses_products wp ON p.productId = wp.productId WHERE wp.warehouseId = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, warehouseId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    Product product = mapResultSetToProduct(resultSet);
+                    products.add(product);
+                }
+            }
+        }
+        return products;
     }
+
+
+        // Hjälpmetod för att mappa ResultSet till Product-objekt
+        private Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
+            String productId = resultSet.getString("productId");
+            String productName = resultSet.getString("productName");
+            String productCategory = resultSet.getString("productCategory");
+            int stock = resultSet.getInt("stock");
+            // Skapa och returnera ett Product-objekt
+            return new Product(productId, productName, productCategory, stock);
+        }
 
     public ObservableList<Product> getProductList() {
         return productList;
