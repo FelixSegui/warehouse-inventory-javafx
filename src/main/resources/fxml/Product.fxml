@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.fxml.FXMLLoader?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="se.lu.ics.controllers.ProductController">
+
+    <!-- Other UI elements for the main layout -->
+
+    <fx:include source="TabPaneLayout.fxml"/>
+
+    <!-- Other UI elements for the main layout -->
+
+</AnchorPane>
