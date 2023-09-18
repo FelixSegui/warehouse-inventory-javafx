@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Text?>
+       
+   
+<Anchorpane xmlns = "http: //javafx.com/fxml"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller= "src/main/java/se/lu/ics/controllers/ProductController.java"
+            prefleight="400.0" prefwidth="600.0">
+
+              <minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
+               </children>
+          </AnchorPane>
