@@ -3,12 +3,12 @@ package se.lu.ics.models;
 public class Warehouse {
     private String warehouseId;
     private String warehouseName;
-    private int MaxCapacitty;
+    private int MaxCapacity;
 
     public Warehouse(String warehouseId, String warehouseName, int MaxCapacitty) {
         this.warehouseId = warehouseId;
         this.warehouseName = warehouseName;
-        this.MaxCapacitty = MaxCapacitty;
+        this.MaxCapacity = MaxCapacitty;
     }
     public String getWarehouseId() {
         return warehouseId;
@@ -16,8 +16,8 @@ public class Warehouse {
     public String getWarehouseName() {
         return warehouseName;
     }
-    public int getMaxCapacitty() {
-        return MaxCapacitty;
+    public int getMaxCapacity() {
+        return MaxCapacity;
     }
     public void setWarehouseId(String warehouseId) {
         this.warehouseId = warehouseId;
@@ -26,7 +26,7 @@ public class Warehouse {
         this.warehouseName = warehouseName;
     }
     public void setMaxCapacitty(int MaxCapacitty) {
-        this.MaxCapacitty = MaxCapacitty;
+        this.MaxCapacity = MaxCapacitty;
     }
 
 
