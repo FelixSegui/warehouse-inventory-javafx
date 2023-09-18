@@ -84,7 +84,7 @@ public class WarehouseDAO {
 
     // Övriga metoder för att uppdatera eller radera Warehouses kan läggas till här
 
-    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt ----------vet ej om denna kommer behövas
+    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt ----------vet ej om denna kommer behövas.
     private Warehouse mapResultSetToWarehouse(ResultSet resultSet) throws SQLException {
         Warehouse warehouse = new Warehouse(
             resultSet.getString("warehouseId"),
