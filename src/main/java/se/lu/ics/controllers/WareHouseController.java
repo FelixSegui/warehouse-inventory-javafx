@@ -1,5 +1,7 @@
 package se.lu.ics.controllers;
 
+import java.util.List;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -45,9 +47,22 @@ public class WareHouseController {
     
     // Ladda lagerdata från databasen och visa den i tabellen
     private void loadWarehouseData() {
-        // Använd WarehouseDAO för att hämta lagerdata
-        // Fyll tabellen med data
+    try {
+        // Fetch warehouse data from the database using WarehouseDAO
+        List<Warehouse> warehouseList = WarehouseDAO.getWarehouseList();
+        
+        // Clear any existing items in the TableView
+        warehouseTable.getItems().clear();
+        
+        // Add the fetched data to the TableView
+        warehouseTable.getItems().addAll(warehouseList);
+    } catch (Exception e) {
+        // Handle any exceptions that might occur during data loading
+        e.printStackTrace();
+        // You can also show an error message to the user if necessary.
     }
+}
+
     
     // Hantera händelser (t.ex. knapptryckningar)
     @FXML

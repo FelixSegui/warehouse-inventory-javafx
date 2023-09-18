@@ -1,13 +1,32 @@
 package se.lu.ics;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Properties;
 
-public class Main {
+import javafx.application.Application;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class Main extends Application{
+
+    @Override
+
+    public void start(Stage stage) throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Main.fxml"));
+        Scene scene = new Scene(loader.load());
+        stage.setScene(scene);
+        stage.show();
+        
+
+
+    }
     public static void main(String[] args) {
 
         Properties connectionProperties = new Properties();
