@@ -9,12 +9,18 @@
   <tabs>
     <Tab text="Product">
       <content>
-      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <Text layoutX="269.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
-               </children>
-          </AnchorPane>
+        <fx:include source="product.fxml"/>
       </content> 
+    </Tab>
+    <Tab text="Supplier">
+      <content>
+        <fx:include source="supplier.fxml"/>
+      </content>
+    </Tab>
+    <Tab text="Warehouse">
+      <content>
+        <fx:include source="warehouse.fxml"/>
+      </content>
     </Tab>
   </tabs>
 </TabPane>
