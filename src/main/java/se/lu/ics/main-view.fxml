@@ -72,6 +72,27 @@
     </Tab>
       <Tab text="Supplier">
         <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <Pane layoutX="14.0" layoutY="14.0" prefHeight="91.0" prefWidth="272.0">
+                     <children>
+                        <Text layoutX="84.0" layoutY="20.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New supplier" />
+                        <TextField fx:id="supplierTextFieldName" layoutX="83.0" layoutY="32.0" />
+                        <Text layoutX="14.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name" />
+                        <Button fx:id="supplierButtonCreate" layoutX="190.0" layoutY="62.0" mnemonicParsing="false" text="Create" />
+                     </children>
+                  </Pane>
+                  <TableView fx:id="supplierTableview" layoutX="15.0" layoutY="122.0" prefHeight="200.0" prefWidth="561.0">
+                    <columns>
+                      <TableColumn prefWidth="75.0" text="C1" />
+                      <TableColumn prefWidth="75.0" text="C2" />
+                    </columns>
+                  </TableView>
+               </children></AnchorPane>
+        </content>
+      </Tab>
+      <Tab text="Metadata">
+        <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
         </content>
       </Tab>
