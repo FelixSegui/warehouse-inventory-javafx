@@ -8,23 +8,22 @@ public class Product {
     private String productId;
     private String productName;
     private String productCategory;
-    private int stock;
 
-    public Product(String productId, String productName, String productCategory, int stock) {
+
+    public Product(String productId, String productName, String productCategory) {
         this.productId = productId;
         this.productName = productName;
         this.productCategory = productCategory;
-        this.stock = stock;
     }
      // Metod för att mappa ResultSet till Product-objekt
     public static Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
         String productId = resultSet.getString("productId");
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
-        int stock = resultSet.getInt("stock");
+
 
         // Skapa ett nytt Product-objekt med hämtad information
-        Product product = new Product(productId, productName, productCategory, stock);
+        Product product = new Product(productId, productName, productCategory);
 
         return product;
     }
@@ -51,14 +50,6 @@ public class Product {
 
     public void setProductName(String name) {
         this.productName = name;
-    }
-
-   public int getStock() {
-        return stock;
-    }
-
-    public void setStock(int stock) {
-        this.stock = stock;
     }
 
 
