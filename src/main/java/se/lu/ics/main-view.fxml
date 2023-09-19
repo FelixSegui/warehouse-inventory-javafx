@@ -25,7 +25,7 @@
                         <Text layoutX="12.0" layoutY="77.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category" />
                         <ComboBox fx:id="productComboBoxCategory" layoutX="69.0" layoutY="64.0" prefHeight="26.0" prefWidth="159.0" />
                         <Button fx:id="productButtonCreate" layoutX="174.0" layoutY="127.0" mnemonicParsing="false" text="Create" />
-                        <ComboBox layoutX="69.0" layoutY="96.0" prefHeight="26.0" prefWidth="159.0" />
+                        <ComboBox fx:id="productComboBoxSupplier" layoutX="69.0" layoutY="96.0" prefHeight="26.0" prefWidth="159.0" />
                         <Text layoutX="13.0" layoutY="112.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" />
                      </children>
                   </Pane>
@@ -48,7 +48,7 @@
                         <Text layoutX="84.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Warehouse" />
                         <Text layoutX="14.0" layoutY="58.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name" />
                         <TextField fx:id="warehouseTextfieldName" layoutX="60.0" layoutY="41.0" />
-                        <Button fx:id="wareHouseButtonCreate" layoutX="165.0" layoutY="74.0" mnemonicParsing="false" text="Create" />
+                        <Button fx:id="warehouseButtonCreate" layoutX="165.0" layoutY="74.0" mnemonicParsing="false" text="Create" />
                      </children>
                   </Pane>
                   <TableView fx:id="warehouseTableview" layoutX="25.0" layoutY="127.0" prefHeight="200.0" prefWidth="551.0">
@@ -57,12 +57,14 @@
                       <TableColumn prefWidth="75.0" text="C2" />
                     </columns>
                   </TableView>
-                  <Pane layoutX="347.0" layoutY="17.0" prefHeight="108.0" prefWidth="239.0">
+                  <Pane layoutX="290.0" layoutY="17.0" prefHeight="108.0" prefWidth="296.0">
                      <children>
                         <Text layoutX="86.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add product" />
-                        <ComboBox fx:id="warehouse" layoutX="11.0" layoutY="28.0" prefWidth="150.0" />
-                        <ComboBox layoutX="11.0" layoutY="62.0" prefWidth="150.0" />
-                        <Button layoutX="170.0" layoutY="69.0" mnemonicParsing="false" text="Create" />
+                        <ComboBox fx:id="warehouseComboBoxProductName" layoutX="73.0" layoutY="28.0" prefWidth="150.0" />
+                        <ComboBox fx:id="warehouseComboBoxProductWarehouse" layoutX="73.0" layoutY="62.0" prefWidth="150.0" />
+                        <Button fx:id="warehouseButtonAdd" layoutX="242.0" layoutY="71.0" mnemonicParsing="false" text="Add" />
+                        <Text layoutX="4.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
+                        <Text layoutX="4.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
                      </children>
                   </Pane>
                </children></AnchorPane>
