@@ -7,7 +7,27 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Properties;
 
-public class Main {
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        // Load the FXML file
+        Parent root = FXMLLoader.load(getClass().getResource("main-view.fxml"));
+
+        Scene scene = new Scene(root);
+
+        primaryStage.setScene(scene);
+
+        primaryStage.show();
+
+    }
+
     public static void main(String[] args) {
 
         Properties connectionProperties = new Properties();
@@ -23,22 +43,19 @@ public class Main {
             String databaseUserPassword = (String) connectionProperties.get("database.user.password");
 
             String connectionURL = "jdbc:sqlserver://"
-            + databaseServerName + ":"
-            + databaseServerPort + ";"
-            + "database=" + databaseName + ";" 
-            + "user=" + databaseUserName + ";"
-            + "password=" + databaseUserPassword + ";"
-            + "encrypt=true;" // Required for JDBC driver v10.2
-            + "trustServerCertificate=true;"; // Required for JDBC driver v10.2
+                    + databaseServerName + ":"
+                    + databaseServerPort + ";"
+                    + "database=" + databaseName + ";"
+                    + "user=" + databaseUserName + ";"
+                    + "password=" + databaseUserPassword + ";"
+                    + "encrypt=true;" // Required for JDBC driver v10.2
+                    + "trustServerCertificate=true;"; // Required for JDBC driver v10.2
 
             System.out.println(connectionURL);
 
+            String query = "SELECT * "
+                    + "FROM Product";
 
-
-            String query = "SELECT * " 
-            + "FROM Product";
-
-      
             Connection connection = DriverManager.getConnection(connectionURL);
 
             PreparedStatement preparedStatement = connection.prepareStatement(query);
@@ -48,10 +65,10 @@ public class Main {
             while (resultSet.next()) {
                 System.out.println("productName: " + resultSet.getString("ProductName"));
                 System.out.println("productID:  " + resultSet.getString("ProductID"));
-                
+
             }
-      
-            resultSet.close();           
+
+            resultSet.close();
             preparedStatement.close();
             connection.close();
 
@@ -60,12 +77,8 @@ public class Main {
             System.out.println("Could not load properties file");
             System.exit(1);
 
-
-
         }
-
+        launch(args);
     }
 
 }
-
-//test 

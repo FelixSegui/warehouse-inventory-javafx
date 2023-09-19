@@ -26,7 +26,7 @@ public class WarehouseDAO {
         String query = "INSERT INTO Employee (EmpId, EmpName, EmpSalary) VALUES ('" + warehouseId + "', '"
                 + warehouseName + "', " + warehouseMaxCapacity + ")";
 
-        try (Connection connection = DriverManager.getConnection()) {
+        try (Connection connection = DriverManager.getConnection(query)) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, warehouseId);
             statement.setString(2, warehouseName);
@@ -92,15 +92,17 @@ public class WarehouseDAO {
 
     // Övriga metoder för att uppdatera eller radera Warehouses kan läggas till här
 
-    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt ----------vet ej om
-    // denna kommer behövas.
+    // Hjälpmetod för att mappa ResultSet till Warehouse-objekt 
     private Warehouse mapResultSetToWarehouse(ResultSet resultSet) throws SQLException {
-        Warehouse warehouse = new Warehouse(
-                resultSet.getString("warehouseId"),
-                resultSet.getString("warehouseName"));
-        warehouse.setMaxCapacity(resultSet.getInt("maxCapacity"));
+        String warehouseId = resultSet.getString("warehouseId");
+        String warehouseName = resultSet.getString("warehouseName");
+        int maxCapacity = resultSet.getInt("maxCapacity");
+        
+        Warehouse warehouse = new Warehouse(warehouseId, warehouseName, maxCapacity);
         return warehouse;
     }
+    
+    
 
     public static ObservableList<Warehouse> getWarehouseList() {
         return warehouseList;
