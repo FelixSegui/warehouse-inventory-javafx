@@ -20,7 +20,6 @@ public class MainController {
     @FXML
     private TextField warehouseTextFieldName;
 
-
     @FXML
     private ComboBox<String> warehouseComboBoxProductName;
 
@@ -45,4 +44,10 @@ public class MainController {
     private Button productButtonCreate;
 
     // Supplier
+
+    @FXML
+    private Button supplierButtonCreate;
+
+    @FXML
+    private TextField supplierTextFieldName;
 }
