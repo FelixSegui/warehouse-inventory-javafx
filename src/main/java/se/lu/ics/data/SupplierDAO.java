@@ -29,7 +29,7 @@ public class SupplierDAO {
 
 
     public void createSupplier(Supplier supplier) throws SQLException {
-        String sql = "INSERT INTO products (productId, productName, productCategory, stock) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO supplier (supplierId, supplierName) VALUES (?, ?)";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, supplier.getSupplierId());
             statement.setString(2, supplier.getSupplierName());

@@ -11,10 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Text?>
 
-
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" 
-tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17" 
-xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
 
   <tabs>
     <Tab text="Product">
@@ -35,9 +32,9 @@ xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainCon
                   </Pane>
                   <TableView fx:id="productTableView" layoutX="23.0" layoutY="162.0" prefHeight="200.0" prefWidth="538.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="C1" />
-                      <TableColumn prefWidth="75.0" text="C2" />
-                        <TableColumn prefWidth="75.0" text="Column X" />
+                      <TableColumn fx:id="productColumnProductId" prefWidth="75.0" text="Product Id" />
+                      <TableColumn fx:id="productColumnProductName" prefWidth="75.0" text="Product Name" />
+                        <TableColumn fx:id="productTableColumnCategory" prefWidth="75.0" text="Column X" />
                     </columns>
                   </TableView>
                </children></AnchorPane>

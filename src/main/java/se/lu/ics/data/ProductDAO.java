@@ -20,14 +20,28 @@ public class ProductDAO {
 
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
+    // Load products from database
+    public void loadProductsFromDatabase() throws SQLException {
+        String sql = "SELECT * FROM Products"; // Modify the query to match your database schema
+        productList.clear(); // Clear existing data (optional)
+        
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(sql)) {
+            while (resultSet.next()) {
+                Product product = mapResultSetToProduct(resultSet);
+                productList.add(product);
+            }
+        }
+    }
+    
+
     // Create new product
     public void createProduct(Product product) throws SQLException {
-        String sql = "INSERT INTO products (productId, productName, productCategory, stock) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO products (productId, productName, productCategory) VALUES (?, ?, ?)";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, product.getProductId());
             statement.setString(2, product.getProductName());
             statement.setString(3, product.getProductCategory());
-            statement.setInt(4, product.getStock());
             statement.executeUpdate();
         }
     }
@@ -69,7 +83,6 @@ public class ProductDAO {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, product.getProductName());
             statement.setString(2, product.getProductCategory());
-            statement.setInt(3, product.getStock());
             statement.setString(4, product.getProductId());
 
             int rowsUpdated = statement.executeUpdate();
@@ -177,12 +190,11 @@ public class ProductDAO {
         String productId = resultSet.getString("productId");
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
-        int stock = resultSet.getInt("stock");
         // Skapa och returnera ett Product-objekt
-        return new Product(productId, productName, productCategory, stock);
+        return new Product(productId, productName, productCategory);
     }
 
-    public ObservableList<Product> getProductList() {
+    public static ObservableList<Product> getProductList() {
         return productList;
     }
 }
