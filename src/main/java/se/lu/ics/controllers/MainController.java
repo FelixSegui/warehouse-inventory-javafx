@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
@@ -47,7 +48,6 @@ public class MainController {
     @FXML
     private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
 
-
     // Product
 
     @FXML
@@ -74,6 +74,7 @@ public class MainController {
     @FXML
     private TableColumn<Product, String> columnCategory;
 
+
     // Supplier
 
     @FXML
@@ -87,14 +88,18 @@ public class MainController {
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierId;
-       
+
     @FXML
-    private TableColumn<Supplier, String> columnSupplierName; 
-    
-    
+    private TableColumn<Supplier, String> columnSupplierName;
+
+    private ObservableList<String> categoriesList = FXCollections.observableArrayList(
+            "Electronics",
+            "Groceries",
+            "Fashion");
+
     public void initialize() {
 
-        //Product 
+        // Product
         columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         columnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
@@ -102,46 +107,23 @@ public class MainController {
 
         System.out.println(ProductDAO.getProductList());
 
-        //Supplier
+        productComboBoxCategory.setItems(categoriesList);
+
+        // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
         System.out.println(SupplierDAO.getSupplierList());
 
-        //Warehouse
+        // Warehouse
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
         columnWarehouseName.setCellValueFactory(new PropertyValueFactory<>("warehouseName"));
         columnWarehouseMaxCapacity.setCellValueFactory(new PropertyValueFactory<>("warehouseMaxCapacity"));
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
         System.out.println(WarehouseDAO.getWarehouseList());
-        
-
-
-
-
-
-
-
 
     }
 
-
-
-
-
-
-
-
 }
-
-    
-
-
-
-
-
-    
-
-
