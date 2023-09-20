@@ -9,6 +9,7 @@ import se.lu.ics.models.Warehouse;
 import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Button;
 
@@ -74,7 +75,6 @@ public class MainController {
     @FXML
     private TableColumn<Product, String> columnCategory;
 
-
     // Supplier
 
     @FXML
@@ -125,5 +125,33 @@ public class MainController {
         System.out.println(WarehouseDAO.getWarehouseList());
 
     }
+    @FXML
+    public void buttonProductAdd_OnClick() {
+        String productName = productTextFieldName.getText();
+    
+        if (productName.isEmpty()) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            System.out.println("Please enter a product name.");
+        } else {
+            try {
+                // Auto-generate productId and productCategory
+                String productId = generateProductId(); // Implement this method as needed
+                String productCategory = generateProductCategory(); // Implement this method as needed
+                
+            
+                // måste skapa en instans av klassen någonstans för funka
+                productDAO.createProduct(productId, productName, productCategory);
+            } catch (SQLException e) {
+                // Handle the database-related error
+                e.printStackTrace(); // You can replace this with proper error handling.
+            } catch (Exception e) {
+                // Handle any other exceptions that may occur
+                e.printStackTrace(); // You can replace this with proper error handling.
+            }
+        }
+    }
+    
+    
 
 }
