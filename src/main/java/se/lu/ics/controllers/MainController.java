@@ -2,6 +2,7 @@ package se.lu.ics.controllers;
 
 import se.lu.ics.data.ConnectionHandler;
 import se.lu.ics.data.ProductDAO;
+import se.lu.ics.data.SupplierDAO;
 import se.lu.ics.data.WarehouseDAO;
 import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
@@ -74,9 +75,16 @@ public class MainController {
     @FXML
     private TextField supplierTextFieldName;
 
+    @FXML
+    private TableColumn<Supplier, String> columnSupplierId;
+       
+    @FXML
+    private TableColumn<Supplier, String> columnSupplierName; 
+    
+    
     public void initialize() {
 
-
+        //Product 
         columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         columnProductName.setCellValueFactory(new PropertyValueFactory<>("ProductName"));
         columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
@@ -84,8 +92,33 @@ public class MainController {
 
         System.out.println(ProductDAO.getProductList().get(1).getProductId());
 
+        //Supplier
+        columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
+        columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
+        supplierTableView.setItems(SupplierDAO.getSupplierList());
+
+        System.out.println(SupplierDAO.getSupplierList());
+
+        //Warehouse
+
+    
+
+
+
+
+
+
+
 
     }
+
+
+
+
+
+
+
+
 }
 
     

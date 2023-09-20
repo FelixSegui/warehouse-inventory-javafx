@@ -23,9 +23,26 @@ public class SupplierDAO {
 
  private static ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
 
- public ObservableList<Supplier> getSupplierList() {
-    return supplierList;
-}
+
+    static {
+        updateSupplierListFromDB(); 
+    }   
+    public static void updateSupplierListFromDB(){
+        String query = "SELECT * FROM Supplier";
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery()) {
+            supplierList.clear();
+            while (resultSet.next()) {
+                String supplierId = resultSet.getString("SupplierID");
+                String supplierName = resultSet.getString("SupplierName");
+                Supplier supplier = new Supplier(supplierId, supplierName);
+                supplierList.add(supplier);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
 
     public void createSupplier(Supplier supplier) throws SQLException {
@@ -38,4 +55,9 @@ public class SupplierDAO {
  
 
      }
+
+ public static ObservableList<Supplier> getSupplierList() {
+    return supplierList;
 }
+
+    }
