@@ -1,16 +1,21 @@
 package se.lu.ics.controllers;
 
+import se.lu.ics.data.ConnectionHandler;
 import se.lu.ics.data.ProductDAO;
 import se.lu.ics.data.WarehouseDAO;
 import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Button;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
-
 
 public class MainController {
 
@@ -56,8 +61,6 @@ public class MainController {
     @FXML
     private TableColumn<Product, String> productTableColumnCategory;
 
-
-
     // Supplier
 
     @FXML
@@ -66,14 +69,15 @@ public class MainController {
     @FXML
     private TextField supplierTextFieldName;
 
+    public void initialize() {
 
-
-    @FXML
-    private void initialize() {
-        // Warehouse
-        productTableColumnId.setItems
+        productTableColumnId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+        productTableColumnName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+        productTableColumnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
         productTableView.setItems(ProductDAO.getProductList());
 
     }
-    
+
+
+
 }
