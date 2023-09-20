@@ -37,7 +37,7 @@ public class WarehouseDAO {
             while (resultSet.next()) {
                 String warehouseId = resultSet.getString("warehouseId");
                 String warehouseName = resultSet.getString("warehouseName");
-                int maxCapacity = resultSet.getInt("maxCapacity");
+                int maxCapacity = resultSet.getInt("warehouseMaxCapacity");
                 Warehouse warehouse = new Warehouse(warehouseId, warehouseName, maxCapacity);
                 warehouseList.add(warehouse);
             }
