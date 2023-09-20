@@ -26,15 +26,15 @@ public class ProductDAO {
     }
 
     public static void updateProductListFromDB() {
-        String query = "SELECT * FROM Products";
+        String query = "SELECT * FROM Product";
         try (Connection connection = ConnectionHandler.getConnection();
                 PreparedStatement statement = connection.prepareStatement(query);
-                ResultSet resultSet = statement.executeQuery(query)) {
+                ResultSet resultSet = statement.executeQuery()) {
             productList.clear();
             while (resultSet.next()) {
-                String productId = resultSet.getString("productId");
-                String productName = resultSet.getString("productName");
-                String productCategory = resultSet.getString("productCategory");
+                String productId = resultSet.getString("ProductID");
+                String productName = resultSet.getString("ProductName");
+                String productCategory = resultSet.getString("CategoryID");
                 Product product = new Product(productId, productName, productCategory);
                 productList.add(product);
             }
