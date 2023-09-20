@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
@@ -75,13 +76,27 @@ public class MainController {
 
     public void initialize() {
 
+            try {
         productTableColumnId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         productTableColumnName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         productTableColumnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
-        productTableView.setItems(ProductDAO.getProductList());
 
+        ObservableList<Product> productList = ProductDAO.getProductList();
+        if (productList != null) {
+            productTableView.setItems(productList);
+        } else {
+
+            System.out.println("Product list is null!");
+        }
+    } catch (NullPointerException e) {
+        System.out.println("A NullPointerException occurred in the initialize method!");
+        e.printStackTrace();
     }
-
-
-
 }
+}
+
+
+
+    
+
+
