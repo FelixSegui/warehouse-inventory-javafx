@@ -5,6 +5,7 @@ import se.lu.ics.data.ProductDAO;
 import se.lu.ics.data.WarehouseDAO;
 import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
+import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -62,6 +63,9 @@ public class MainController {
     private TableColumn<Product, String> productTableColumnCategory;
 
     // Supplier
+
+    @FXML
+    private TableView<Supplier> supplierTableView;
 
     @FXML
     private Button supplierButtonCreate;
