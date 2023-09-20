@@ -45,7 +45,7 @@ public class MainController {
     private TableColumn<Warehouse, String> columnWarehouseName;
 
     @FXML
-    private TableColumn<Warehouse, String> columnWarehouseMaxCapacity;
+    private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
 
 
     // Product
