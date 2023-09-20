@@ -5,10 +5,10 @@ public class Warehouse {
     private String warehouseName;
     private int warehouseMaxCapacity;
 
-    public Warehouse(String warehouseId, String warehouseName, int warhouseMaxCapacity) {
+    public Warehouse(String warehouseId, String warehouseName, int MaxCapacity) {
         this.warehouseId = warehouseId;
         this.warehouseName = warehouseName;
-        this.warehouseMaxCapacity = warhouseMaxCapacity;
+        this.warehouseMaxCapacity = MaxCapacity;
     }
     public String getWarehouseId() {
         return warehouseId;
@@ -16,7 +16,7 @@ public class Warehouse {
     public String getWarehouseName() {
         return warehouseName;
     }
-    public int getWarehouseMaxCapacity() {
+    public int getMaxCapacity() {
         return warehouseMaxCapacity;
     }
     public void setWarehouseId(String warehouseId) {
@@ -26,8 +26,7 @@ public class Warehouse {
         this.warehouseName = warehouseName;
     }
     public void setMaxCapacity(int MaxCapacity) {
-        this.warehouseMaxCapacity = MaxCapacity;
+        this.warehouseMaxCapacity = warehouseMaxCapacity;
     }
-
 
 }
