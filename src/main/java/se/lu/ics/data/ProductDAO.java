@@ -32,9 +32,9 @@ public class ProductDAO {
                 ResultSet resultSet = statement.executeQuery()) {
             productList.clear();
             while (resultSet.next()) {
-                String productId = resultSet.getString("ProductID");
-                String productName = resultSet.getString("ProductName");
-                String productCategory = resultSet.getString("CategoryID");
+                String productId = resultSet.getString("productID");
+                String productName = resultSet.getString("productName");
+                String productCategory = resultSet.getString("productCategory");
                 Product product = new Product(productId, productName, productCategory);
                 productList.add(product);
             }
