@@ -2,6 +2,7 @@ package se.lu.ics.controllers;
 
 import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
+import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
@@ -45,6 +46,9 @@ public class MainController {
     private Button productButtonCreate;
 
     // Supplier
+
+    @FXML
+    private TableView<Supplier> supplierTableView;
 
     @FXML
     private Button supplierButtonCreate;
