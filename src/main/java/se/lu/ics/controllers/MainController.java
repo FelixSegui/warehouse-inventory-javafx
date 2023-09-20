@@ -38,6 +38,16 @@ public class MainController {
     @FXML
     private ComboBox<String> warehouseComboBoxWarehouse;
 
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseId;
+
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseName;
+
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseMaxCapacity;
+
+
     // Product
 
     @FXML
@@ -100,8 +110,13 @@ public class MainController {
         System.out.println(SupplierDAO.getSupplierList());
 
         //Warehouse
+        columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
+        columnWarehouseName.setCellValueFactory(new PropertyValueFactory<>("warehouseName"));
+        columnWarehouseMaxCapacity.setCellValueFactory(new PropertyValueFactory<>("warehouseMaxCapacity"));
+        warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
-    
+        System.out.println(WarehouseDAO.getWarehouseList());
+        
 
 
 
