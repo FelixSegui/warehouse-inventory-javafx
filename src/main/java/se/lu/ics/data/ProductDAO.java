@@ -20,29 +20,61 @@ public class ProductDAO {
 
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
+    // Populate the list from the database
+    static {
+        updateProductListFromDB();
+    }
+
+    public static void updateProductListFromDB() {
+        String query = "SELECT * FROM Products";
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery(query)) {
+            productList.clear();
+            while (resultSet.next()) {
+                String productId = resultSet.getString("productId");
+                String productName = resultSet.getString("productName");
+                String productCategory = resultSet.getString("productCategory");
+                Product product = new Product(productId, productName, productCategory);
+                productList.add(product);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     // Load products from database
     public void loadProductsFromDatabase() throws SQLException {
         String sql = "SELECT * FROM Products"; // Modify the query to match your database schema
         productList.clear(); // Clear existing data (optional)
-        
+
         try (Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery(sql)) {
+                ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
                 Product product = mapResultSetToProduct(resultSet);
                 productList.add(product);
             }
         }
     }
-    
 
     // Create new product
-    public void createProduct(Product product) throws SQLException {
-        String sql = "INSERT INTO products (productId, productName, productCategory) VALUES (?, ?, ?)";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, product.getProductId());
-            statement.setString(2, product.getProductName());
-            statement.setString(3, product.getProductCategory());
-            statement.executeUpdate();
+    public void createProduct(String productId, String productName, String productCategory) {
+        String query = "INSERT INTO products (productId, productName, productCategory) VALUES (?, ?, ?)";
+        try (Connection connection = ConnectionHandler.getConnection()) {
+
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, productId);
+            statement.setString(2, productName);
+            statement.setString(3, productCategory);
+            int rowsInserted = statement.executeUpdate();
+
+            if (rowsInserted > 0) {
+                Product product = new Product(productId, productName, productCategory);
+                productList.add(product);
+            }
+        } catch (SQLException e) {
+            // Error handlling
+            e.printStackTrace();
         }
     }
 
