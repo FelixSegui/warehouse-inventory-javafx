@@ -96,11 +96,11 @@ public class MainController {
 
         //Product 
         columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
-        columnProductName.setCellValueFactory(new PropertyValueFactory<>("ProductName"));
+        columnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
         productTableView.setItems(ProductDAO.getProductList());
 
-        System.out.println(ProductDAO.getProductList().get(1).getProductId());
+        System.out.println(ProductDAO.getProductList());
 
         //Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));

@@ -68,7 +68,7 @@
                         <Button fx:id="warehouseButtonCreate" layoutX="165.0" layoutY="74.0" mnemonicParsing="false" text="Create" />
                      </children>
                   </Pane>
-                  <TableView fx:id="warehouseTableview" layoutX="25.0" layoutY="127.0" prefHeight="200.0" prefWidth="551.0">
+                  <TableView fx:id="warehouseTableView" layoutX="25.0" layoutY="127.0" prefHeight="200.0" prefWidth="551.0">
                     <columns>
                       <TableColumn fx:id="columnWarehouseId" prefWidth="108.0" text="WarehouseId" />
                       <TableColumn fx:id="columnWarehouseName" prefWidth="113.0" text="WarehouseName" />
@@ -100,7 +100,7 @@
                         <Button fx:id="supplierButtonCreate" layoutX="190.0" layoutY="62.0" mnemonicParsing="false" text="Create" />
                      </children>
                   </Pane>
-                  <TableView fx:id="supplierTableview" layoutX="15.0" layoutY="122.0" prefHeight="200.0" prefWidth="561.0">
+                  <TableView fx:id="supplierTableView" layoutX="15.0" layoutY="122.0" prefHeight="200.0" prefWidth="561.0">
                     <columns>
                       <TableColumn fx:id="columnSupplierId" prefWidth="250.0" text="SupplierId" />
                       <TableColumn fx:id="columnSupplierName" prefWidth="227.0" text="SupplierName" />
