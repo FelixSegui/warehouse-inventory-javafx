@@ -32,9 +32,9 @@
                   </Pane>
                   <TableView fx:id="productTableView" layoutX="23.0" layoutY="162.0" prefHeight="200.0" prefWidth="538.0">
                     <columns>
-                      <TableColumn fx:id="productColumnProductId" prefWidth="75.0" text="Product Id" />
-                      <TableColumn fx:id="productColumnProductName" prefWidth="75.0" text="Product Name" />
-                        <TableColumn fx:id="productTableColumnCategory" prefWidth="75.0" text="Column X" />
+                      <TableColumn fx:id="columnProductId" prefWidth="75.0" text="Product Id" />
+                      <TableColumn fx:id="columnProductName" prefWidth="75.0" text="Product Name" />
+                        <TableColumn fx:id="columnCategory" prefWidth="75.0" text="Product Category" />
                     </columns>
                   </TableView>
                </children></AnchorPane>

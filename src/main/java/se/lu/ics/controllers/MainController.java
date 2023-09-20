@@ -55,13 +55,13 @@ public class MainController {
     private Button productButtonCreate;
 
     @FXML
-    private TableColumn<Product, String> productTableColumnId;
+    private TableColumn<Product, String> columnProductId;
 
     @FXML
-    private TableColumn<Product, String> productTableColumnName;
+    private TableColumn<Product, String> columnProductName;
 
     @FXML
-    private TableColumn<Product, String> productTableColumnCategory;
+    private TableColumn<Product, String> columnCategory;
 
     // Supplier
 
@@ -76,24 +76,21 @@ public class MainController {
 
     public void initialize() {
 
-            try {
-        productTableColumnId.setCellValueFactory(new PropertyValueFactory<>("productId"));
-        productTableColumnName.setCellValueFactory(new PropertyValueFactory<>("productName"));
-        productTableColumnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
 
-        ObservableList<Product> productList = ProductDAO.getProductList();
-        if (productList != null) {
-            productTableView.setItems(productList);
-        } else {
+        columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+        columnProductName.setCellValueFactory(new PropertyValueFactory<>("ProductName"));
+        columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
+        productTableView.setItems(ProductDAO.getProductList());
 
-            System.out.println("Product list is null!");
-        }
-    } catch (NullPointerException e) {
-        System.out.println("A NullPointerException occurred in the initialize method!");
-        e.printStackTrace();
+        System.out.println(ProductDAO.getProductList().get(1).getProductId());
+
+
     }
 }
 }
+    
+
+
 
 
 
