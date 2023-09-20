@@ -13,12 +13,37 @@ import javafx.collections.ObservableList;
 
 public class WarehouseDAO {
 
-    private static ObservableList<Warehouse> warehouseList = FXCollections.observableArrayList();
+
 
     private Connection connection;
 
     public WarehouseDAO(Connection connection) {
         this.connection = connection;
+    }
+
+        private static ObservableList<Warehouse> warehouseList = FXCollections.observableArrayList();
+
+        static {
+            updateWarehouseListFromDB();
+        }
+
+    //update warehouseList from DB
+    public static void updateWarehouseListFromDB() {
+        String query = "SELECT * FROM Warehouse";
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery()) {
+            warehouseList.clear();
+            while (resultSet.next()) {
+                String warehouseId = resultSet.getString("warehouseId");
+                String warehouseName = resultSet.getString("warehouseName");
+                int maxCapacity = resultSet.getInt("maxCapacity");
+                Warehouse warehouse = new Warehouse(warehouseId, warehouseName, maxCapacity);
+                warehouseList.add(warehouse);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     // Create Warehouse
@@ -57,6 +82,9 @@ public class WarehouseDAO {
             }
         }
     }
+
+
+
 
     // Fetch information on all Warehouses
     public List<Warehouse> getAllWarehouses() throws SQLException {
