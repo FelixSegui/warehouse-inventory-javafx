@@ -49,7 +49,7 @@
                   <Pane layoutX="380.0" layoutY="20.0" prefHeight="226.0" prefWidth="406.0" style="-fx-background-color: white;">
                      <children>
                         <ComboBox fx:id="productComboBoxProductId" layoutX="14.0" layoutY="43.0" prefHeight="26.0" prefWidth="150.0" promptText="Showcase supplier" />
-                        <Button fx:id="productButtonShowId" layoutX="110.0" layoutY="87.0" mnemonicParsing="false" text="Button" />
+                        <Button fx:id="productButtonShowId" layoutX="110.0" layoutY="96.0" mnemonicParsing="false" onAction="#buttonProductId_OnClick" text="Button" />
                         <TableView fx:id="tableviewProductId" layoutX="192.0" layoutY="13.0" prefHeight="200.0" prefWidth="200.0">
                           <columns>
                             <TableColumn fx:id="columnProductProductName" prefWidth="199.0" text="C1" />
