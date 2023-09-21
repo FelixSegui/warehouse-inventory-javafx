@@ -139,20 +139,22 @@ public class ProductDAO {
         }
     }
 
-    // delete product
     public void deleteProduct(String productId) throws SQLException {
         String sql = "DELETE FROM Product WHERE productId = ?";
-
+    
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, productId);
-
+    
             int rowsDeleted = statement.executeUpdate();
-
+    
             if (rowsDeleted == 0) {
                 throw new SQLException("Failed to delete product. Product with ID not found.");
             }
+           
+
         }
     }
+
 
     // list for products by a certain category
     public List<Product> getProductsByCategory(String productCategory) throws SQLException {
