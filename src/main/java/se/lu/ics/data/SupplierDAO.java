@@ -36,8 +36,8 @@ public class SupplierDAO {
             while (resultSet.next()) {
                 String supplierId = resultSet.getString("SupplierID");
                 String supplierName = resultSet.getString("SupplierName");
-                String email = resultSet.getString("supplierEmail"); // Retrieve email with lowercase
-                Supplier supplier = new Supplier(supplierId, supplierName, email); // Pass email
+                String supplierEmail = resultSet.getString("supplierEmail"); // Retrieve email with lowercase
+                Supplier supplier = new Supplier(supplierId, supplierName, supplierEmail); // Pass email
                 supplierList.add(supplier);
             }
         } catch (SQLException e) {
@@ -45,14 +45,14 @@ public class SupplierDAO {
         }
     }
 
-    public static void createSupplier(String supplierId, String supplierName, String email) {
+    public static void createSupplier(String supplierId, String supplierName, String supplierEmail) {
         String query = "INSERT INTO Supplier (supplierId, supplierName, supplierEmail) VALUES (?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
 
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, supplierId);
             statement.setString(2, supplierName);
-            statement.setString(3, email); // Set email parameter with lowercase
+            statement.setString(3, supplierEmail); // Set email parameter with lowercase
             int rowsInserted = statement.executeUpdate();
 
             if (rowsInserted > 0) {
