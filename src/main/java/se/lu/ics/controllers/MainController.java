@@ -99,10 +99,8 @@ public class MainController {
     @FXML
     private ComboBox<String> productComboBoxProductId;
 
-   
     @FXML
     private ComboBox<String> productComboBoxCategoryShowProduct;
-
 
     @FXML
     private Button productButtonShowId;
@@ -139,12 +137,10 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
-
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
             "Groceries",
             "Fashion");
-
 
     public void initialize() {
 
@@ -188,8 +184,12 @@ public class MainController {
         
                 // Set the items in the ComboBox to the categories
                 productComboBoxCategory.setItems(categories);
-        
-   
+
+                productComboBoxCategoryShowProduct.setItems(categories);
+          
+                //populate combobox with productID
+    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId).collect(Collectors.toCollection(FXCollections::observableArrayList)));
+
     }
 
     @FXML
@@ -223,11 +223,12 @@ public class MainController {
     private void productButtonDelete(ActionEvent event) {
 
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
-    
+
         // Check if a product is selected
-         if (selectedProduct != null);
-         
-         String productId = columnProductId.getCellData(selectedProduct);
+        if (selectedProduct != null)
+            ;
+
+        String productId = columnProductId.getCellData(selectedProduct);
 
         try {
             productDAO.deleteProduct(productId);
@@ -299,34 +300,25 @@ public class MainController {
         }
     }
 
-}
+    // find product from a certain productId
+    @FXML
+    public void buttonProductId_OnClick() {
+        String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
 
+        if (productId.isEmpty()) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            System.out.println("Please fill in all fields.");
+        } else {
+            try {
+                ProductDAO.getProductById(productId);
+            } catch (Exception e) {
+                // Hantera andra undantag som kan uppstå
+                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
 
-// find product from a certain productId
-@FXML
-public void buttonProductId_OnClick() {
-   //populate combobox with productID
-    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-            .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-    String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
-
-if (productId.isEmpty ()){
-  // Display an error message or take appropriate action to inform the user.
-        // For example, showing a dialog or setting an error label.
-        System.out.println("Please fill in all fields.");
-}
-else {
-        try {
-            ProductDAO.getProductById(productId);
+            }
         }
-         catch (Exception e) {
-            // Hantera andra undantag som kan uppstå
-            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
 
-        }
     }
-
-}
-
 
 }
