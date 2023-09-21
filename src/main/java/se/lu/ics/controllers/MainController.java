@@ -120,6 +120,9 @@ public class MainController {
     private Button supplierButtonCreate;
 
     @FXML
+    private Button supplierButtonDelete;
+
+    @FXML
     private TextField supplierTextFieldName;
 
     @FXML
@@ -154,7 +157,7 @@ public class MainController {
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
 
-        // Supplier!
+        // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
         columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
@@ -215,21 +218,36 @@ public class MainController {
         }
     }
 
+    // Delete product
     @FXML
     private void productButtonDelete_OnClick() {
 
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
-        if (selectedProduct != null);
+        if (selectedProduct != null)
+            ;
 
         String productId = selectedProduct.getProductId();
-            ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
-            ProductDAO.updateProductListFromDB();
-            productTableView.setItems(ProductDAO.getProductList());
-        }
-    
+        ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
+        ProductDAO.updateProductListFromDB();
+        productTableView.setItems(ProductDAO.getProductList());
+    }
 
+    @FXML
+    private void supplierButtonDelete_OnClick() {
+
+        Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
+
+        // Check if a product is selected
+        if (selectedSupplier != null)
+            ;
+
+        String supplierId = selectedSupplier.getSupplierId();
+        SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
+        SupplierDAO.updateSupplierListFromDB();
+        supplierTableView.setItems(SupplierDAO.getSupplierList());
+    }
 
     @FXML
     public void buttonWarehouseAdd_OnClick() {
