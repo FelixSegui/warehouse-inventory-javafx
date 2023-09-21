@@ -85,12 +85,14 @@ public class WarehouseDAO {
     public List<Warehouse> getAllWarehouses() throws SQLException {
         String sql = "SELECT * FROM warehouses";
         List<Warehouse> warehouses = new ArrayList<>();
+
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 warehouses.add(mapResultSetToWarehouse(resultSet));
             }
         }
+
         return warehouses;
     }
 
