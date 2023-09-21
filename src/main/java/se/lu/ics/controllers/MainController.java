@@ -134,10 +134,9 @@ public class MainController {
 
         productComboBoxCategory.setItems(categoriesList);
 
-        List<String> supplierIds = SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
-                .collect(Collectors.toList());
 
-        productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierId));
+
+        productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
 
         // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
