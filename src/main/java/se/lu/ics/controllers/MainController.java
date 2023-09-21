@@ -134,7 +134,6 @@ public class MainController {
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
         System.out.println(WarehouseDAO.getWarehouseList());
-
     }
 
     @FXML

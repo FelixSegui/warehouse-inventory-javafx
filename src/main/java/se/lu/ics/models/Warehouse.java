@@ -16,7 +16,7 @@ public class Warehouse {
     public String getWarehouseName() {
         return warehouseName;
     }
-    public int getMaxCapacity() {
+    public int getWarehouseMaxCapacity() {
         return warehouseMaxCapacity;
     }
     public void setWarehouseId(String warehouseId) {
@@ -25,7 +25,7 @@ public class Warehouse {
     public void setWarehouseName(String warehouseName) {
         this.warehouseName = warehouseName;
     }
-    public void setMaxCapacity(int warehouseMaxCapacity) {
+    public void warehouseMaxCapacity(int warehouseMaxCapacity) {
         this.warehouseMaxCapacity = warehouseMaxCapacity;
     }
 
