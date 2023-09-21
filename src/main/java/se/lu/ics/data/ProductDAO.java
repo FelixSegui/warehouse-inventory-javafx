@@ -47,7 +47,7 @@ public class ProductDAO {
 
     // Load products from database
     public void loadProductsFromDatabase() throws SQLException {
-        String sql = "SELECT * FROM Products"; // Modify the query to match your database schema
+        String sql = "SELECT * FROM Product"; // Modify the query to match your database schema
         productList.clear(); // Clear existing data (optional)
 
         try (Statement statement = connection.createStatement();
@@ -61,7 +61,7 @@ public class ProductDAO {
 
     // Create new product
     public static void createProduct(String productId, String productName, String productCategory) {
-        String query = "INSERT INTO products (productId, productName, productCategory) VALUES (?, ?, ?)";
+        String query = "INSERT INTO Product (productId, productName, productCategory) VALUES (?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
 
             PreparedStatement statement = connection.prepareStatement(query);
@@ -82,7 +82,7 @@ public class ProductDAO {
 
     // get product by ID
     public Product getProductById(String productId) throws SQLException {
-        String sql = "SELECT * FROM products WHERE productId = ?";
+        String sql = "SELECT * FROM Product WHERE productId = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, productId);
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -96,7 +96,7 @@ public class ProductDAO {
 
     // get low stock products
     public List<Product> getLowStockProducts(int threshold) throws SQLException {
-        String sql = "SELECT * FROM products WHERE stock < ?";
+        String sql = "SELECT * FROM Product WHERE stock < ?";
         List<Product> lowStockProducts = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, threshold);
@@ -112,7 +112,7 @@ public class ProductDAO {
 
     // Update products
     public void updateProduct(Product product) throws SQLException {
-        String sql = "UPDATE products SET productName = ?, productCategory = ?, stock = ? WHERE productId = ?";
+        String sql = "UPDATE Product SET productName = ?, productCategory = ?, stock = ? WHERE productId = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, product.getProductName());
@@ -129,7 +129,7 @@ public class ProductDAO {
 
     // delete product
     public void deleteProduct(String productId) throws SQLException {
-        String sql = "DELETE FROM products WHERE productId = ?";
+        String sql = "DELETE FROM Product WHERE productId = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, productId);
@@ -144,7 +144,7 @@ public class ProductDAO {
 
     // list for products by a certain category
     public List<Product> getProductsByCategory(String productCategory) throws SQLException {
-        String sql = "SELECT * FROM products WHERE productCategory = ?";
+        String sql = "SELECT * FROM Product WHERE productCategory = ?";
         List<Product> productsByCategory = new ArrayList<>();
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -163,7 +163,7 @@ public class ProductDAO {
 
     // calcualate total products
     public int getTotalProductCount() throws SQLException {
-        String sql = "SELECT COUNT(*) AS total FROM products";
+        String sql = "SELECT COUNT(*) AS total FROM Product";
         try (Statement statement = connection.createStatement();
                 ResultSet resultSet = statement.executeQuery(sql)) {
             if (resultSet.next()) {
@@ -176,7 +176,7 @@ public class ProductDAO {
     // list of products from a certain supplier
     public List<Product> getProductsBySupplier(String supplierId) throws SQLException {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM products WHERE supplierId = ?";
+        String sql = "SELECT * FROM Product WHERE supplierId = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, supplierId);
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -192,7 +192,7 @@ public class ProductDAO {
     // to get products below 50
     public List<Product> getProductsBelowStockThreshold() throws SQLException {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM products WHERE stock < 50";
+        String sql = "SELECT * FROM Product WHERE stock < 50";
         try (Statement statement = connection.createStatement();
                 ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
@@ -206,7 +206,7 @@ public class ProductDAO {
     // list of all products in a certain warehouse
     public List<Product> getProductsByWarehouse(String warehouseId) throws SQLException {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT p.* FROM products p JOIN warehouses_products wp ON p.productId = wp.productId WHERE wp.warehouseId = ?";
+        String sql = "SELECT p.* FROM Product p JOIN warehouses_products wp ON p.productId = wp.productId WHERE wp.warehouseId = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, warehouseId);
             try (ResultSet resultSet = statement.executeQuery()) {
