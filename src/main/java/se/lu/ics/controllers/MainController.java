@@ -155,6 +155,8 @@ public class MainController {
             // Hantera andra undantag som kan uppstå
             e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
         }
+        productTableView.refresh();
+        ProductDAO.updateProductListFromDB();
     }
 }
 
