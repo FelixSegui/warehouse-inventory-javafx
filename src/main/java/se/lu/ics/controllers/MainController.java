@@ -110,7 +110,11 @@ public class MainController {
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierName;
-      @FXML
+
+   @FXML
+    private TableColumn<Supplier, String> columnSupplierEmail;
+    
+    @FXML
     private Label supplierMessageLabel;
 
     private ObservableList<String> categoriesList = FXCollections.observableArrayList(
