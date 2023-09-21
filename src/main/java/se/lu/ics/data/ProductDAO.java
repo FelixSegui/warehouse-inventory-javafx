@@ -228,6 +228,14 @@ public class ProductDAO {
         return new Product(productId, productName, productCategory);
     }
 
+    public static String generateProductId() {
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the product ID.
+        UUID uuid = UUID.randomUUID();
+        String productId = "PROD_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
+
+        return productId;
+    }
+
     public static ObservableList<Product> getProductList() {
         return productList;
     }
