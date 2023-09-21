@@ -56,6 +56,10 @@ public class MainController {
     @FXML
     private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
 
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseAddress;
+   
+
     // Product
 
     @FXML
@@ -133,7 +137,7 @@ public class MainController {
         List<String> supplierIds = SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
                 .collect(Collectors.toList());
 
-        productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierIds));
+        productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierId));
 
         // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
@@ -146,6 +150,7 @@ public class MainController {
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
         columnWarehouseName.setCellValueFactory(new PropertyValueFactory<>("warehouseName"));
         columnWarehouseMaxCapacity.setCellValueFactory(new PropertyValueFactory<>("warehouseMaxCapacity"));
+        columnWarehouseAddress.setCellValueFactory(new PropertyValueFactory<>("warehouseAddress"));
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
         System.out.println(WarehouseDAO.getWarehouseList());
