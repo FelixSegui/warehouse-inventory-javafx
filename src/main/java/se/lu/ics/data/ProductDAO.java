@@ -7,6 +7,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
 import se.lu.ics.models.Product;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
