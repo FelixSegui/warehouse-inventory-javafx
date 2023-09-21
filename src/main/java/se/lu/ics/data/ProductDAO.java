@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 import se.lu.ics.models.Product;
+import se.lu.ics.models.Supplier;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -37,7 +38,12 @@ public class ProductDAO {
                 String productId = resultSet.getString("productID");
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
-                Product product = new Product(productId, productName, productCategory);
+                int productStock = resultSet.getInt("productStock");
+
+                String supplierId = resultSet.getString("supplierId");
+                String supplierName = resultSet.getString("supplierName");
+
+                Product product = new Product(productId, productName, productCategory, productStock, null);
                 productList.add(product);
             }
         } catch (SQLException e) {
@@ -60,25 +66,31 @@ public class ProductDAO {
     }
 
     // Create new product
-    public static void createProduct(String productId, String productName, String productCategory) {
-        String query = "INSERT INTO Product (productId, productName, productCategory) VALUES (?, ?, ?)";
+    public static void createProduct(String productId, String productName, String productCategory, int productStock, Supplier productSupplier) {
+        String query = "INSERT INTO Product (productId, productName, productCategory, productStock, supplierId) VALUES (?, ?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
-
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, productId);
             statement.setString(2, productName);
             statement.setString(3, productCategory);
+            statement.setInt(4, productStock);
+            statement.setString(5, productSupplier.getSupplierId());
             int rowsInserted = statement.executeUpdate();
-
+    
             if (rowsInserted > 0) {
-                Product product = new Product(productId, productName, productCategory);
+                Product product = new Product(productId, productName, productCategory, productStock, productSupplier);
                 productList.add(product);
+
+                productSupplier.getProducts().add(product);
+
+                
             }
         } catch (SQLException e) {
-            // Error handlling
+            // Handle the exception (log or throw)
             e.printStackTrace();
         }
     }
+    
 
     // get product by ID
     public Product getProductById(String productId) throws SQLException {
@@ -224,9 +236,16 @@ public class ProductDAO {
         String productId = resultSet.getString("productId");
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
-        // Skapa och returnera ett Product-objekt
-        return new Product(productId, productName, productCategory);
+        int productStock = resultSet.getInt("productStock");
+
+        String supplierId = resultSet.getString("supplierId");
+        String supplierName = resultSet.getString("supplierName");
+    
+        Supplier productSupplier = new Supplier(supplierId, supplierName);
+    
+        return new Product(productId, productName, productCategory, productStock, productSupplier);
     }
+
 
     public static String generateProductId() {
         // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the product ID.

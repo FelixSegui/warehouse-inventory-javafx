@@ -1,9 +1,14 @@
 package se.lu.ics.models;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 public class Warehouse {
     private String warehouseId;
     private String warehouseName;
     private int warehouseMaxCapacity;
+
+    private ObservableList<Product> products = FXCollections.observableArrayList();;
 
     public Warehouse(String warehouseId, String warehouseName, int MaxCapacity) {
         this.warehouseId = warehouseId;
@@ -27,6 +32,14 @@ public class Warehouse {
     }
     public void warehouseMaxCapacity(int warehouseMaxCapacity) {
         this.warehouseMaxCapacity = warehouseMaxCapacity;
+    }
+
+    public ObservableList<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(ObservableList<Product> products) {
+        this.products = products;
     }
 
 }
