@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Text?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="822.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="822.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
 
   <tabs>
     <Tab text="Product">
@@ -92,6 +92,7 @@
                       <TableColumn fx:id="columnWarehouseId" prefWidth="108.0" text="WarehouseId" />
                       <TableColumn fx:id="columnWarehouseName" prefWidth="113.0" text="WarehouseName" />
                         <TableColumn fx:id="columnWarehouseMaxCapacity" prefWidth="153.0" text="MaxCapacity" />
+                        <TableColumn fx:id="columnWarehouseAddress" prefWidth="75.0" text="Address" />
                     </columns>
                   </TableView>
                   <Pane layoutX="290.0" layoutY="17.0" prefHeight="108.0" prefWidth="296.0">

@@ -56,6 +56,10 @@ public class MainController {
     @FXML
     private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
 
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseAddress;
+   
+
     // Product
 
     @FXML
@@ -145,6 +149,7 @@ public class MainController {
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
         columnWarehouseName.setCellValueFactory(new PropertyValueFactory<>("warehouseName"));
         columnWarehouseMaxCapacity.setCellValueFactory(new PropertyValueFactory<>("warehouseMaxCapacity"));
+        columnWarehouseAddress.setCellValueFactory(new PropertyValueFactory<>("warehouseAddress"));
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
         System.out.println(WarehouseDAO.getWarehouseList());
@@ -177,12 +182,14 @@ public class MainController {
     }
 }
 
-    @FXML
-    public void buttonWarehouseAdd_OnClick() {
+@FXML
+public void buttonWarehouseAdd_OnClick() {
     String warehouseName = warehouseTextfieldName.getText();
     String warehouseMaxCapacityStr = warehouseTextfieldMaxStock.getText();
-        //Converts the string to an integer
-    if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty()) {
+    String address = addressTextField.getText(); // Assuming you have an addressTextField for user input.
+
+    // Check if any of the fields are empty
+    if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
         // Display an error message or take appropriate action to inform the user.
         // For example, showing a dialog or setting an error label.
         System.out.println("Please fill in all fields.");
@@ -191,17 +198,17 @@ public class MainController {
             // Generate a UUID-based product ID
             String warehouseId = WarehouseDAO.generateWarehouseId();
             int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
-            // Anropa createWarehouse-metoden från warehouseDAO-instansen med användarens input och den genererade ID:n
-            WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity);
-        }
-         catch (Exception e) {
-            // Hantera andra undantag som kan uppstå
-            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+            // Call the createWarehouse method with the address parameter
+            WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
+        } catch (Exception e) {
+            // Handle other exceptions that may occur
+            e.printStackTrace(); // You can replace this with proper error handling.
         }
         warehouseTableView.refresh();
         WarehouseDAO.updateWarehouseListFromDB();
     }
 }
+
 
 
 @FXML
