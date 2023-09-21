@@ -15,7 +15,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class ProductDAO {
-    private Connection connection;
+    private static Connection connection;
 
     public ProductDAO(Connection connection) {
         this.connection = connection;
@@ -93,7 +93,7 @@ public class ProductDAO {
     
 
     // get product by ID
-    public Product getProductById(String productId) throws SQLException {
+    public static Product getProductById(String productId) throws SQLException {
         String sql = "SELECT * FROM Product WHERE productId = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, productId);
@@ -232,7 +232,7 @@ public class ProductDAO {
     }
 
     // Hjälpmetod för att mappa ResultSet till Product-objekt
-    private Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
+    private static Product mapResultSetToProduct(ResultSet resultSet) throws SQLException {
         String productId = resultSet.getString("productId");
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");

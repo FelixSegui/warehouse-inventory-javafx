@@ -82,6 +82,18 @@ public class MainController {
     @FXML
     private TableColumn<Product, String> columnCategory;
 
+    @FXML
+    private ComboBox<String>productComboBoxProductId;
+
+    @FXML
+    private Button productButtonShowId;
+
+    @FXML
+    private TableView<Product>tableviewProductId;
+
+    @FXML
+    private TableColumn<Product, String> columnProductProductName;
+
     // Supplier
 
     @FXML
@@ -222,7 +234,35 @@ public void buttonSupplierAdd_OnClick() {
     }
 }
 
+@FXML
+public void buttonProductId_OnClick() {
+   //populate combobox with productID
+    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+            .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+    String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+
+if (productId.isEmpty ()){
+  // Display an error message or take appropriate action to inform the user.
+        // For example, showing a dialog or setting an error label.
+        System.out.println("Please fill in all fields.");
 }
+else {
+        try {
+            ProductDAO.getProductById(productId);
+        }
+         catch (Exception e) {
+            // Hantera andra undantag som kan uppstå
+            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+        }
+        productTableView.refresh();
+        ProductDAO.updateProductListFromDB();
+    }
+}
+
+
+}
+
+
 
 
 
