@@ -146,7 +146,7 @@ public class MainController {
     } else {
         try {
             // Generate a UUID-based product ID
-            String productId = generateProductId();
+            String productId = ProductDAO.generateProductId();
             
             // Anropa createProduct-metoden från productDAO-instansen med användarens input och den genererade ID:n
             ProductDAO.createProduct(productId, productName, productCategory);
@@ -158,11 +158,6 @@ public class MainController {
         productTableView.refresh();
         ProductDAO.updateProductListFromDB();
     }
-}
-
-private String generateProductId() {
-    // Generate a random UUID and return it as a string
-    return UUID.randomUUID().toString();
 }
 
 }
