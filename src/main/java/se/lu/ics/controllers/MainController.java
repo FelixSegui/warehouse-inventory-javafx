@@ -15,6 +15,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Button;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
@@ -61,9 +63,10 @@ public class MainController {
 
     @FXML
     private TableColumn<Warehouse, String> columnWarehouseAddress;
-   
 
     // Product
+
+    private ProductDAO productDAO;
 
     @FXML
     private TableView<Product> productTableView;
@@ -81,6 +84,9 @@ public class MainController {
     private Button productButtonCreate;
 
     @FXML
+    private Button productButtonDelete;
+
+    @FXML
     private TableColumn<Product, String> columnProductId;
 
     @FXML
@@ -90,13 +96,13 @@ public class MainController {
     private TableColumn<Product, String> columnCategory;
 
     @FXML
-    private ComboBox<String>productComboBoxProductId;
+    private ComboBox<String> productComboBoxProductId;
 
     @FXML
     private Button productButtonShowId;
 
     @FXML
-    private TableView<Product>tableviewProductId;
+    private TableView<Product> tableviewProductId;
 
     @FXML
     private TableColumn<Product, String> columnProductProductName;
@@ -111,7 +117,7 @@ public class MainController {
 
     @FXML
     private TextField supplierTextFieldName;
-     
+
     @FXML
     private TextField supplierTextFieldEmail;
 
@@ -121,14 +127,13 @@ public class MainController {
     @FXML
     private TableColumn<Supplier, String> columnSupplierName;
 
-
     @FXML
     private TableColumn<Supplier, String> columnSupplierEmail;
 
     @FXML
     private Label supplierMessageLabel;
 
-    private ObservableList<String> categoriesList = FXCollections.observableArrayList(
+    public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
             "Groceries",
             "Fashion");
@@ -144,8 +149,6 @@ public class MainController {
         System.out.println(ProductDAO.getProductList());
 
         productComboBoxCategory.setItems(categoriesList);
-
-
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
 
@@ -169,121 +172,132 @@ public class MainController {
 
     @FXML
     public void buttonProductAdd_OnClick() {
-    String productName = productTextFieldName.getText();
-    String productCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
-    Supplier productSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
+        String productName = productTextFieldName.getText();
+        String productCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+        Supplier productSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
 
-    if (productName.isEmpty() || productCategory.isEmpty()) {
-        // Display an error message or take appropriate action to inform the user.
-        // For example, showing a dialog or setting an error label.
-        System.out.println("Please fill in all fields.");
-    } else {
-        try {
-            // Generate a UUID-based product ID
-            String productId = ProductDAO.generateProductId();
-            
-            // Anropa createProduct-metoden från productDAO-instansen med användarens input och den genererade ID:n
-            ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
+        if (productName.isEmpty() || productCategory.isEmpty()) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            System.out.println("Please fill in all fields.");
+        } else {
+            try {
+                // Generate a UUID-based product ID
+                String productId = ProductDAO.generateProductId();
+
+                // Anropa createProduct-metoden från productDAO-instansen med användarens input
+                // och den genererade ID:n
+                ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
+            } catch (Exception e) {
+                // Hantera andra undantag som kan uppstå
+                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+            }
+            productTableView.refresh();
+            ProductDAO.updateProductListFromDB();
         }
-         catch (Exception e) {
-            // Hantera andra undantag som kan uppstå
-            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+    }
+
+    @FXML
+    private void productButtonDelete(ActionEvent event) {
+
+        Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
+    
+        // Check if a product is selected
+         if (selectedProduct != null);
+         
+         String productId = columnProductId.getCellData(selectedProduct);
+
+        try {
+            productDAO.deleteProduct(productId);
+            System.out.println("Product deleted successfully.");
+        } catch (SQLException e) {
+            System.err.println("Failed to delete product: " + e.getMessage());
+            // You can show an error message or handle the exception as needed.
         }
         productTableView.refresh();
         ProductDAO.updateProductListFromDB();
     }
-}
 
-@FXML
-public void buttonWarehouseAdd_OnClick() {
-    String warehouseName = warehouseTextfieldName.getText();
-    String warehouseMaxCapacityStr = warehouseTextfieldMaxStock.getText();
-    String address = addressTextField.getText(); // Assuming you have an addressTextField for user input.
+    @FXML
+    public void buttonWarehouseAdd_OnClick() {
+        String warehouseName = warehouseTextfieldName.getText();
+        String warehouseMaxCapacityStr = warehouseTextfieldMaxStock.getText();
+        String address = addressTextField.getText(); // Assuming you have an addressTextField for user input.
 
-    // Check if any of the fields are empty
-    if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
-        // Display an error message or take appropriate action to inform the user.
-        // For example, showing a dialog or setting an error label.
-        System.out.println("Please fill in all fields.");
-    } else {
-        try {
-            // Generate a UUID-based product ID
-            String warehouseId = WarehouseDAO.generateWarehouseId();
-            int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
-            // Call the createWarehouse method with the address parameter
-            WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-        } catch (Exception e) {
-            // Handle other exceptions that may occur
-            e.printStackTrace(); // You can replace this with proper error handling.
-        }
-        warehouseTableView.refresh();
-        WarehouseDAO.updateWarehouseListFromDB();
-    }
-}
-
-
-
-@FXML
-public void buttonSupplierAdd_OnClick() {
-    String supplierName = supplierTextFieldName.getText();
-    String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
-
-    if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
-        // Display an error message in the label if either name or email is empty
-        supplierMessageLabel.setText("Please enter the supplier's name and email.");
-    } else {
-        try {
-            // Generate a supplier ID (You can use a similar method as for products)
-            String supplierId = SupplierDAO.generateSupplierId();
-
-            // Call the createSupplier method from the SupplierDAO instance with user input and the generated ID
-            SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
-
-            // Optionally, refresh a table or list of suppliers if you have one
-            supplierTableView.refresh();
-
-            // Optionally, update the supplier list from the database
-            SupplierDAO.updateSupplierListFromDB();
-
-            // Set a success message in the label
-            supplierMessageLabel.setText(supplierName + " has been added.");
-        } catch (Exception e) {
-            // Handle other exceptions that may occur
-            supplierMessageLabel.setText("An error occurred: " + e.getMessage());
+        // Check if any of the fields are empty
+        if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            System.out.println("Please fill in all fields.");
+        } else {
+            try {
+                // Generate a UUID-based product ID
+                String warehouseId = WarehouseDAO.generateWarehouseId();
+                int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
+                // Call the createWarehouse method with the address parameter
+                WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
+            } catch (Exception e) {
+                // Handle other exceptions that may occur
+                e.printStackTrace(); // You can replace this with proper error handling.
+            }
+            warehouseTableView.refresh();
+            WarehouseDAO.updateWarehouseListFromDB();
         }
     }
-}
 
+    @FXML
+    public void buttonSupplierAdd_OnClick() {
+        String supplierName = supplierTextFieldName.getText();
+        String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
 
-@FXML
-public void buttonProductId_OnClick() {
-   //populate combobox with productID
-    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-            .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-    String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+        if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
+            // Display an error message in the label if either name or email is empty
+            supplierMessageLabel.setText("Please enter the supplier's name and email.");
+        } else {
+            try {
+                // Generate a supplier ID (You can use a similar method as for products)
+                String supplierId = SupplierDAO.generateSupplierId();
 
-if (productId.isEmpty ()){
-  // Display an error message or take appropriate action to inform the user.
-        // For example, showing a dialog or setting an error label.
-        System.out.println("Please fill in all fields.");
-}
-else {
-        try {
-            ProductDAO.getProductById(productId);
+                // Call the createSupplier method from the SupplierDAO instance with user input
+                // and the generated ID
+                SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
+
+                // Optionally, refresh a table or list of suppliers if you have one
+                supplierTableView.refresh();
+
+                // Optionally, update the supplier list from the database
+                SupplierDAO.updateSupplierListFromDB();
+
+                // Set a success message in the label
+                supplierMessageLabel.setText(supplierName + " has been added.");
+            } catch (Exception e) {
+                // Handle other exceptions that may occur
+                supplierMessageLabel.setText("An error occurred: " + e.getMessage());
+            }
         }
-         catch (Exception e) {
-            // Hantera andra undantag som kan uppstå
-            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
-        }
-        productTableView.refresh();
-        ProductDAO.updateProductListFromDB();
     }
+
+    @FXML
+    public void buttonProductId_OnClick() {
+        // populate combobox with productID
+        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+        String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+
+        if (productId.isEmpty()) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            System.out.println("Please fill in all fields.");
+        } else {
+            try {
+                ProductDAO.getProductById(productId);
+            } catch (Exception e) {
+                // Hantera andra undantag som kan uppstå
+                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+            }
+            productTableView.refresh();
+            ProductDAO.updateProductListFromDB();
+        }
+    }
+
 }
-
-
-}
-
-
-
-
-
