@@ -42,6 +42,9 @@ public class MainController {
     private TextField warehouseTextfieldMaxStock;
 
     @FXML
+    private TextField addressTextField;
+
+    @FXML
     private ComboBox<String> warehouseComboBoxProductName;
 
     @FXML
