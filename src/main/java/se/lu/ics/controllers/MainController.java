@@ -15,6 +15,8 @@ import javafx.scene.control.Button;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -109,6 +111,11 @@ public class MainController {
 
         productComboBoxCategory.setItems(categoriesList);
 
+        List<String> supplierIds = SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
+                .collect(Collectors.toList());
+
+        productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierIds));
+
         // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
@@ -125,33 +132,7 @@ public class MainController {
         System.out.println(WarehouseDAO.getWarehouseList());
 
     }
-    @FXML
-    public void buttonProductAdd_OnClick() {
-        String productName = productTextFieldName.getText();
-    
-        if (productName.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            System.out.println("Please enter a product name.");
-        } else {
-            try {
-                // Auto-generate productId and productCategory
-                String productId = generateProductId(); // Implement this method as needed
-                String productCategory = generateProductCategory(); // Implement this method as needed
-                
-            
-                // måste skapa en instans av klassen någonstans för funka
-                productDAO.createProduct(productId, productName, productCategory);
-            } catch (SQLException e) {
-                // Handle the database-related error
-                e.printStackTrace(); // You can replace this with proper error handling.
-            } catch (Exception e) {
-                // Handle any other exceptions that may occur
-                e.printStackTrace(); // You can replace this with proper error handling.
-            }
-        }
-    }
-    
+
     
 
 }
