@@ -111,7 +111,10 @@ public class MainController {
     private TableView<Product> tableviewProductId;
 
     @FXML
-    private TableColumn<Product, String> columnProductProductName;
+    private TableColumn<Product, String> columnProductSearchIdName;
+
+    @FXML
+    private Label productLabel;
 
     // Supplier
 
@@ -315,21 +318,42 @@ public class MainController {
     @FXML
     public void buttonProductId_OnClick() {
         String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
-
-        if (productId.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            System.out.println("Please fill in all fields.");
+    
+        if (productId == null || productId.isEmpty()) {
+            // Display an error message in the label or somewhere else
+            productLabel.setText("Please select a product ID.");
         } else {
             try {
-                ProductDAO.getProductById(productId);
+                // Call a method to retrieve the product name based on the selected product ID
+                String productName = ProductDAO.getProductNameById(productId);
+                
+                if (productName != null) {
+                    // Clear the error message if a product is found
+                    productLabel.setText("");
+                    
+                    // Clear any previous items in the TableView
+                    tableviewProductId.getItems().clear();
+                    
+                    // Create a new Product object with the retrieved name
+                    Product product = new Product(productId, productName);
+                    
+                    // Add the product to the TableView
+                    tableviewProductId.getItems().add(product);
+                } else {
+                    // Handle the case where the product is not found
+                    productLabel.setText("Product not found.");
+                }
             } catch (Exception e) {
-                // Hantera andra undantag som kan uppstå
-                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
-
+                // Handle other exceptions that may occur
+                e.printStackTrace();
+                
+                // Display an error message in the label or somewhere else
+                productLabel.setText("An error occurred.");
             }
         }
-
     }
+    
+    
+    
 
 }

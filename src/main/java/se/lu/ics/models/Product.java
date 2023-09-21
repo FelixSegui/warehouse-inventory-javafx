@@ -26,6 +26,12 @@ public class Product {
         this.productSupplier = productSupplier;
     }
 
+    public Product(String productId, String productName) {
+        this.productId = productId;
+        this.productName = productName;
+    }
+    
+
     public void addWarehouseStock(WarehouseStock warehouseStock) {
         warehouseStocks.add(warehouseStock);
     }
