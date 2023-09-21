@@ -259,6 +259,7 @@ public void buttonSupplierAdd_OnClick() {
     }
 }
 
+
 // find product from a certain productId
 @FXML
 public void buttonProductId_OnClick() {
