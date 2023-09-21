@@ -15,12 +15,15 @@ public class Supplier {
 
     private String supplierId;
     private String supplierName;
+    private String supplierEmail;
+  
 
     private ObservableList<Product> products = FXCollections.observableArrayList();;
 
-    public Supplier(String supplierId, String supplierName) {
+    public Supplier(String supplierId, String supplierName, String supplierEmail) {
         this.supplierId = supplierId;
         this.supplierName = supplierName;
+        this.supplierEmail = supplierEmail;
     }
 
     public String getSupplierId() {
@@ -46,5 +49,10 @@ public class Supplier {
     public void setProducts(ObservableList<Product> products) {
         this.products = products;
     }
-
+    public String getSupplierEmail() {
+        return supplierEmail;
+    }
+    public void setSupplierEmail(String supplierEmail) {
+        this.supplierEmail = supplierEmail;
+    }
 }

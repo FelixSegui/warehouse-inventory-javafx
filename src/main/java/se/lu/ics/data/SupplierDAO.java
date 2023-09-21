@@ -1,6 +1,5 @@
 package se.lu.ics.data;
 
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,30 +14,30 @@ import se.lu.ics.models.Product;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-
 public class SupplierDAO {
     private Connection connection;
-  
+
     public SupplierDAO(Connection connection) {
-     this.connection = connection;
- }
+        this.connection = connection;
+    }
 
- private static ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
-
+    private static ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
 
     static {
-        updateSupplierListFromDB(); 
-    }   
-    public static void updateSupplierListFromDB(){
+        updateSupplierListFromDB();
+    }
+
+    public static void updateSupplierListFromDB() {
         String query = "SELECT * FROM Supplier";
         try (Connection connection = ConnectionHandler.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query);
-                ResultSet resultSet = statement.executeQuery()) {
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
             supplierList.clear();
             while (resultSet.next()) {
                 String supplierId = resultSet.getString("SupplierID");
                 String supplierName = resultSet.getString("SupplierName");
-                Supplier supplier = new Supplier(supplierId, supplierName);
+                String supplierEmail = resultSet.getString("supplierEmail"); // Retrieve email with lowercase
+                Supplier supplier = new Supplier(supplierId, supplierName, supplierEmail); // Pass email
                 supplierList.add(supplier);
             }
         } catch (SQLException e) {
@@ -46,27 +45,26 @@ public class SupplierDAO {
         }
     }
 
+    public static void createSupplier(String supplierId, String supplierName, String supplierEmail) {
+        String query = "INSERT INTO Supplier (supplierId, supplierName, supplierEmail) VALUES (?, ?, ?)";
+        try (Connection connection = ConnectionHandler.getConnection()) {
 
-   // Modify the createSupplier method in SupplierDAO
-public static void createSupplier(String supplierId, String supplierName) {
-    String query = "INSERT INTO Supplier (supplierId, supplierName) VALUES (?, ?)";
-    try (Connection connection = ConnectionHandler.getConnection()) {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, supplierId);
+            statement.setString(2, supplierName);
+            statement.setString(3, supplierEmail); // Set email parameter with lowercase
+            int rowsInserted = statement.executeUpdate();
 
-        PreparedStatement statement = connection.prepareStatement(query);
-        statement.setString(1, supplierId);
-        statement.setString(2, supplierName);
-        int rowsInserted = statement.executeUpdate();
-
-        if (rowsInserted > 0) {
-            // Supplier added successfully
+            if (rowsInserted > 0) {
+                // Supplier added successfully
+            }
+        } catch (SQLException e) {
+            // Error handling
+            e.printStackTrace();
         }
-    } catch (SQLException e) {
-        // Error handling
-        e.printStackTrace();
     }
-}
 
-        public static String generateSupplierId() {
+    public static String generateSupplierId() {
         // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the supplier ID.
         UUID uuid = UUID.randomUUID();
         String supplierId = "SUP_" + uuid.toString().substring(0, 4); // Assuming you want a 4-character supplier ID
@@ -74,7 +72,7 @@ public static void createSupplier(String supplierId, String supplierName) {
         return supplierId;
     }
 
-    public static Supplier getSupplierById(String supplierId){
+    public static Supplier getSupplierById(String supplierId) {
         for (Supplier supplier : supplierList) {
             if (supplier.getSupplierId().equals(supplierId)) {
                 return supplier;
@@ -83,8 +81,7 @@ public static void createSupplier(String supplierId, String supplierName) {
         return null;
     }
 
- public static ObservableList<Supplier> getSupplierList() {
-    return supplierList;
-}
-
+    public static ObservableList<Supplier> getSupplierList() {
+        return supplierList;
     }
+}

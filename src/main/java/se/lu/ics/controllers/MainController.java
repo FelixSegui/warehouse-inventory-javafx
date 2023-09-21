@@ -110,6 +110,9 @@ public class MainController {
 
     @FXML
     private TextField supplierTextFieldName;
+     
+    @FXML
+    private TextField supplierTextFieldEmail;
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierId;
@@ -142,9 +145,10 @@ public class MainController {
 
         productComboBoxSupplier.setItems(FXCollections.observableArrayList(SupplierDAO.getSupplierList()));
 
-        // Supplier
+        // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
+        columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
         System.out.println(SupplierDAO.getSupplierList());
@@ -213,6 +217,11 @@ public class MainController {
         }
     }
 
+}
+
+
+
+
     @FXML
     public void buttonSupplierAdd_OnClick() {
         String supplierName = supplierTextFieldName.getText();
@@ -244,26 +253,28 @@ public class MainController {
         }
     }
 
-    @FXML
-    public void buttonProductId_OnClick() {
-        // populate combobox with productID
-        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-        String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
 
-        if (productId.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            System.out.println("Please fill in all fields.");
-        } else {
-            try {
-                ProductDAO.getProductById(productId);
-            } catch (Exception e) {
-                // Hantera andra undantag som kan uppstå
-                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
-            }
-            productTableView.refresh();
-            ProductDAO.updateProductListFromDB();
+
+@FXML
+public void buttonProductId_OnClick() {
+   //populate combobox with productID
+    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+            .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+    String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+
+if (productId.isEmpty ()){
+  // Display an error message or take appropriate action to inform the user.
+        // For example, showing a dialog or setting an error label.
+        System.out.println("Please fill in all fields.");
+}
+else {
+        try {
+            ProductDAO.getProductById(productId);
+        }
+         catch (Exception e) {
+            // Hantera andra undantag som kan uppstå
+            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+
         }
     }
 
