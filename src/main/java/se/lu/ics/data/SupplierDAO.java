@@ -49,7 +49,7 @@ public class SupplierDAO {
 
    // Modify the createSupplier method in SupplierDAO
 public static void createSupplier(String supplierId, String supplierName) {
-    String query = "INSERT INTO suppliers (supplierId, supplierName) VALUES (?, ?)";
+    String query = "INSERT INTO Supplier (supplierId, supplierName) VALUES (?, ?)";
     try (Connection connection = ConnectionHandler.getConnection()) {
 
         PreparedStatement statement = connection.prepareStatement(query);
