@@ -146,7 +146,7 @@ public class MainController {
 
         productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierId));
 
-        // Supplier
+        // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
         columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
