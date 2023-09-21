@@ -38,11 +38,11 @@ public class ProductDAO {
                 ResultSet resultSet = statement.executeQuery()) {
             productList.clear();
             while (resultSet.next()) {
-                String productId = resultSet.getString("productID");
+                String productId = resultSet.getString("productId");
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
 
-                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
+                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierID"));
 
                 Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
@@ -76,7 +76,7 @@ public class ProductDAO {
             statement.setString(1, productId);
             statement.setString(2, productName);
             statement.setString(3, productCategory);
-            statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
+            statement.setString(4, productSupplier.getSupplierId());
             int rowsInserted = statement.executeUpdate();
 
             if (rowsInserted > 0) {

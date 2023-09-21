@@ -6,18 +6,18 @@ import javafx.collections.ObservableList;
 public class Warehouse {
     private String warehouseId;
     private String warehouseName;
-    private int MaxCapacity;
-    private String address;
+    private int warehouseMaxCapacity;
+    private String warehouseAddress;
 
     private ObservableList<Product> products = FXCollections.observableArrayList();
 
     private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();
 
-    public Warehouse(String warehouseId, String warehouseName, int MaxCapacity, String address) {
+    public Warehouse(String warehouseId, String warehouseName, int warehouseMaxCapacity, String warehouseAddress) {
         this.warehouseId = warehouseId;
         this.warehouseName = warehouseName;
-        this.MaxCapacity = MaxCapacity;
-        this.address = address;
+        this.warehouseMaxCapacity = warehouseMaxCapacity;
+        this.warehouseAddress = warehouseAddress;
     }
 
     public void addProduct(Product product) {
@@ -36,11 +36,11 @@ public class Warehouse {
         return warehouseName;
     }
 
-    public int getMaxCapacity() {
-        return MaxCapacity;
+    public int getWarehouseMaxCapacity() {
+        return warehouseMaxCapacity;
     }
-    public String getAddress(){
-        return address;
+    public String getWarehouseAddress(){
+        return warehouseAddress;
     }
 
     public void setWarehouseId(String warehouseId) {
@@ -51,11 +51,11 @@ public class Warehouse {
         this.warehouseName = warehouseName;
     }
 
-    public void setMaxCapacity(int MaxCapacity) {
-        this.MaxCapacity = MaxCapacity;
+    public void setWarehouseMaxCapacity(int warehouseMaxCapacity) {
+        this.warehouseMaxCapacity = warehouseMaxCapacity;
     }
-    public void setAddress(String address) {
-        this.address = address;
+    public void setWarehouseAddress(String warehouseAddress) {
+        this.warehouseAddress = warehouseAddress;
 
     }
 
