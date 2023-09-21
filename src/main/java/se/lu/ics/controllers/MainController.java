@@ -111,6 +111,9 @@ public class MainController {
 
     @FXML
     private TextField supplierTextFieldName;
+     
+    @FXML
+    private TextField supplierTextFieldEmail;
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierId;
@@ -118,9 +121,10 @@ public class MainController {
     @FXML
     private TableColumn<Supplier, String> columnSupplierName;
 
-   @FXML
+
+    @FXML
     private TableColumn<Supplier, String> columnSupplierEmail;
-    
+
     @FXML
     private Label supplierMessageLabel;
 
@@ -145,9 +149,10 @@ public class MainController {
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
 
-        // Supplier
+        // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
+        columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
         System.out.println(SupplierDAO.getSupplierList());
@@ -221,17 +226,18 @@ public void buttonWarehouseAdd_OnClick() {
 @FXML
 public void buttonSupplierAdd_OnClick() {
     String supplierName = supplierTextFieldName.getText();
+    String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
 
-    if (supplierName.isEmpty()) {
-        // Display an error message in the label
-        supplierMessageLabel.setText("Please enter the supplier's name.");
+    if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
+        // Display an error message in the label if either name or email is empty
+        supplierMessageLabel.setText("Please enter the supplier's name and email.");
     } else {
         try {
             // Generate a supplier ID (You can use a similar method as for products)
             String supplierId = SupplierDAO.generateSupplierId();
-            
+
             // Call the createSupplier method from the SupplierDAO instance with user input and the generated ID
-            SupplierDAO.createSupplier(supplierId, supplierName);
+            SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
 
             // Optionally, refresh a table or list of suppliers if you have one
             supplierTableView.refresh();
@@ -247,6 +253,7 @@ public void buttonSupplierAdd_OnClick() {
         }
     }
 }
+
 
 @FXML
 public void buttonProductId_OnClick() {

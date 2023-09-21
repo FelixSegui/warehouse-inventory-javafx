@@ -7,15 +7,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Supplier {
-
     private String supplierId;
     private String supplierName;
+    private String email;
+  
 
     private ObservableList<Product> products = FXCollections.observableArrayList();;
 
-    public Supplier(String supplierId, String supplierName) {
+    public Supplier(String supplierId, String supplierName, String email) {
         this.supplierId = supplierId;
         this.supplierName = supplierName;
+        this.email = email;
     }
 
     public String getSupplierId() {
@@ -41,5 +43,10 @@ public class Supplier {
     public void setProducts(ObservableList<Product> products) {
         this.products = products;
     }
-
+    public String getEmail() {
+        return email
+    }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
