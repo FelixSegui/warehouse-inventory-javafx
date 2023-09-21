@@ -21,6 +21,8 @@ public class ProductDAO {
         this.connection = connection;
     }
 
+
+
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
     // Populate the list from the database
@@ -38,13 +40,13 @@ public class ProductDAO {
                 String productId = resultSet.getString("productID");
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
-                int productStock = resultSet.getInt("productStock");
 
-                String supplierId = resultSet.getString("supplierId");
-                String supplierName = resultSet.getString("supplierName");
+               Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
 
-                Product product = new Product(productId, productName, productCategory, productStock, null);
+                Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
+
+
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -66,19 +68,18 @@ public class ProductDAO {
     }
 
     // Create new product
-    public static void createProduct(String productId, String productName, String productCategory, int productStock, Supplier productSupplier) {
-        String query = "INSERT INTO Product (productId, productName, productCategory, productStock, supplierId) VALUES (?, ?, ?, ?, ?)";
+    public static void createProduct(String productId, String productName, String productCategory, Supplier productSupplier) {
+        String query = "INSERT INTO Product (productId, productName, productCategory, supplierId) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, productId);
             statement.setString(2, productName);
             statement.setString(3, productCategory);
-            statement.setInt(4, productStock);
-            statement.setString(5, productSupplier.getSupplierId());
+            statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
             int rowsInserted = statement.executeUpdate();
     
             if (rowsInserted > 0) {
-                Product product = new Product(productId, productName, productCategory, productStock, productSupplier);
+                Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
 
                 productSupplier.getProducts().add(product);
@@ -236,14 +237,13 @@ public class ProductDAO {
         String productId = resultSet.getString("productId");
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
-        int productStock = resultSet.getInt("productStock");
 
         String supplierId = resultSet.getString("supplierId");
         String supplierName = resultSet.getString("supplierName");
     
         Supplier productSupplier = new Supplier(supplierId, supplierName);
     
-        return new Product(productId, productName, productCategory, productStock, productSupplier);
+        return new Product(productId, productName, productCategory, productSupplier);
     }
 
 

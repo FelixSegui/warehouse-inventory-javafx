@@ -68,7 +68,7 @@ public class MainController {
     private ComboBox<String> productComboBoxCategory;
 
     @FXML
-    private ComboBox<String> productComboBoxSupplier;
+    private ComboBox<Supplier> productComboBoxSupplier;
 
     @FXML
     private Button productButtonCreate;
@@ -155,6 +155,7 @@ public class MainController {
     public void buttonProductAdd_OnClick() {
     String productName = productTextFieldName.getText();
     String productCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+    Supplier productSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
 
     if (productName.isEmpty() || productCategory.isEmpty()) {
         // Display an error message or take appropriate action to inform the user.
@@ -166,7 +167,7 @@ public class MainController {
             String productId = ProductDAO.generateProductId();
             
             // Anropa createProduct-metoden från productDAO-instansen med användarens input och den genererade ID:n
-            ProductDAO.createProduct(productId, productName, productCategory);
+            ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
         }
          catch (Exception e) {
             // Hantera andra undantag som kan uppstå

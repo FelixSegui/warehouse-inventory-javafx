@@ -74,6 +74,14 @@ public static void createSupplier(String supplierId, String supplierName) {
         return supplierId;
     }
 
+    public static Supplier getSupplierById(String supplierId){
+        for (Supplier supplier : supplierList) {
+            if (supplier.getSupplierId().equals(supplierId)) {
+                return supplier;
+            }
+        }
+        return null;
+    }
 
  public static ObservableList<Supplier> getSupplierList() {
     return supplierList;
