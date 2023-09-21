@@ -40,8 +40,9 @@ public class WarehouseDAO {
             while (resultSet.next()) {
                 String warehouseId = resultSet.getString("warehouseId");
                 String warehouseName = resultSet.getString("warehouseName");
-                int warhouseMaxCapacity = resultSet.getInt("warehouseMaxCapacity");
-                Warehouse warehouse = new Warehouse(warehouseId, warehouseName, warhouseMaxCapacity);
+                int MaxCapacity = resultSet.getInt("warehouseMaxCapacity");
+                String address = resultSet.getString("address");
+                Warehouse warehouse = new Warehouse(warehouseId, warehouseName, MaxCapacity, address);
                 warehouseList.add(warehouse);
             }
         } catch (SQLException e) {
@@ -49,26 +50,28 @@ public class WarehouseDAO {
         }
     }
 
-    // Create Warehouse
-    public static void createWarehouse(String warehouseId, String warehouseName, int warehouseMaxCapacity) {
-        String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity) VALUES (?, ?, ?)";
-      try (Connection connection = ConnectionHandler.getConnection()) {
-            PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString(1, warehouseId);
-            statement.setString(2, warehouseName);
-            statement.setInt(3, warehouseMaxCapacity);
-            int rowsInserted = statement.executeUpdate();
+   // Create Warehouse
+public static void createWarehouse(String warehouseId, String warehouseName, int MaxCapacity, String address) {
+    String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity, warehouseAddress) VALUES (?, ?, ?, ?)";
+    try (Connection connection = ConnectionHandler.getConnection()) {
+        PreparedStatement statement = connection.prepareStatement(query);
+        statement.setString(1, warehouseId);
+        statement.setString(2, warehouseName);
+        statement.setInt(3, MaxCapacity);
+        statement.setString(4, address); // Set the address parameter
 
-            if (rowsInserted > 0) {
-                Warehouse warehouse = new Warehouse(warehouseId, warehouseName, warehouseMaxCapacity);
-                warehouseList.add(warehouse);
-            }
-        } catch (SQLException e) {
+        int rowsInserted = statement.executeUpdate();
 
-            // TODO: Error handling
-            e.printStackTrace();
+        if (rowsInserted > 0) {
+            Warehouse warehouse = new Warehouse(warehouseId, warehouseName, MaxCapacity, address);
+            warehouseList.add(warehouse);
         }
+    } catch (SQLException e) {
+        // TODO: Error handling
+        e.printStackTrace();
     }
+}
+
 
     
     // Fetch Warehouse by id ------Behövs ej, right??
