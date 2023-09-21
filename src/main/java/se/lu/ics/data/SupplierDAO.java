@@ -53,8 +53,8 @@ public static void createSupplier(String supplierId, String supplierName) {
     try (Connection connection = ConnectionHandler.getConnection()) {
 
         PreparedStatement statement = connection.prepareStatement(query);
-        statement.setString(1, supplier.getSupplierId());
-        statement.setString(2, supplier.getSupplierName());
+        statement.setString(1, supplierId);
+        statement.setString(2, supplierName);
         int rowsInserted = statement.executeUpdate();
 
         if (rowsInserted > 0) {
