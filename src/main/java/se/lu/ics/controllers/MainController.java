@@ -17,6 +17,7 @@ import javafx.scene.control.Button;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -98,6 +99,11 @@ public class MainController {
     @FXML
     private ComboBox<String> productComboBoxProductId;
 
+   
+    @FXML
+    private ComboBox<String> productComboBoxCategoryShowProduct;
+
+
     @FXML
     private Button productButtonShowId;
 
@@ -133,10 +139,12 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
+
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
             "Groceries",
             "Fashion");
+
 
     public void initialize() {
 
@@ -148,9 +156,10 @@ public class MainController {
 
         System.out.println(ProductDAO.getProductList());
 
-        productComboBoxCategory.setItems(categoriesList);
+
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
+
 
         // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
@@ -168,6 +177,19 @@ public class MainController {
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
         System.out.println(WarehouseDAO.getWarehouseList());
+
+
+                // Create an ObservableList to hold your categories
+                ObservableList<String> categories = FXCollections.observableArrayList(
+                    "Electronics", 
+                    "Fashion", 
+                    "Groceries"
+                );
+        
+                // Set the items in the ComboBox to the categories
+                productComboBoxCategory.setItems(categories);
+        
+   
     }
 
     @FXML
@@ -277,27 +299,33 @@ public class MainController {
         }
     }
 
-    @FXML
-    public void buttonProductId_OnClick() {
-        // populate combobox with productID
-        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-        String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+}
 
-        if (productId.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            System.out.println("Please fill in all fields.");
-        } else {
-            try {
-                ProductDAO.getProductById(productId);
-            } catch (Exception e) {
-                // Hantera andra undantag som kan uppstå
-                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
-            }
-            productTableView.refresh();
-            ProductDAO.updateProductListFromDB();
+// find product from a certain productId
+@FXML
+public void buttonProductId_OnClick() {
+   //populate combobox with productID
+    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+            .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+    String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+
+if (productId.isEmpty ()){
+  // Display an error message or take appropriate action to inform the user.
+        // For example, showing a dialog or setting an error label.
+        System.out.println("Please fill in all fields.");
+}
+else {
+        try {
+            ProductDAO.getProductById(productId);
+        }
+         catch (Exception e) {
+            // Hantera andra undantag som kan uppstå
+            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+
         }
     }
+
+}
+
 
 }

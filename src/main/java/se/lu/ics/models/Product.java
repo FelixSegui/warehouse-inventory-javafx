@@ -2,6 +2,7 @@ package se.lu.ics.models;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -13,7 +14,9 @@ public class Product {
     private String productCategory;
     private Supplier productSupplier;
 
-    private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();;
+    private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();
+
+    ObservableList<String> categoriesList = FXCollections.observableArrayList();
 
     public Product(String productId, String productName, String productCategory, Supplier productSupplier) {
         this.productId = productId;
@@ -68,6 +71,16 @@ public class Product {
 
     public void setWarehouseStocks(ObservableList<WarehouseStock> warehouseStocks) {
         this.warehouseStocks = warehouseStocks;
+
+
+    }
+
+    public ObservableList<String> getCategoriesList() {
+        return categoriesList;
+    }
+
+    public void setCategoriesList(ObservableList<String> categoriesList) {
+        this.categoriesList = categoriesList;
     }
 
 }

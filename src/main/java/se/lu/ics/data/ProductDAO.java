@@ -21,6 +21,9 @@ public class ProductDAO {
         this.connection = connection;
     }
 
+
+
+
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
     // Populate the list from the database

@@ -7,6 +7,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Supplier {
+
+    @Override
+    public String toString() {
+        return supplierId;
+    }
+
     private String supplierId;
     private String supplierName;
     private String supplierEmail;
