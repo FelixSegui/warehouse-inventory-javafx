@@ -236,6 +236,7 @@ public class ProductDAO {
         return productId;
     }
 
+
     public static ObservableList<Product> getProductList() {
         return productList;
     }
