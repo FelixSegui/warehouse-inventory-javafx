@@ -35,7 +35,10 @@ public class MainController {
     private Button warehouseButtonCreate;
 
     @FXML
-    private TextField warehouseTextFieldName;
+    private TextField warehouseTextfieldName;
+
+    @FXML
+    private TextField warehouseTextfieldMaxStock;
 
     @FXML
     private ComboBox<String> warehouseComboBoxProductName;
@@ -159,5 +162,35 @@ public class MainController {
         ProductDAO.updateProductListFromDB();
     }
 }
+
+    @FXML
+    public void buttonWarehouseAdd_OnClick() {
+    String warehouseName = warehouseTextfieldName.getText();
+    String warehouseMaxCapacityStr = warehouseTextfieldMaxStock.getText();
+        //Converts the string to an integer
+    if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty()) {
+        // Display an error message or take appropriate action to inform the user.
+        // For example, showing a dialog or setting an error label.
+        System.out.println("Please fill in all fields.");
+    } else {
+        try {
+            // Generate a UUID-based product ID
+            String warehouseId = WarehouseDAO.generateWarehouseId();
+            int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
+            // Anropa createWarehouse-metoden från warehouseDAO-instansen med användarens input och den genererade ID:n
+            WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity);
+        }
+         catch (Exception e) {
+            // Hantera andra undantag som kan uppstå
+            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+        }
+        warehouseTableView.refresh();
+        WarehouseDAO.updateWarehouseListFromDB();
+    }
+}
+
+
+
+
 
 }

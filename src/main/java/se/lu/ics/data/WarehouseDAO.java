@@ -7,6 +7,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
+import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -48,10 +51,8 @@ public class WarehouseDAO {
 
     // Create Warehouse
     public static void createWarehouse(String warehouseId, String warehouseName, int warehouseMaxCapacity) {
-        String query = "INSERT INTO Employee (EmpId, EmpName, EmpSalary) VALUES ('" + warehouseId + "', '"
-                + warehouseName + "', " + warehouseMaxCapacity + ")";
-
-        try (Connection connection = DriverManager.getConnection(query)) {
+        String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity) VALUES (?, ?, ?)";
+      try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, warehouseId);
             statement.setString(2, warehouseName);
@@ -69,6 +70,7 @@ public class WarehouseDAO {
         }
     }
 
+    
     // Fetch Warehouse by id ------Behövs ej, right??
     public Warehouse getWarehouseById(String warehouseId) throws SQLException {
         String sql = "SELECT * FROM warehouses WHERE warehouseId = ?";
@@ -130,7 +132,13 @@ public class WarehouseDAO {
         return warehouse;
     }
     
-    
+      public static String generateWarehouseId() {
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the product ID.
+        UUID uuid = UUID.randomUUID();
+        String warehouseId = "Warehouse_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
+
+        return warehouseId;
+    }
 
     public static ObservableList<Warehouse> getWarehouseList() {
         return warehouseList;
