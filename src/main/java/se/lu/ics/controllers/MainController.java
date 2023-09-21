@@ -67,7 +67,6 @@ public class MainController {
 
     // Product
 
-    private ProductDAO productDAO;
 
     @FXML
     private TableView<Product> productTableView;
@@ -95,6 +94,9 @@ public class MainController {
 
     @FXML
     private TableColumn<Product, String> columnCategory;
+
+    @FXML
+    private TableColumn<Product, Supplier> columnproductSupplier;
 
     @FXML
     private ComboBox<String> productComboBoxProductId;
@@ -151,6 +153,7 @@ public class MainController {
         columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         columnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
+        columnproductSupplier.setCellValueFactory(new PropertyValueFactory<>("productSupplier"));
         productTableView.setItems(ProductDAO.getProductList());
 
         System.out.println(ProductDAO.getProductList());

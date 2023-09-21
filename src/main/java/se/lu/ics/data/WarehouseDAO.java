@@ -36,7 +36,7 @@ public class WarehouseDAO {
                 String warehouseId = resultSet.getString("warehouseId");
                 String warehouseName = resultSet.getString("warehouseName");
                 int MaxCapacity = resultSet.getInt("warehouseMaxCapacity");
-                String address = resultSet.getString("warehouseAddress"); // Updated to retrieve address
+                String address = resultSet.getString("warehouseLocation"); // Updated to retrieve address
                 Warehouse warehouse = new Warehouse(warehouseId, warehouseName, MaxCapacity, address);
                 warehouseList.add(warehouse);
             }
@@ -47,7 +47,7 @@ public class WarehouseDAO {
 
     // Create Warehouse
     public static void createWarehouse(String warehouseId, String warehouseName, int MaxCapacity, String address) {
-        String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity, warehouseAddress) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity, warehouseLocation) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, warehouseId);
@@ -122,7 +122,7 @@ public class WarehouseDAO {
         String warehouseId = resultSet.getString("warehouseId");
         String warehouseName = resultSet.getString("warehouseName");
         int maxCapacity = resultSet.getInt("warehouseMaxCapacity");
-        String address = resultSet.getString("warehouseAddress"); // Updated to retrieve address
+        String address = resultSet.getString("warehouseLocation"); // Updated to retrieve address
 
         Warehouse warehouse = new Warehouse(warehouseId, warehouseName, maxCapacity, address);
         return warehouse;

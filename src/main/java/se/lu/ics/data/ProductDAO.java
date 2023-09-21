@@ -38,11 +38,11 @@ public class ProductDAO {
                 ResultSet resultSet = statement.executeQuery()) {
             productList.clear();
             while (resultSet.next()) {
-                String productId = resultSet.getString("productID");
+                String productId = resultSet.getString("productId");
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
 
-                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
+                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierID"));
 
                 Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
@@ -70,13 +70,13 @@ public class ProductDAO {
     // Create new product
     public static void createProduct(String productId, String productName, String productCategory,
             Supplier productSupplier) {
-        String query = "INSERT INTO Product (productId, productName, productCategory, supplierId) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO Product (productId, productName, productCategory, supplierID) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, productId);
             statement.setString(2, productName);
             statement.setString(3, productCategory);
-            statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
+            statement.setString(4, productSupplier.getSupplierId());
             int rowsInserted = statement.executeUpdate();
 
             if (rowsInserted > 0) {
@@ -123,13 +123,14 @@ public class ProductDAO {
     }
 
     // Update products
-    public void updateProduct(Product product) throws SQLException {
-        String sql = "UPDATE Product SET productName = ?, productCategory = ?, stock = ? WHERE productId = ?";
+    public void updateProduct(String productId, String productName, String productCategory, Supplier productSupplier) throws SQLException {
+        String sql = "UPDATE Product SET productName = ?, productCategory = ? supplierID ? WHERE productId = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, product.getProductName());
-            statement.setString(2, product.getProductCategory());
-            statement.setString(4, product.getProductId());
+            statement.setString(1, productId);
+            statement.setString(2, productName);
+            statement.setString(4, productCategory);
+            statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
 
             int rowsUpdated = statement.executeUpdate();
 

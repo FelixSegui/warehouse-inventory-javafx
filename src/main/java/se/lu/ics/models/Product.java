@@ -14,6 +14,7 @@ public class Product {
     private String productCategory;
     private Supplier productSupplier;
 
+
     private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();
 
     ObservableList<String> categoriesList = FXCollections.observableArrayList();
