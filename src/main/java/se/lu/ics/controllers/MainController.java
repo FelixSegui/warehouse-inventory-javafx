@@ -152,10 +152,7 @@ public class MainController {
 
         System.out.println(ProductDAO.getProductList());
 
-
-
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
-
 
         // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
@@ -174,21 +171,20 @@ public class MainController {
 
         System.out.println(WarehouseDAO.getWarehouseList());
 
+        // Create an ObservableList to hold your categories
+        ObservableList<String> categories = FXCollections.observableArrayList(
+                "Electronics",
+                "Fashion",
+                "Groceries");
 
-                // Create an ObservableList to hold your categories
-                ObservableList<String> categories = FXCollections.observableArrayList(
-                    "Electronics", 
-                    "Fashion", 
-                    "Groceries"
-                );
-        
-                // Set the items in the ComboBox to the categories
-                productComboBoxCategory.setItems(categories);
+        // Set the items in the ComboBox to the categories
+        productComboBoxCategory.setItems(categories);
 
-                productComboBoxCategoryShowProduct.setItems(categories);
-          
-                //populate combobox with productID
-    productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId).collect(Collectors.toCollection(FXCollections::observableArrayList)));
+        productComboBoxCategoryShowProduct.setItems(categories);
+
+        // populate combobox with productID
+        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
     }
 
@@ -220,26 +216,20 @@ public class MainController {
     }
 
     @FXML
-    private void productButtonDelete(ActionEvent event) {
+    private void productButtonDelete_OnClick() {
 
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
-        if (selectedProduct != null)
-            ;
+        if (selectedProduct != null);
 
-        String productId = columnProductId.getCellData(selectedProduct);
-
-        try {
-            productDAO.deleteProduct(productId);
-            System.out.println("Product deleted successfully.");
-        } catch (SQLException e) {
-            System.err.println("Failed to delete product: " + e.getMessage());
-            // You can show an error message or handle the exception as needed.
+        String productId = selectedProduct.getProductId();
+            ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
+            ProductDAO.updateProductListFromDB();
+            productTableView.setItems(ProductDAO.getProductList());
         }
-        productTableView.refresh();
-        ProductDAO.updateProductListFromDB();
-    }
+    
+
 
     @FXML
     public void buttonWarehouseAdd_OnClick() {

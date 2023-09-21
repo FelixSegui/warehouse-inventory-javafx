@@ -138,22 +138,25 @@ public class ProductDAO {
             }
         }
     }
+    public static void deleteProduct(String productId) {
+        String query = "DELETE FROM Product WHERE productId = ?";
 
-    public void deleteProduct(String productId) throws SQLException {
-        String sql = "DELETE FROM Product WHERE productId = ?";
-    
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
             statement.setString(1, productId);
-    
-            int rowsDeleted = statement.executeUpdate();
-    
-            if (rowsDeleted == 0) {
-                throw new SQLException("Failed to delete product. Product with ID not found.");
-            }
-           
 
+            int rowsDeleted = statement.executeUpdate();
+
+            if (rowsDeleted > 0) {
+                // If one or more rows were deleted, remove the product from the observable list
+                productList.removeIf(product -> product.getProductId().equals(productId));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // Handle database-related errors
         }
     }
+         
 
 
     // list for products by a certain category
