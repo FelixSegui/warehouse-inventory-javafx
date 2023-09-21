@@ -7,6 +7,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
 import se.lu.ics.models.Supplier;
 import se.lu.ics.models.Warehouse;
 import se.lu.ics.models.Product;
@@ -45,16 +47,33 @@ public class SupplierDAO {
     }
 
 
-    public void createSupplier(Supplier supplier) throws SQLException {
-        String sql = "INSERT INTO supplier (supplierId, supplierName) VALUES (?, ?)";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, supplier.getSupplierId());
-            statement.setString(2, supplier.getSupplierName());
-            statement.executeUpdate();
-        }
- 
+   // Modify the createSupplier method in SupplierDAO
+public static void createSupplier(String supplierId, String supplierName) {
+    String query = "INSERT INTO suppliers (supplierId, supplierName) VALUES (?, ?)";
+    try (Connection connection = ConnectionHandler.getConnection()) {
 
-     }
+        PreparedStatement statement = connection.prepareStatement(query);
+        statement.setString(1, supplier.getSupplierId());
+        statement.setString(2, supplier.getSupplierName());
+        int rowsInserted = statement.executeUpdate();
+
+        if (rowsInserted > 0) {
+            // Supplier added successfully
+        }
+    } catch (SQLException e) {
+        // Error handling
+        e.printStackTrace();
+    }
+}
+
+        public static String generateSupplierId() {
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the supplier ID.
+        UUID uuid = UUID.randomUUID();
+        String supplierId = "SUP_" + uuid.toString().substring(0, 4); // Assuming you want a 4-character supplier ID
+
+        return supplierId;
+    }
+
 
  public static ObservableList<Supplier> getSupplierList() {
     return supplierList;
