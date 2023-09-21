@@ -8,6 +8,7 @@ import se.lu.ics.models.Product;
 import se.lu.ics.models.Warehouse;
 import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -97,6 +98,8 @@ public class MainController {
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierName;
+      @FXML
+    private Label supplierMessageLabel;
 
     private ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
@@ -189,7 +192,37 @@ public class MainController {
 }
 
 
+@FXML
+public void buttonSupplierAdd_OnClick() {
+    String supplierName = supplierTextFieldName.getText();
 
+    if (supplierName.isEmpty()) {
+        // Display an error message in the label
+        supplierMessageLabel.setText("Please enter the supplier's name.");
+    } else {
+        try {
+            // Generate a supplier ID (You can use a similar method as for products)
+            String supplierId = SupplierDAO.generateSupplierId();
+            
+            // Call the createSupplier method from the SupplierDAO instance with user input and the generated ID
+            SupplierDAO.createSupplier(supplierId, supplierName);
 
+            // Optionally, refresh a table or list of suppliers if you have one
+            supplierTableView.refresh();
+
+            // Optionally, update the supplier list from the database
+            SupplierDAO.updateSupplierListFromDB();
+
+            // Set a success message in the label
+            supplierMessageLabel.setText(supplierName + " has been added.");
+        } catch (Exception e) {
+            // Handle other exceptions that may occur
+            supplierMessageLabel.setText("An error occurred: " + e.getMessage());
+        }
+    }
+}
 
 }
+
+
+
