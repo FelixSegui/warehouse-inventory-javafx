@@ -16,6 +16,7 @@ import javafx.scene.control.Button;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import javafx.collections.FXCollections;
@@ -133,6 +134,33 @@ public class MainController {
 
     }
 
-    
+    @FXML
+    public void buttonProductAdd_OnClick() {
+    String productName = productTextFieldName.getText();
+    String productCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+
+    if (productName.isEmpty() || productCategory.isEmpty()) {
+        // Display an error message or take appropriate action to inform the user.
+        // For example, showing a dialog or setting an error label.
+        System.out.println("Please fill in all fields.");
+    } else {
+        try {
+            // Generate a UUID-based product ID
+            String productId = generateProductId();
+            
+            // Anropa createProduct-metoden från productDAO-instansen med användarens input och den genererade ID:n
+            ProductDAO.createProduct(productId, productName, productCategory);
+        }
+         catch (Exception e) {
+            // Hantera andra undantag som kan uppstå
+            e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+        }
+    }
+}
+
+private String generateProductId() {
+    // Generate a random UUID and return it as a string
+    return UUID.randomUUID().toString();
+}
 
 }

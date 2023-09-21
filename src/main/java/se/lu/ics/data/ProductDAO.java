@@ -58,7 +58,7 @@ public class ProductDAO {
     }
 
     // Create new product
-    public void createProduct(String productId, String productName, String productCategory) {
+    public static void createProduct(String productId, String productName, String productCategory) {
         String query = "INSERT INTO products (productId, productName, productCategory) VALUES (?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
 
