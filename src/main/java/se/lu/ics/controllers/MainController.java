@@ -42,6 +42,9 @@ public class MainController {
     private TextField warehouseTextfieldMaxStock;
 
     @FXML
+    private TextField addressTextField;
+
+    @FXML
     private ComboBox<String> warehouseComboBoxProductName;
 
     @FXML
@@ -118,6 +121,7 @@ public class MainController {
     @FXML
     private TableColumn<Supplier, String> columnSupplierName;
 
+
     @FXML
     private TableColumn<Supplier, String> columnSupplierEmail;
 
@@ -141,10 +145,9 @@ public class MainController {
 
         productComboBoxCategory.setItems(categoriesList);
 
-        List<String> supplierIds = SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
-                .collect(Collectors.toList());
 
-        productComboBoxSupplier.setItems(FXCollections.observableArrayList(supplierId));
+
+        productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
 
         // Supplier!
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));

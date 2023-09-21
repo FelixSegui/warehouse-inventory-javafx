@@ -3,23 +3,33 @@ package se.lu.ics.models;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 public class Product {
 
     private String productId;
     private String productName;
     private String productCategory;
     private Supplier productSupplier;
-    private int productStock;
+
+    private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();;
 
     public Product(String productId, String productName, String productCategory, Supplier productSupplier) {
         this.productId = productId;
         this.productName = productName;
         this.productCategory = productCategory;
         this.productSupplier = productSupplier;
-        // Initialize productStock to a default value, e.g., 0
-        this.productStock = productStock;
     }
-   
+
+    public void addWarehouseStock(WarehouseStock warehouseStock) {
+        warehouseStocks.add(warehouseStock);
+    }
+
+    public void removeWarehouseStock(WarehouseStock warehouseStock) {
+        warehouseStocks.remove(warehouseStock);
+    }
+
     public String getProductId() {
         return productId;
     }
@@ -44,14 +54,6 @@ public class Product {
         this.productName = name;
     }
 
-    public int getProductStock() {
-        return productStock;
-    }
-
-    public void setProductStock(int stock) {
-        this.productStock = stock;
-    }
-
     public Supplier getProductSupplier() {
         return productSupplier;
     }
@@ -60,6 +62,12 @@ public class Product {
         this.productSupplier = productSupplier;
     }
 
+    public ObservableList<WarehouseStock> getWarehouseStocks() {
+        return warehouseStocks;
+    }
 
+    public void setWarehouseStocks(ObservableList<WarehouseStock> warehouseStocks) {
+        this.warehouseStocks = warehouseStocks;
+    }
 
 }

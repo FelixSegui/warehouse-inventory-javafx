@@ -21,8 +21,6 @@ public class ProductDAO {
         this.connection = connection;
     }
 
-
-
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
     // Populate the list from the database
@@ -41,11 +39,10 @@ public class ProductDAO {
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
 
-               Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
+                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
 
                 Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
-
 
             }
         } catch (SQLException e) {
@@ -68,7 +65,8 @@ public class ProductDAO {
     }
 
     // Create new product
-    public static void createProduct(String productId, String productName, String productCategory, Supplier productSupplier) {
+    public static void createProduct(String productId, String productName, String productCategory,
+            Supplier productSupplier) {
         String query = "INSERT INTO Product (productId, productName, productCategory, supplierId) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
@@ -77,21 +75,19 @@ public class ProductDAO {
             statement.setString(3, productCategory);
             statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
             int rowsInserted = statement.executeUpdate();
-    
+
             if (rowsInserted > 0) {
                 Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
 
                 productSupplier.getProducts().add(product);
 
-                
             }
         } catch (SQLException e) {
             // Handle the exception (log or throw)
             e.printStackTrace();
         }
     }
-    
 
     // get product by ID
     public static Product getProductById(String productId) throws SQLException {
@@ -240,21 +236,20 @@ public class ProductDAO {
 
         String supplierId = resultSet.getString("supplierId");
         String supplierName = resultSet.getString("supplierName");
-    
+
         Supplier productSupplier = new Supplier(supplierId, supplierName);
-    
+
         return new Product(productId, productName, productCategory, productSupplier);
     }
 
-
     public static String generateProductId() {
-        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the product ID.
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a
+        // portion of it as the product ID.
         UUID uuid = UUID.randomUUID();
         String productId = "PROD_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
 
         return productId;
     }
-
 
     public static ObservableList<Product> getProductList() {
         return productList;
