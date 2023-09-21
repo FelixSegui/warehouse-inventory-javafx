@@ -91,6 +91,9 @@ public class MainController {
 
     @FXML
     private ComboBox<String> productComboBoxProductId;
+   
+    @FXML
+    private ComboBox<String> productComboBoxCategoryShowProduct;
 
     @FXML
     private Button productButtonShowId;
