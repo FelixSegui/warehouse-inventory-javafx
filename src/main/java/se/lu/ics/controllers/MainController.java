@@ -1,6 +1,7 @@
 package se.lu.ics.controllers;
 
 import se.lu.ics.data.ConnectionHandler;
+import se.lu.ics.data.MetaDAO;
 import se.lu.ics.data.ProductDAO;
 import se.lu.ics.data.StockDAO;
 import se.lu.ics.data.SupplierDAO;
@@ -468,7 +469,7 @@ public class MainController {
      private void onExecuteButton_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = WarehouseDAO.getTableNamesFromInformationSchema();
+         List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
      
          // Display the SQL query result in the TextArea
          metaNamesOfAllTables.clear();
