@@ -192,8 +192,15 @@ public class MainController {
 
     @FXML
     private Button ButtonmetadataButtonNamesOfTables;
+    
     @FXML
     private TextArea metaNamesOfAllTables;
+
+    @FXML
+    private Button ButtonmetadataButtonNamesOfPrimarykeys;
+
+    @FXML
+    private TextArea metaNamesOfAllPrimaryKeys;
 
     // Excel
     @FXML
@@ -464,9 +471,9 @@ public class MainController {
 
     }
 
-     //Makes sql querry for metadata
+     //Makes sql querry for metadata name of all tables
      @FXML
-     private void onExecuteButton_OnClick(ActionEvent event) {
+     private void buttonmetadataButtonNamesOfTables_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
@@ -477,4 +484,23 @@ public class MainController {
              metaNamesOfAllTables.appendText(tableName + "\n");
          }
      }
+
+
+  //Makes sql querry for metadata names for all primary keys
+     @FXML
+     private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllPrimaryKeys.clear();
+         for (String tableName : tableNames) {
+            metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
+         }
+     }
+
+
+
+
 }
