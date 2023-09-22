@@ -299,6 +299,8 @@ public class MainController {
         }
     }
 
+/* 
+
     @FXML
     public void buttonAddProductToWarehouse_OnClick() {
         String productId = warehouseComboBoxProductId.getSelectionModel().getSelectedItem();
@@ -321,6 +323,7 @@ public class MainController {
         }
     }
 
+    */
     //Buttons in supplier tab
 
     @FXML
