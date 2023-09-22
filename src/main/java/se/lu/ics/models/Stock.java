@@ -1,12 +1,12 @@
 package se.lu.ics.models;
 
-public class WarehouseStock {
+public class Stock {
 
     private Product product;
     private Warehouse warehouse;
     private int stockLevel;
 
-    public WarehouseStock(Product product, Warehouse warehouse, int stockLevel) {
+    public Stock(Product product, Warehouse warehouse, int stockLevel) {
         this.product = product;
         this.warehouse = warehouse;
         this.stockLevel = stockLevel;
