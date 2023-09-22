@@ -136,10 +136,19 @@ public class MainController {
     private Button supplierButtonDelete;
 
     @FXML
+    private Button supplierButtonShowById;
+
+    @FXML
     private TextField supplierTextFieldName;
 
     @FXML
     private TextField supplierTextFieldEmail;
+
+    @FXML
+    private TextArea supplierInformationById;
+
+    @FXML
+    private ComboBox<String> productComboBoxSupplierId;
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierId;
@@ -258,6 +267,9 @@ public class MainController {
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
         System.out.println(SupplierDAO.getSupplierList());
+
+        productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
         // Warehouse
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
@@ -448,6 +460,26 @@ public class MainController {
             }
         }
     }
+    @FXML
+    public void buttonSupplierId_OnClick() {
+        try {
+            String supplierId = productComboBoxSupplierId.getValue();
+
+            if (supplierId != null) {
+                Supplier supplier = SupplierDAO.getSupplierById(supplierId);
+                supplierInformationById.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
+                        + supplier.getSupplierName() + "\n" + "Supplier email: " + supplier.getSupplierEmail());
+
+            } else {
+                // Display an error message in the label or somewhere else
+                //productInformationById.setText("Please select a Supplier ID.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); // You can replace this with appropriate error handling.
+        }
+
+    }
 
     // find product from a certain productId
     @FXML
@@ -472,6 +504,7 @@ public class MainController {
 
     }
 
+    //show product from a certain category
     @FXML
     public void productButtonSearchCategory_OnClick() {
         try {

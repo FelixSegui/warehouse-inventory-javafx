@@ -109,15 +109,28 @@ public class SupplierDAO {
         }
     }
 
-    public static Supplier getSupplierById(String supplierId) {
-        for (Supplier supplier : supplierList) {
-            if (supplier.getSupplierId().equals(supplierId)) {
-                return supplier;
+    public static Supplier getSupplierById(String supplierId) throws SQLException {
+        String sql = "SELECT * FROM Supplier WHERE supplierId = ?";
+
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+
+            preparedStatement.setString(1, supplierId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    String tempSupplierId = resultSet.getString("supplierId");  
+                    String supplierName = resultSet.getString("supplierName");
+                    String supplierEmail = resultSet.getString("supplierEmail");
+                    
+                    return new Supplier(tempSupplierId, supplierName, supplierEmail);
+                }
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
         return null;
     }
-
     public static ObservableList<Supplier> getSupplierList() {
         return supplierList;
     }
