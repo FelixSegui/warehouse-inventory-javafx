@@ -178,7 +178,11 @@
       </Tab>
       <Tab text="Metadata">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <Button fx:id="ButtonmetadataButtonNamesOfTables" layoutX="94.0" layoutY="106.0" mnemonicParsing="false" onAction="#onExecuteButton_OnClick" prefHeight="25.0" prefWidth="240.0" text="Names of all tables in database" />
+                  <TextArea fx:id="metaNamesOfAllTables" layoutX="527.0" layoutY="74.0" prefHeight="200.0" prefWidth="200.0" />
+               </children></AnchorPane>
         </content>
       </Tab>
   </tabs>

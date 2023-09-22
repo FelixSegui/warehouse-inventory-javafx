@@ -148,6 +148,24 @@ public class WarehouseDAO {
 
         return warehouseId;
     }
+//metadata ska flyttas till egen dao
+    public static List<String> getTableNamesFromInformationSchema() {
+        String sql = "SELECT table_name FROM information_schema.tables";
+        List<String> tableNames = new ArrayList<>();
+
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("table_name");
+                tableNames.add(tableName);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
 
     public static ObservableList<Warehouse> getWarehouseList() {
         return warehouseList;
