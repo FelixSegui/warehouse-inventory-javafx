@@ -367,6 +367,13 @@ public class MainController {
     @FXML
     public void buttonProductId_OnClick() {
         String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+
+
+        if (productId != null){
+            Product product = ProductDAO.getProductNameById(productId);
+            
+
+        }
     
         if (productId == null || productId.isEmpty()) {
             // Display an error message in the label or somewhere else
@@ -381,6 +388,7 @@ public class MainController {
     
     
     
+    }   
 
 }
     }

@@ -14,8 +14,9 @@ public class Product {
     private String productCategory;
     private Supplier productSupplier;
 
+    private ObservableList<Stock> stocksList = FXCollections.observableArrayList();
 
-    private ObservableList<Stock> warehouseStocks = FXCollections.observableArrayList();
+    private ObservableList<Warehouse> warehousesList = FXCollections.observableArrayList();
 
     public Product(String productId, String productName, String productCategory, Supplier productSupplier) {
         this.productId = productId;
@@ -24,17 +25,21 @@ public class Product {
         this.productSupplier = productSupplier;
     }
 
-    public Product(String productId, String productName) {
-        this.productId = productId;
-        this.productName = productName;
-    }
 
     public void addWarehouseStock(Stock warehouseStock) {
-        warehouseStocks.add(warehouseStock);
+        stocksList.add(warehouseStock);
     }
 
     public void removeWarehouseStock(Stock warehouseStock) {
-        warehouseStocks.remove(warehouseStock);
+        stocksList.remove(warehouseStock);
+    }
+
+    public void addWarehouse(Warehouse warehouse) {
+        warehousesList.add(warehouse);
+    }
+
+    public void removeWarehouse(Warehouse warehouse) {
+        warehousesList.remove(warehouse);
     }
 
     public String getProductId() {
@@ -70,11 +75,11 @@ public class Product {
     }
 
     public ObservableList<Stock> getWarehouseStocks() {
-        return warehouseStocks;
+        return stocksList;
     }
 
-    public void setWarehouseStocks(ObservableList<Stock> warehouseStocks) {
-        this.warehouseStocks = warehouseStocks;
+    public void setStocksList(ObservableList<Stock> stocksList) {
+        this.stocksList = stocksList;
 
 
     }
