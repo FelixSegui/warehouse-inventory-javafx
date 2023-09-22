@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -67,7 +68,7 @@ public class MainController {
     @FXML
     private TableView<Product> productTableView;
 
-   @FXML
+    @FXML
     private TableView<Product> tableviewProductCategory;
 
     @FXML
@@ -162,6 +163,9 @@ public class MainController {
     private TableColumn<Stock, String> columnWarehouseStockId;
 
     @FXML
+    private TableColumn<Stock, Integer> columnStockLevel;
+
+    @FXML
     private ComboBox<String> warehouseComboBoxProductId;
 
     @FXML
@@ -248,6 +252,16 @@ public class MainController {
 
         warehouseComboBoxWarehouseId.setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+
+        // Stock
+        columnProductStockId.setCellValueFactory(
+                cellData -> new SimpleStringProperty(cellData.getValue().getProduct().getProductId()));
+        columnWarehouseStockId.setCellValueFactory(
+                cellData -> new SimpleStringProperty(cellData.getValue().getWarehouse().getWarehouseId()));
+        columnStockLevel.setCellValueFactory(new PropertyValueFactory<>("stockLevel"));
+        warehouseProductTableView.setItems(StockDAO.getStockList());
+
+        System.out.println(StockDAO.getStockList());
 
     }
 
@@ -463,17 +477,58 @@ public class MainController {
 
     }
 
-     //Makes sql querry for metadata
-     @FXML
-     private void onExecuteButton_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = WarehouseDAO.getTableNamesFromInformationSchema();
-     
-         // Display the SQL query result in the TextArea
-         metaNamesOfAllTables.clear();
-         for (String tableName : tableNames) {
-             metaNamesOfAllTables.appendText(tableName + "\n");
-         }
-     }
+    // Update stock
+    @FXML
+    public void buttonUpdateStock_OnClick() {
+        try {
+            String productId = columnProductStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String warehouseId = columnWarehouseStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String stockLevelString = textFieldAddStock.getText();
+
+            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
+                // Display an error message or take appropriate action to inform the user.
+                // For example, showing a dialog or setting an error label.
+                // System.out.println("Please fill in all fields.");
+                textAreaDisplayUpdate.setText("Please fill in all fields.");
+
+            } else {
+
+                int stockLevel = Integer.parseInt(stockLevelString);
+
+                // Get the corresponding Warehouse object from the selected product ID
+                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
+
+                // Get the corresponding Product object from the selected product ID
+                Product product = ProductDAO.getProductNameById(productId);
+
+                // Call the createStock method with the Product and Warehouse objects and other
+                // parameters
+                StockDAO.updateStock(product, warehouse, stockLevel);
+
+                textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
+                        + warehouseId + " with stock level " + stockLevel);
+            }
+            StockDAO.updateProductAndWarehouseListsFromDB();
+            warehouseProductTableView.setItems(StockDAO.getStockList());
+
+        } catch (Exception e) {
+            // Handle other exceptions that may occur
+            e.printStackTrace(); // You can replace this with proper error handling.
+        }
+
+    }
+
+    // Makes sql querry for metadata
+    @FXML
+    private void onExecuteButton_OnClick(ActionEvent event) {
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = WarehouseDAO.getTableNamesFromInformationSchema();
+
+        // Display the SQL query result in the TextArea
+        metaNamesOfAllTables.clear();
+        for (String tableName : tableNames) {
+            metaNamesOfAllTables.appendText(tableName + "\n");
+        }
+    }
 }

@@ -26,31 +26,20 @@ public class StockDAO {
         try (Connection connection = ConnectionHandler.getConnection();
                 PreparedStatement statement = connection.prepareStatement(query);
                 ResultSet resultSet = statement.executeQuery()) {
-
-            ProductDAO.getProductList().clear();
-            WarehouseDAO.getWarehouseList().clear();
+            stocksList.clear();
 
             while (resultSet.next()) {
                 Product product = ProductDAO.getProductNameById(resultSet.getString("productId"));
                 Warehouse warehouse = WarehouseDAO.getWarehouseById(resultSet.getString("warehouseId"));
                 int stockLevel = resultSet.getInt("stock");
 
-                if (product == null || warehouse == null) {
-                    // Handle the case where either the product or warehouse is not found
-                    // You can log an error, skip this record, or take other appropriate action
-                    continue;
-                }
-
                 Stock stock = new Stock(product, warehouse, stockLevel);
-
-                // Add the product to the warehouse if needed
-                warehouse.addProduct(product);
-                product.addWarehouse(warehouse);
-
-                // Add the stock to the warehouse and product
-                warehouse.addWarehouseStock(stock);
+                stocksList.add(stock);
                 product.addWarehouseStock(stock);
+                warehouse.addWarehouseStock(stock);
             }
+
+    
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -78,12 +67,42 @@ public class StockDAO {
             e.printStackTrace();
         }
 
-
-
     }
 
-
+    public static void updateStock(Product product, Warehouse warehouse, int newStockLevel) throws SQLException {
+        String updateQuery = "UPDATE Stock SET stock = ? WHERE productId = ? AND warehouseId = ?";
+        
+        try (Connection connection = ConnectionHandler.getConnection()) {
+            PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
+            updateStatement.setInt(1, newStockLevel);
+            updateStatement.setString(2, product.getProductId());
+            updateStatement.setString(3, warehouse.getWarehouseId());
+            
+            int rowsUpdated = updateStatement.executeUpdate();
+            
+            if (rowsUpdated > 0) {
+                // Update was successful, update the in-memory stocksList
+                Stock existingStock = findStock(product, warehouse);
+                if (existingStock != null) {
+                    existingStock.setStockLevel(newStockLevel);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
     
+    // Helper method to find a stock in the in-memory list
+    private static Stock findStock(Product product, Warehouse warehouse) {
+        for (Stock stock : stocksList) {
+            if (stock.getProduct().equals(product) && stock.getWarehouse().equals(warehouse)) {
+                return stock;
+            }
+        }
+        return null;
+    }
+    
+
 
     // Other methods...
 
