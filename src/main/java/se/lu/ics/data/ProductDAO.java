@@ -89,8 +89,9 @@ public class ProductDAO {
         }
     }
 
+    //Find product by productId
     public static Product getProductNameById(String productId) throws SQLException {
-        String sql = "SELECT productName FROM Product WHERE productId = ?";
+        String sql = "SELECT * FROM Product WHERE productId = ?";
 
         try (Connection connection = ConnectionHandler.getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(sql)) {

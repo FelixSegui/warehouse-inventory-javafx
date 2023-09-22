@@ -113,8 +113,6 @@ public class MainController {
     @FXML
     private TableColumn<Product, String> columnProductSearchIdName;
 
-    @FXML
-    private Label productLabel;
 
     @FXML
     private TextArea productInformationById;
@@ -148,7 +146,6 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
-
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
             "Groceries",
@@ -166,7 +163,6 @@ public class MainController {
         System.out.println(ProductDAO.getProductList());
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
-
 
         // populate comboboxes in Product tab
         ObservableList<String> categories = FXCollections.observableArrayList(
@@ -206,14 +202,9 @@ public class MainController {
         warehouseComboBoxWarehouseId.setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
-
-            
-
-
     }
 
-
-    //Buttons in product tab
+    // Buttons in product tab
     @FXML
     public void buttonProductAdd_OnClick() {
         String productName = productTextFieldName.getText();
@@ -257,9 +248,7 @@ public class MainController {
         productTableView.setItems(ProductDAO.getProductList());
     }
 
-
-
-    //Buttons in warehouse tab
+    // Buttons in warehouse tab
 
     @FXML
     private void supplierButtonDelete_OnClick() {
@@ -275,7 +264,6 @@ public class MainController {
         SupplierDAO.updateSupplierListFromDB();
         supplierTableView.setItems(SupplierDAO.getSupplierList());
     }
-
 
     @FXML
     public void buttonWarehouseAdd_OnClick() {
@@ -304,32 +292,34 @@ public class MainController {
         }
     }
 
-/* 
-
-    @FXML
-    public void buttonAddProductToWarehouse_OnClick() {
-        String productId = warehouseComboBoxProductId.getSelectionModel().getSelectedItem();
-        String warehouseId = warehouseComboBoxWarehouseId.getSelectionModel().getSelectedItem();
-
-        if (productId.isEmpty() || warehouseId.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            System.out.println("Please fill in all fields.");
-        } else {
-            try {
-                // Call the addProductToWarehouse method with the product ID and warehouse ID
-                WarehouseDAO.addProductToWarehouse(productId, warehouseId);
-            } catch (Exception e) {
-                // Handle other exceptions that may occur
-                e.printStackTrace(); // You can replace this with proper error handling.
-            }
-            warehouseTableView.refresh();
-            WarehouseDAO.updateWarehouseListFromDB();
-        }
-    }
-
-    */
-    //Buttons in supplier tab
+    /*
+     * 
+     * @FXML
+     * public void buttonAddProductToWarehouse_OnClick() {
+     * String productId =
+     * warehouseComboBoxProductId.getSelectionModel().getSelectedItem();
+     * String warehouseId =
+     * warehouseComboBoxWarehouseId.getSelectionModel().getSelectedItem();
+     * 
+     * if (productId.isEmpty() || warehouseId.isEmpty()) {
+     * // Display an error message or take appropriate action to inform the user.
+     * // For example, showing a dialog or setting an error label.
+     * System.out.println("Please fill in all fields.");
+     * } else {
+     * try {
+     * // Call the addProductToWarehouse method with the product ID and warehouse ID
+     * WarehouseDAO.addProductToWarehouse(productId, warehouseId);
+     * } catch (Exception e) {
+     * // Handle other exceptions that may occur
+     * e.printStackTrace(); // You can replace this with proper error handling.
+     * }
+     * warehouseTableView.refresh();
+     * WarehouseDAO.updateWarehouseListFromDB();
+     * }
+     * }
+     * 
+     */
+    // Buttons in supplier tab
 
     @FXML
     public void buttonSupplierAdd_OnClick() {
@@ -366,30 +356,23 @@ public class MainController {
     // find product from a certain productId
     @FXML
     public void buttonProductId_OnClick() {
-        String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
+        try {
+        String productId = productComboBoxProductId.getValue();
 
-
-        if (productId != null){
+        if (productId != null) {
             Product product = ProductDAO.getProductNameById(productId);
-            
+            productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
+                    + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
+                    + "Product supplier: " + product.getProductSupplier());
 
-        }
-    
-        if (productId == null || productId.isEmpty()) {
+        } else {
             // Display an error message in the label or somewhere else
-            productLabel.setText("Please select a product ID.");
-        } if  (productId != null) {
-            Product product = ProductDAO.get
-           
-                
-                
-                   
-                  
-    
-    
-    
-    }   
+            productInformationById.setText("Please select a product ID.");
+        }
+    } catch (SQLException e) {
+        // Handle the SQLException here, such as logging or displaying an error message.
+        e.printStackTrace(); // You can replace this with appropriate error handling.
+    }
 
 }
-    }
 }
