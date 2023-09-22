@@ -81,7 +81,10 @@ public class Product {
     public void setStocksList(ObservableList<Stock> stocksList) {
         this.stocksList = stocksList;
 
-
+    }
+    public String getSupplierId() {
+        return productSupplier.getSupplierId();
+      
     }
 
 
