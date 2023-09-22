@@ -17,10 +17,12 @@ public class MetaDAO {
         this.connection = connection;
     }
 
-    private ObservableList<String> metaList = FXCollections.observableArrayList(); // Remove static
+    private ObservableList<String> metaList = FXCollections.observableArrayList(); 
+    private ObservableList<String> metaList2 = FXCollections.observableArrayList(); 
 
-    // Metadata from database
-    public static List<String> getTableNamesFromInformationSchema() { // Remove static
+
+    // Metadata from database (table names)
+    public static List<String> getTableNamesFromInformationSchema() { 
         String sql = "SELECT table_name FROM information_schema.tables";
         List<String> tableNames = new ArrayList<>();
 
@@ -41,4 +43,35 @@ public class MetaDAO {
     public ObservableList<String> getMetaList() {
         return metaList;
     }
+
+ //Names of all primary keys in our database
+ public static List<String> getPrimaryKeysFromInformationSchema() { 
+        String sql = "SELECT constraint_name, table_name, column_name FROM information_schema.key_column_usage WHERE constraint_name IN (  SELECT constraint_name FROM information_schema.table_constraints WHERE constraint_type = 'PRIMARY KEY')";
+        List<String> tableNames = new ArrayList<>();
+
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("column_name");
+                tableNames.add(tableName);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
+
+    public ObservableList<String> getMetaList2() {
+        return metaList2;
+    }
+
+
+
+
+
+
+
+
 }
