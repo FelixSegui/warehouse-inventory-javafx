@@ -27,6 +27,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TableColumn;
 
 public class MainController {
@@ -115,6 +116,9 @@ public class MainController {
     @FXML
     private Label productLabel;
 
+    @FXML
+    private TextArea productInformationById;
+
     // Supplier
 
     @FXML
@@ -143,6 +147,7 @@ public class MainController {
 
     @FXML
     private Label supplierMessageLabel;
+
 
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
@@ -366,38 +371,17 @@ public class MainController {
         if (productId == null || productId.isEmpty()) {
             // Display an error message in the label or somewhere else
             productLabel.setText("Please select a product ID.");
-        } else {
-            try {
-                // Call a method to retrieve the product name based on the selected product ID
-                String productName = ProductDAO.getProductNameById(productId);
+        } if  (productId != null) {
+            Product product = ProductDAO.get
+           
                 
-                if (productName != null) {
-                    // Clear the error message if a product is found
-                    productLabel.setText("");
-                    
-                    // Clear any previous items in the TableView
-                    tableviewProductId.getItems().clear();
-                    
-                    // Create a new Product object with the retrieved name
-                    Product product = new Product(productId, productName);
-                    
-                    // Add the product to the TableView
-                    tableviewProductId.getItems().add(product);
-                } else {
-                    // Handle the case where the product is not found
-                    productLabel.setText("Product not found.");
-                }
-            } catch (Exception e) {
-                // Handle other exceptions that may occur
-                e.printStackTrace();
                 
-                // Display an error message in the label or somewhere else
-                productLabel.setText("An error occurred.");
-            }
-        }
-    }
+                   
+                  
     
     
     
 
+}
+    }
 }
