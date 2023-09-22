@@ -19,6 +19,7 @@ public class MetaDAO {
 
     private ObservableList<String> metaList = FXCollections.observableArrayList(); 
     private ObservableList<String> metaList2 = FXCollections.observableArrayList(); 
+    private ObservableList<String> metaList3 = FXCollections.observableArrayList(); 
 
 
     // Metadata from database (table names)
@@ -66,6 +67,34 @@ public class MetaDAO {
     public ObservableList<String> getMetaList2() {
         return metaList2;
     }
+
+
+
+
+
+//Names of all foreign keys in our database
+ public static List<String> getForeignKeysFromInformationSchema() { 
+        String sql = "SELECT constraint_name, table_name, column_name FROM information_schema.key_column_usage WHERE constraint_name IN ( SELECT constraint_name FROM information_schema.table_constraints WHERE constraint_type = 'Foreign KEY')";
+        List<String> tableNames = new ArrayList<>();
+
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("column_name");
+                tableNames.add(tableName);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
+
+    public ObservableList<String> getMetaList3() {
+        return metaList2;
+    }
+
 
 
 

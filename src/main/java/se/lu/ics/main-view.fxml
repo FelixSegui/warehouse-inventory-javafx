@@ -182,8 +182,10 @@
                <children>
                   <Button fx:id="ButtonmetadataButtonNamesOfTables" layoutX="94.0" layoutY="106.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfTables_OnClick" prefHeight="25.0" prefWidth="240.0" text="Names of all tables in database" />
                   <TextArea fx:id="metaNamesOfAllTables" layoutX="477.0" layoutY="32.0" prefHeight="137.0" prefWidth="200.0" />
-                  <Button fx:id="ButtonmetadataButtonNamesOfPrimarykeys" layoutX="136.0" layoutY="259.0" mnemonicParsing="false" onAction="#metaNamesOfAllPrimaryKeys_OnClick" text="Names of all primary keys" />
-                  <TextArea fx:id="metaNamesOfAllPrimaryKeys" layoutX="477.0" layoutY="185.0" prefHeight="200.0" prefWidth="200.0" />
+                  <Button fx:id="ButtonmetadatabuttonNamesOfPrimarykeys" layoutX="136.0" layoutY="259.0" mnemonicParsing="false" onAction="#metaNamesOfAllPrimaryKeys_OnClick" text="Names of all primary keys" />
+                  <TextArea fx:id="metaNamesOfAllPrimaryKeys" layoutX="477.0" layoutY="185.0" prefHeight="133.0" prefWidth="200.0" />
+                  <Button fx:id="buttonmetaNamesOfAllForeignKeys" layoutX="138.0" layoutY="428.0" mnemonicParsing="false" onAction="#buttonmetaNamesOfAllForeignKeys_OnClick" text="Names of all foreign keys" />
+                  <TextArea fx:id="metaNamesOfAllForeignKeys" layoutX="477.0" layoutY="360.0" prefHeight="200.0" prefWidth="200.0" />
                </children></AnchorPane>
         </content>
       </Tab>
