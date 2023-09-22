@@ -2,6 +2,7 @@ package se.lu.ics.controllers;
 
 import se.lu.ics.data.ConnectionHandler;
 import se.lu.ics.data.ProductDAO;
+import se.lu.ics.data.StockDAO;
 import se.lu.ics.data.SupplierDAO;
 import se.lu.ics.data.WarehouseDAO;
 import se.lu.ics.models.Product;
@@ -40,6 +41,9 @@ public class MainController {
     private Button warehouseButtonCreate;
 
     @FXML
+    private Button warehouseButtonAddStock;
+
+    @FXML
     private TextField warehouseTextfieldName;
 
     @FXML
@@ -47,6 +51,12 @@ public class MainController {
 
     @FXML
     private TextField addressTextField;
+
+    @FXML
+    private TextField textFieldAddStock;
+
+    @FXML
+    private TextArea textAreaDisplayStock;
 
     @FXML
     private ComboBox<String> warehouseComboBoxProductId;
@@ -112,7 +122,6 @@ public class MainController {
 
     @FXML
     private TableColumn<Product, String> columnProductSearchIdName;
-
 
     @FXML
     private TextArea productInformationById;
@@ -303,33 +312,47 @@ public class MainController {
         }
     }
 
-    /*
-     * 
-     * @FXML
-     * public void buttonAddProductToWarehouse_OnClick() {
-     * String productId =
-     * warehouseComboBoxProductId.getSelectionModel().getSelectedItem();
-     * String warehouseId =
-     * warehouseComboBoxWarehouseId.getSelectionModel().getSelectedItem();
-     * 
-     * if (productId.isEmpty() || warehouseId.isEmpty()) {
-     * // Display an error message or take appropriate action to inform the user.
-     * // For example, showing a dialog or setting an error label.
-     * System.out.println("Please fill in all fields.");
-     * } else {
-     * try {
-     * // Call the addProductToWarehouse method with the product ID and warehouse ID
-     * WarehouseDAO.addProductToWarehouse(productId, warehouseId);
-     * } catch (Exception e) {
-     * // Handle other exceptions that may occur
-     * e.printStackTrace(); // You can replace this with proper error handling.
-     * }
-     * warehouseTableView.refresh();
-     * WarehouseDAO.updateWarehouseListFromDB();
-     * }
-     * }
-     * 
-     */
+    @FXML
+    public void buttonAddStock_OnClick() {
+
+        String productId = warehouseComboBoxProductId.getValue(); // Get the selected product ID
+        String warehouseId = warehouseComboBoxWarehouseId.getValue();
+        String stockLevelString = textFieldAddStock.getText();
+
+try {
+        if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
+            // Display an error message or take appropriate action to inform the user.
+            // For example, showing a dialog or setting an error label.
+            // System.out.println("Please fill in all fields.");
+            textAreaDisplayStock.setText("Please fill in all fields.");
+
+        } else {
+            
+
+                int stockLevel = Integer.parseInt(stockLevelString);
+                
+                // Get the corresponding Warehouse object from the selected product ID
+                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
+
+                // Get the corresponding Product object from the selected product ID
+                Product product = ProductDAO.getProductNameById(productId);
+
+                // Call the createStock method with the Product and Warehouse objects and other
+                // parameters
+                StockDAO.createStock(product, warehouse, stockLevel);
+
+                textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
+                        + warehouseId + " with stock level " + stockLevel);
+        }
+            } catch (Exception e) {
+                // Handle other exceptions that may occur
+                e.printStackTrace(); // You can replace this with proper error handling.
+            }
+            warehouseTableView.refresh();
+            WarehouseDAO.updateWarehouseListFromDB();
+        
+    }
+
     // Buttons in supplier tab
 
     @FXML
@@ -368,22 +391,22 @@ public class MainController {
     @FXML
     public void buttonProductId_OnClick() {
         try {
-        String productId = productComboBoxProductId.getValue();
+            String productId = productComboBoxProductId.getValue();
 
-        if (productId != null) {
-            Product product = ProductDAO.getProductNameById(productId);
-            productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
-                    + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
-                    + "Product supplier: " + product.getProductSupplier());
+            if (productId != null) {
+                Product product = ProductDAO.getProductNameById(productId);
+                productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
+                        + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
+                        + "Product supplier: " + product.getProductSupplier());
 
-        } else {
-            // Display an error message in the label or somewhere else
-            productInformationById.setText("Please select a product ID.");
+            } else {
+                // Display an error message in the label or somewhere else
+                productInformationById.setText("Please select a product ID.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); // You can replace this with appropriate error handling.
         }
-    } catch (SQLException e) {
-        // Handle the SQLException here, such as logging or displaying an error message.
-        e.printStackTrace(); // You can replace this with appropriate error handling.
-    }
 
-}
+    }
 }

@@ -99,14 +99,16 @@
                   </TableView>
                   <Pane layoutX="290.0" layoutY="17.0" prefHeight="108.0" prefWidth="296.0">
                      <children>
-                        <Text layoutX="114.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add product" />
                         <ComboBox fx:id="warehouseComboBoxProductId" layoutX="73.0" layoutY="37.0" prefWidth="150.0" />
-                        <ComboBox fx:id="warehouseComboBoxWarehouseId" layoutX="73.0" layoutY="67.0" prefWidth="150.0" />
-                        <Text layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
-                        <Text layoutY="85.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
+                        <Text layoutX="73.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
+                        <Button fx:id="warehouseButtonAdd" layoutX="261.0" layoutY="58.0" mnemonicParsing="false" onAction="#buttonAddStock_OnClick" text="Add --&gt;" />
+                        <TextField fx:id="textFieldAddStock" layoutX="255.0" layoutY="29.0" prefHeight="25.0" prefWidth="74.0" />
                      </children>
                   </Pane>
-                  <Button fx:id="warehouseButtonAdd" layoutX="418.0" layoutY="161.0" mnemonicParsing="false" text="Add" />
+                  <ComboBox fx:id="warehouseComboBoxWarehouseId" layoutX="647.0" layoutY="54.0" prefWidth="150.0" />
+                  <Text layoutX="649.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
+                  <Text layoutX="514.0" layoutY="22.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add produc to warehouset" />
+                  <TextArea fx:id="textAreaDisplayStock" layoutX="514.0" layoutY="133.0" prefHeight="81.0" prefWidth="283.0" />
                </children></AnchorPane>
       </content>
     </Tab>
