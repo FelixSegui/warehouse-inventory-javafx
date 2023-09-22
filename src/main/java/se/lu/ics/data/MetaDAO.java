@@ -1,9 +1,44 @@
 package se.lu.ics.data;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 public class MetaDAO {
-    
+ 
+    private Connection connection; // Remove static
 
+    public MetaDAO(Connection connection) {
+        this.connection = connection;
+    }
 
+    private ObservableList<String> metaList = FXCollections.observableArrayList(); // Remove static
 
-    
+    // Metadata from database
+    public static List<String> getTableNamesFromInformationSchema() { // Remove static
+        String sql = "SELECT table_name FROM information_schema.tables";
+        List<String> tableNames = new ArrayList<>();
+
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("table_name");
+                tableNames.add(tableName);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
+
+    public ObservableList<String> getMetaList() {
+        return metaList;
+    }
 }
