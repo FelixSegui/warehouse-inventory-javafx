@@ -6,6 +6,7 @@ import se.lu.ics.data.StockDAO;
 import se.lu.ics.data.SupplierDAO;
 import se.lu.ics.data.WarehouseDAO;
 import se.lu.ics.models.Product;
+import se.lu.ics.models.Stock;
 import se.lu.ics.models.Warehouse;
 import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
@@ -41,9 +42,6 @@ public class MainController {
     private Button warehouseButtonCreate;
 
     @FXML
-    private Button warehouseButtonAddStock;
-
-    @FXML
     private TextField warehouseTextfieldName;
 
     @FXML
@@ -51,18 +49,6 @@ public class MainController {
 
     @FXML
     private TextField addressTextField;
-
-    @FXML
-    private TextField textFieldAddStock;
-
-    @FXML
-    private TextArea textAreaDisplayStock;
-
-    @FXML
-    private ComboBox<String> warehouseComboBoxProductId;
-
-    @FXML
-    private ComboBox<String> warehouseComboBoxWarehouseId;
 
     @FXML
     private TableColumn<Warehouse, String> columnWarehouseId;
@@ -80,6 +66,9 @@ public class MainController {
 
     @FXML
     private TableView<Product> productTableView;
+
+   @FXML
+    private TableView<Product> tableviewProductCategory;
 
     @FXML
     private TextField productTextFieldName;
@@ -107,6 +96,13 @@ public class MainController {
 
     @FXML
     private TableColumn<Product, Supplier> columnproductSupplier;
+
+    @FXML
+    private TableColumn<Product, String> columnProductSearchCategoryId;
+    @FXML
+    private TableColumn<Product, String> columnProductSearchCategoryName;
+    @FXML
+    private TableColumn<Product, String> columnProductSearchCategorySupplier;
 
     @FXML
     private ComboBox<String> productComboBoxProductId;
@@ -155,21 +151,50 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
+    // Stock
+    @FXML
+    private TableView<Stock> warehouseProductTableView;
+
+    @FXML
+    private TableColumn<Stock, String> columnProductStockId;
+
+    @FXML
+    private TableColumn<Stock, String> columnWarehouseStockId;
+
+    @FXML
+    private ComboBox<String> warehouseComboBoxProductId;
+
+    @FXML
+    private ComboBox<String> warehouseComboBoxWarehouseId;
+
+    @FXML
+    private Button warehouseButtonAddStock;
+
+    @FXML
+    private Button buttonUpdateStock;
+
+    @FXML
+    private TextField textFieldAddStock;
+
+    @FXML
+    private TextArea textAreaDisplayStock;
+
+    @FXML
+    private TextArea textAreaDisplayUpdate;
+
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
             "Groceries",
             "Fashion");
 
-
-    //Metadata
+    // Metadata
 
     @FXML
     private Button ButtonmetadataButtonNamesOfTables;
 
-    //Excel
+    // Excel
     @FXML
     private Button excelButtonOpen;
-
 
     public void initialize() {
 
@@ -319,18 +344,17 @@ public class MainController {
         String warehouseId = warehouseComboBoxWarehouseId.getValue();
         String stockLevelString = textFieldAddStock.getText();
 
-try {
-        if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
-            // System.out.println("Please fill in all fields.");
-            textAreaDisplayStock.setText("Please fill in all fields.");
+        try {
+            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
+                // Display an error message or take appropriate action to inform the user.
+                // For example, showing a dialog or setting an error label.
+                // System.out.println("Please fill in all fields.");
+                textAreaDisplayStock.setText("Please fill in all fields.");
 
-        } else {
-            
+            } else {
 
                 int stockLevel = Integer.parseInt(stockLevelString);
-                
+
                 // Get the corresponding Warehouse object from the selected product ID
                 Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
 
@@ -343,14 +367,14 @@ try {
 
                 textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
                         + warehouseId + " with stock level " + stockLevel);
-        }
-            } catch (Exception e) {
-                // Handle other exceptions that may occur
-                e.printStackTrace(); // You can replace this with proper error handling.
             }
-            warehouseTableView.refresh();
-            WarehouseDAO.updateWarehouseListFromDB();
-        
+        } catch (Exception e) {
+            // Handle other exceptions that may occur
+            e.printStackTrace(); // You can replace this with proper error handling.
+        }
+        warehouseTableView.refresh();
+        WarehouseDAO.updateWarehouseListFromDB();
+
     }
 
     // Buttons in supplier tab
@@ -402,6 +426,33 @@ try {
             } else {
                 // Display an error message in the label or somewhere else
                 productInformationById.setText("Please select a product ID.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); // You can replace this with appropriate error handling.
+        }
+
+    }
+
+    @FXML
+    public void productButtonSearchCategory_OnClick() {
+        try {
+            String productCategory = productComboBoxCategoryShowProduct.getValue();
+
+            if (productCategory != null) {
+                ObservableList<Product> products = ProductDAO.getProductsByCategory(productCategory);
+
+                // tableviewProductCategory.setItems(products);
+
+                columnProductSearchCategoryId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+                columnProductSearchCategoryName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+                columnProductSearchCategorySupplier.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
+
+                tableviewProductCategory.setItems(ProductDAO.getProductsByCategory(productCategory));
+
+            } else {
+                // Display an error message in the label or somewhere else
+                productInformationById.setText("Please select a product Category.");
             }
         } catch (SQLException e) {
             // Handle the SQLException here, such as logging or displaying an error message.
