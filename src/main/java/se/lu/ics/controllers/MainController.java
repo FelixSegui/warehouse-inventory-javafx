@@ -27,6 +27,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TableColumn;
 
 public class MainController {
@@ -115,6 +116,9 @@ public class MainController {
     @FXML
     private Label productLabel;
 
+    @FXML
+    private TextArea productInformationById;
+
     // Supplier
 
     @FXML
@@ -143,6 +147,7 @@ public class MainController {
 
     @FXML
     private Label supplierMessageLabel;
+
 
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
             "Electronics",
@@ -363,13 +368,28 @@ public class MainController {
     public void buttonProductId_OnClick() {
         String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
 
+
         if (productId != null){
             Product product = ProductDAO.getProductNameById(productId);
             
 
         }
     
+        if (productId == null || productId.isEmpty()) {
+            // Display an error message in the label or somewhere else
+            productLabel.setText("Please select a product ID.");
+        } if  (productId != null) {
+            Product product = ProductDAO.get
+           
+                
+                
+                   
+                  
+    
+    
     
     }   
 
+}
+    }
 }
