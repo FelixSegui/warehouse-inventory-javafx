@@ -12,6 +12,8 @@ import se.lu.ics.models.Warehouse;
 
 public class StockDAO {
 
+    /*
+
         static {
         updateProductAndWarehouseListsFromDB();
     }
@@ -54,7 +56,7 @@ public class StockDAO {
     }
 }
 
-
+ */
 
 
 
