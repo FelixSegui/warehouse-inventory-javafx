@@ -158,7 +158,7 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <Button layoutX="54.0" layoutY="94.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="275.0" text="Names of all tables in your database" />
+                  <Button fx:id="metadataButtonNamesOfTables" layoutX="54.0" layoutY="94.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="275.0" text="Names of all tables in your database" />
                   <Button layoutX="55.0" layoutY="264.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="274.0" text="Names of all primary keys in your database" />
                   <Button layoutX="59.0" layoutY="454.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="266.0" text="Names of all foreign keys in your database" />
                   <TextArea layoutX="411.0" layoutY="35.0" prefHeight="140.0" prefWidth="200.0" />
