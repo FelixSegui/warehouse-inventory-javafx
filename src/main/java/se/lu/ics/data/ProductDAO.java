@@ -92,19 +92,46 @@ public class ProductDAO {
         }
     }
 
-    // get product by ID
-    public static Product getProductById(String productId) throws SQLException {
-        String sql = "SELECT * FROM Product WHERE productId = ?";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, productId);
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-                    return mapResultSetToProduct(resultSet);
-                }
-                return null; // product not found
+    public static String getProductNameById(String productId) throws SQLException {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+
+        try {
+            // Initialize your database connection (connection) here
+            
+            // Define your SQL query
+            String sql = "SELECT productName FROM Product WHERE productId = ?";
+
+            // Create a PreparedStatement
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, productId);
+
+            // Execute the query
+            resultSet = preparedStatement.executeQuery();
+
+            // Check if a result was found
+            if (resultSet.next()) {
+                return resultSet.getString("productName");
+            } else {
+                // No product found with the given ID
+                return null;
+            }
+        } finally {
+            // Close the resources (ResultSet, PreparedStatement, and Connection) in a finally block
+            if (resultSet != null) {
+                resultSet.close();
+            }
+            if (preparedStatement != null) {
+                preparedStatement.close();
+            }
+            if (connection != null) {
+                connection.close();
             }
         }
     }
+    
+    
 
     // get low stock products
     public List<Product> getLowStockProducts(int threshold) throws SQLException {

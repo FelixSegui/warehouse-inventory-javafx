@@ -30,8 +30,8 @@ public class SupplierDAO {
     public static void updateSupplierListFromDB() {
         String query = "SELECT * FROM Supplier";
         try (Connection connection = ConnectionHandler.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query);
-             ResultSet resultSet = statement.executeQuery()) {
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery()) {
             supplierList.clear();
             while (resultSet.next()) {
                 String supplierId = resultSet.getString("SupplierID");
@@ -65,26 +65,12 @@ public class SupplierDAO {
     }
 
     public static String generateSupplierId() {
-        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the supplier ID.
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a
+        // portion of it as the supplier ID.
         UUID uuid = UUID.randomUUID();
         String supplierId = "SUP_" + uuid.toString().substring(0, 4); // Assuming you want a 4-character supplier ID
 
         return supplierId;
-    }
-
-public static String deleteSupplier(String supplierId) {
-        String query = "DELETE FROM Supplier WHERE supplierId = ?";
-        try (Connection connection = ConnectionHandler.getConnection()) {
-            PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString(1, supplierId);
-            int rowsDeleted = statement.executeUpdate();
-            if (rowsDeleted > 0) {
-                return "Supplier deleted successfully";
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return "Supplier not found";
     }
 
     public static String updateSupplier(String supplierId, String supplierName, String supplierEmail) {
@@ -104,7 +90,24 @@ public static String deleteSupplier(String supplierId) {
         return "Supplier not found";
     }
 
+    public static void deleteSupplier(String supplierId) {
+        String query = "DELETE FROM Supplier WHERE supplierId = ?";
 
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
+            statement.setString(1, supplierId);
+
+            int rowsDeleted = statement.executeUpdate();
+
+            if (rowsDeleted > 0) {
+                // If one or more rows were deleted, remove the product from the observable list
+                supplierList.removeIf(supplier -> supplier.getSupplierId().equals(supplierId));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // Handle database-related errors
+        }
+    }
 
     public static Supplier getSupplierById(String supplierId) {
         for (Supplier supplier : supplierList) {
