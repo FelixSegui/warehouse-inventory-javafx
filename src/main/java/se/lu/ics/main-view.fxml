@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TreeTableColumn?>
 <?import javafx.scene.control.TreeTableView?>
@@ -50,11 +51,6 @@
                      <children>
                         <ComboBox fx:id="productComboBoxProductId" layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="150.0" promptText="Select ID" />
                         <Button fx:id="productButtonSearchId" layoutX="103.0" layoutY="46.0" mnemonicParsing="false" onAction="#buttonProductId_OnClick" text="Confirm" />
-                        <TableView fx:id="tableviewProductId" layoutX="5.0" layoutY="87.0" prefHeight="154.0" prefWidth="168.0">
-                          <columns>
-                            <TableColumn fx:id="columnProductSearchIdName" prefWidth="199.0" text="Name" />
-                          </columns>
-                        </TableView>
                         <ComboBox fx:id="productComboBoxCategoryShowProduct" layoutX="224.0" layoutY="14.0" prefWidth="150.0" promptText="Select category" />
                         <TableView layoutX="183.0" layoutY="87.0" prefHeight="212.0" prefWidth="235.0">
                           <columns>
@@ -65,6 +61,7 @@
                         </TableView>
                         <Button fx:id="productButtonSearchCategory" layoutX="313.0" layoutY="46.0" mnemonicParsing="false" text="Confirm" />
                         <Label fx:id="productLabel" layoutX="2.0" layoutY="252.0" prefHeight="50.0" prefWidth="171.0" text="Label" />
+                        <TextArea fx:id="productInformationById" layoutX="7.0" layoutY="87.0" prefHeight="181.0" prefWidth="168.0" />
                      </children>
                      <cursor>
                         <Cursor fx:constant="NE_RESIZE" />
