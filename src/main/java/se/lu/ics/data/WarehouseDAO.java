@@ -7,6 +7,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import se.lu.ics.models.Product;
+import se.lu.ics.models.Supplier;
 import se.lu.ics.models.Warehouse;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -29,8 +32,8 @@ public class WarehouseDAO {
     public static void updateWarehouseListFromDB() {
         String query = "SELECT * FROM Warehouse";
         try (Connection connection = ConnectionHandler.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query);
-             ResultSet resultSet = statement.executeQuery()) {
+                PreparedStatement statement = connection.prepareStatement(query);
+                ResultSet resultSet = statement.executeQuery()) {
             warehouseList.clear();
             while (resultSet.next()) {
                 String warehouseId = resultSet.getString("warehouseId");
@@ -68,17 +71,25 @@ public class WarehouseDAO {
     }
 
     // Fetch Warehouse by id ------Behövs ej, right??
-    public Warehouse getWarehouseById(String warehouseId) throws SQLException {
-        String sql = "SELECT * FROM warehouses WHERE warehouseId = ?";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    public static Warehouse getWarehouseById(String warehouseId) throws SQLException {
+        String sql = "SELECT * FROM Warehouse WHERE warehouseId = ?";
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, warehouseId);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return mapResultSetToWarehouse(resultSet);
+                    String warehouseName = resultSet.getString("warehouseName");
+                    int MaxCapacity = resultSet.getInt("warehouseMaxCapacity");
+                    String address = resultSet.getString("warehouseLocation"); // Updated to retrieve address
+                    return new Warehouse(warehouseId, warehouseName, MaxCapacity, address);
                 }
-                return null; // Warehouse hittades inte
+
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
+
         }
+        return null; // Warehouse hittades inte
     }
 
     // Fetch information on all Warehouses
@@ -87,7 +98,7 @@ public class WarehouseDAO {
         List<Warehouse> warehouses = new ArrayList<>();
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+                ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 warehouses.add(mapResultSetToWarehouse(resultSet));
             }
@@ -106,7 +117,7 @@ public class WarehouseDAO {
         List<Warehouse> warehouses = new ArrayList<>();
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+                ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 warehouses.add(mapResultSetToWarehouse(resultSet));
             }
@@ -129,9 +140,11 @@ public class WarehouseDAO {
     }
 
     public static String generateWarehouseId() {
-        // You can use UUID.randomUUID() to generate a random UUID and then extract a portion of it as the product ID.
+        // You can use UUID.randomUUID() to generate a random UUID and then extract a
+        // portion of it as the product ID.
         UUID uuid = UUID.randomUUID();
-        String warehouseId = "Warehouse_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
+        String warehouseId = "Warehouse_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product
+                                                                             // ID
 
         return warehouseId;
     }
