@@ -208,6 +208,12 @@ public class MainController {
     @FXML
     private TextArea metaNamesOfAllForeignKeys;
 
+    @FXML
+    private Button buttonmetadataButtonNamesOfColumnsInProduct;
+
+   @FXML
+    private TextArea metaNamesOfAllColumnsInProduct;
+
 
 
     // Excel
@@ -521,6 +527,21 @@ public class MainController {
             metaNamesOfAllForeignKeys.appendText(tableName + "\n");
          }
      }
+
+//Makes sql querry for metadata names for all column names in Product
+     @FXML
+     private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllColumnsInProduct.clear();
+         for (String tableName : tableNames) {
+            metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
+         }
+     }
+
 
 
 }

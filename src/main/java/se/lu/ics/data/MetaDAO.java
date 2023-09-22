@@ -20,6 +20,7 @@ public class MetaDAO {
     private ObservableList<String> metaList = FXCollections.observableArrayList(); 
     private ObservableList<String> metaList2 = FXCollections.observableArrayList(); 
     private ObservableList<String> metaList3 = FXCollections.observableArrayList(); 
+    private ObservableList<String> metaList4 = FXCollections.observableArrayList();
 
 
     // Metadata from database (table names)
@@ -95,6 +96,28 @@ public class MetaDAO {
         return metaList2;
     }
 
+//Names of all columns in the Product table of your database
+public static List<String> getColumnNamesForProduct() { 
+        String sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Product'";
+        List<String> tableNames = new ArrayList<>();
+
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("column_name");
+                tableNames.add(tableName);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
+
+    public ObservableList<String> getMetaList4() {
+        return metaList2;
+    }
 
 
 
