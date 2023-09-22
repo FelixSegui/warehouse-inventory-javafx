@@ -14,7 +14,6 @@
 <?import javafx.scene.control.TreeTableView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="822.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
@@ -24,7 +23,7 @@
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="657.0" prefWidth="879.0" style="-fx-background-color: grey;">
                <children>
-                  <Pane layoutX="21.0" layoutY="20.0" prefHeight="302.0" prefWidth="335.0" style="-fx-background-color: white;">
+                  <Pane layoutX="20.0" layoutY="21.0" prefHeight="302.0" prefWidth="335.0" style="-fx-background-color: white;">
                      <children>
                         <Text layoutX="96.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create new product" wrappingWidth="142.34521484375" />
                         <TextField fx:id="productTextFieldName" layoutX="69.0" layoutY="43.0" prefHeight="26.0" prefWidth="182.0" promptText="Fill out name" />
@@ -53,14 +52,14 @@
                         <ComboBox fx:id="productComboBoxProductId" layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="150.0" promptText="Select ID" />
                         <Button fx:id="productButtonSearchId" layoutX="103.0" layoutY="46.0" mnemonicParsing="false" onAction="#buttonProductId_OnClick" text="Confirm" />
                         <ComboBox fx:id="productComboBoxCategoryShowProduct" layoutX="224.0" layoutY="14.0" prefWidth="150.0" promptText="Select category" />
-                        <TableView layoutX="183.0" layoutY="87.0" prefHeight="212.0" prefWidth="235.0">
+                        <TableView fx:id="tableviewProductCategory" layoutX="183.0" layoutY="87.0" prefHeight="212.0" prefWidth="235.0">
                           <columns>
                             <TableColumn fx:id="columnProductSearchCategoryId" prefWidth="64.0" text="ID" />
                             <TableColumn fx:id="columnProductSearchCategoryName" prefWidth="86.0" text="Name" />
                               <TableColumn fx:id="columnProductSearchCategorySupplier" prefWidth="75.0" text="Supplier" />
                           </columns>
                         </TableView>
-                        <Button fx:id="productButtonSearchCategory" layoutX="313.0" layoutY="46.0" mnemonicParsing="false" text="Confirm" />
+                        <Button fx:id="productButtonSearchCategory" layoutX="313.0" layoutY="46.0" mnemonicParsing="false" onAction="#productButtonSearchCategory_OnClick" text="Confirm" />
                         <TextArea fx:id="productInformationById" layoutX="7.0" layoutY="87.0" prefHeight="181.0" prefWidth="168.0" />
                      </children>
                      <cursor>
@@ -101,7 +100,7 @@
                      <children>
                         <ComboBox fx:id="warehouseComboBoxProductId" layoutX="73.0" layoutY="37.0" prefWidth="150.0" />
                         <Text layoutX="73.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
-                        <Button fx:id="warehouseButtonAdd" layoutX="261.0" layoutY="58.0" mnemonicParsing="false" onAction="#buttonAddStock_OnClick" text="Add --&gt;" />
+                        <Button fx:id="warehouseButtonAddStock" layoutX="261.0" layoutY="58.0" mnemonicParsing="false" onAction="#buttonAddStock_OnClick" text="Add --&gt;" />
                         <TextField fx:id="textFieldAddStock" layoutX="255.0" layoutY="29.0" prefHeight="25.0" prefWidth="74.0" />
                      </children>
                   </Pane>
@@ -153,34 +152,33 @@
       </Tab>
       <Tab text="Stock">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <ComboBox fx:id="warehouseComboBoxProductId" layoutX="392.0" layoutY="90.0" prefHeight="25.0" prefWidth="150.0" />
+                  <Text layoutX="446.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
+                  <Button fx:id="warehouseButtonAddStock" layoutX="424.0" layoutY="158.0" mnemonicParsing="false" onAction="#buttonAddStock_OnClick" text="Add --&gt;" />
+                  <TextField fx:id="textFieldAddStock" layoutX="557.0" layoutY="88.0" prefHeight="25.0" prefWidth="74.0" />
+                  <ComboBox fx:id="warehouseComboBoxWarehouseId" layoutX="651.0" layoutY="90.0" prefWidth="150.0" />
+                  <Text layoutX="679.0" layoutY="75.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
+                  <Text layoutX="542.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add produc to warehouset" />
+                  <TextArea fx:id="textAreaDisplayStock" layoutX="518.0" layoutY="130.0" prefHeight="81.0" prefWidth="283.0" />
+                  <Button fx:id="buttonUpdateStock" layoutX="417.0" layoutY="245.0" mnemonicParsing="false" text="Update" />
+                  <TextArea fx:id="textAreaDisplayUpdate" layoutX="518.0" layoutY="225.0" prefHeight="91.0" prefWidth="282.0" />
+                  <TableView fx:id="warehouseProductTableView" layoutX="23.0" layoutY="48.0" prefHeight="271.0" prefWidth="281.0">
+                    <columns>
+                      <TableColumn fx:id="columnProductStockId" prefWidth="75.0" text="Proudct ID" />
+                      <TableColumn fx:id="columnWarehouseStockId" prefWidth="75.0" text="Warehouse ID" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children></AnchorPane>
         </content>
       </Tab>
       <Tab text="Metadata">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <Button fx:id="metadataButtonNamesOfTables" layoutX="54.0" layoutY="94.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="275.0" text="Names of all tables in your database" />
-                  <Button layoutX="55.0" layoutY="264.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="274.0" text="Names of all primary keys in your database" />
-                  <Button layoutX="59.0" layoutY="454.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="266.0" text="Names of all foreign keys in your database" />
-                  <TextArea layoutX="411.0" layoutY="35.0" prefHeight="140.0" prefWidth="200.0" />
-                  <TextArea layoutX="411.0" layoutY="223.0" prefHeight="110.0" prefWidth="200.0" />
-                  <TextArea layoutX="411.0" layoutY="354.0" prefHeight="200.0" prefWidth="200.0" />
-                  <Text layoutX="71.0" layoutY="193.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WORK IN PROGRESS!! :)">
-                     <font>
-                        <Font size="31.0" />
-                     </font>
-                  </Text>
-               </children></AnchorPane>
-        </content>
-      </Tab>
-      <Tab text="Excel">
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-               <children>
-                  <Button fx:id="excelButtonOpen" layoutX="175.0" layoutY="209.0" mnemonicParsing="false" prefHeight="182.0" prefWidth="473.0" text="Open Excel" />
-               </children>
-            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
         </content>
       </Tab>
   </tabs>

@@ -167,22 +167,23 @@ public class ProductDAO {
     }
 
     // list for products by a certain category
-    public List<Product> getProductsByCategory(String productCategory) throws SQLException {
+    public static ObservableList<Product> getProductsByCategory(String productCategory) throws SQLException {
+        ObservableList <Product> products = FXCollections.observableArrayList();
         String sql = "SELECT * FROM Product WHERE productCategory = ?";
-        List<Product> productsByCategory = new ArrayList<>();
-
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, productCategory);
-
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
-                    Product product = mapResultSetToProduct(resultSet);
-                    productsByCategory.add(product);
+                    Product product = ProductDAO.getProductNameById(resultSet.getString("productId"));
+
+                    products.add(product);
                 }
             }
-        }
 
-        return productsByCategory;
+        }
+        return products;
+
     }
 
     // calcualate total products
