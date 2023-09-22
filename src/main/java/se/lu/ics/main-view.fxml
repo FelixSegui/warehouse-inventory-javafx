@@ -181,8 +181,14 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <Button fx:id="ButtonmetadataButtonNamesOfTables" layoutX="94.0" layoutY="106.0" mnemonicParsing="false" onAction="#onExecuteButton_OnClick" prefHeight="25.0" prefWidth="240.0" text="Names of all tables in database" />
-                  <TextArea fx:id="metaNamesOfAllTables" layoutX="527.0" layoutY="74.0" prefHeight="200.0" prefWidth="200.0" />
+                  <Button fx:id="ButtonmetadataButtonNamesOfTables" layoutX="30.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfTables_OnClick" prefHeight="25.0" prefWidth="240.0" text="Names of all tables in database" />
+                  <TextArea fx:id="metaNamesOfAllTables" layoutX="50.0" layoutY="73.0" prefHeight="137.0" prefWidth="200.0" />
+                  <Button fx:id="ButtonmetadatabuttonNamesOfPrimarykeys" layoutX="60.0" layoutY="226.0" mnemonicParsing="false" onAction="#metaNamesOfAllPrimaryKeys_OnClick" text="Names of all primary keys" />
+                  <TextArea fx:id="metaNamesOfAllPrimaryKeys" layoutX="38.0" layoutY="262.0" prefHeight="133.0" prefWidth="200.0" />
+                  <Button fx:id="buttonmetaNamesOfAllForeignKeys" layoutX="50.0" layoutY="406.0" mnemonicParsing="false" onAction="#buttonmetaNamesOfAllForeignKeys_OnClick" text="Names of all foreign keys" />
+                  <TextArea fx:id="metaNamesOfAllForeignKeys" layoutX="50.0" layoutY="439.0" prefHeight="135.0" prefWidth="200.0" />
+                  <Button fx:id="buttonmetadataButtonNamesOfColumnsInProduct" layoutX="440.0" layoutY="52.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfColumnsInProduct_OnClick" text="Names of  columns in Product" />
+                  <TextArea fx:id="metaNamesOfAllColumnsInProduct" layoutX="429.0" layoutY="110.0" prefHeight="200.0" prefWidth="200.0" />
                </children></AnchorPane>
         </content>
       </Tab>
