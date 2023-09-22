@@ -362,42 +362,14 @@ public class MainController {
     @FXML
     public void buttonProductId_OnClick() {
         String productId = productComboBoxProductId.getSelectionModel().getSelectedItem();
-    
-        if (productId == null || productId.isEmpty()) {
-            // Display an error message in the label or somewhere else
-            productLabel.setText("Please select a product ID.");
-        } else {
-            try {
-                // Call a method to retrieve the product name based on the selected product ID
-                String productName = ProductDAO.getProductNameById(productId);
-                
-                if (productName != null) {
-                    // Clear the error message if a product is found
-                    productLabel.setText("");
-                    
-                    // Clear any previous items in the TableView
-                    tableviewProductId.getItems().clear();
-                    
-                    // Create a new Product object with the retrieved name
-                    Product product = new Product(productId, productName);
-                    
-                    // Add the product to the TableView
-                    tableviewProductId.getItems().add(product);
-                } else {
-                    // Handle the case where the product is not found
-                    productLabel.setText("Product not found.");
-                }
-            } catch (Exception e) {
-                // Handle other exceptions that may occur
-                e.printStackTrace();
-                
-                // Display an error message in the label or somewhere else
-                productLabel.setText("An error occurred.");
-            }
+
+        if (productId != null){
+            Product product = ProductDAO.getProductNameById(productId);
+            
+
         }
-    }
     
     
-    
+    }   
 
 }

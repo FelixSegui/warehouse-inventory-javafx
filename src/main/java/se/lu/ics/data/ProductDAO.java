@@ -21,9 +21,6 @@ public class ProductDAO {
         this.connection = connection;
     }
 
-
-
-
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
 
     // Populate the list from the database
@@ -92,46 +89,27 @@ public class ProductDAO {
         }
     }
 
-    public static String getProductNameById(String productId) throws SQLException {
-        Connection connection = null;
-        PreparedStatement preparedStatement = null;
-        ResultSet resultSet = null;
+    public static Product getProductNameById(String productId) throws SQLException {
+        String sql = "SELECT productName FROM Product WHERE productId = ?";
 
-        try {
-            // Initialize your database connection (connection) here
-            
-            // Define your SQL query
-            String sql = "SELECT productName FROM Product WHERE productId = ?";
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
 
-            // Create a PreparedStatement
-            preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, productId);
 
-            // Execute the query
-            resultSet = preparedStatement.executeQuery();
-
-            // Check if a result was found
-            if (resultSet.next()) {
-                return resultSet.getString("productName");
-            } else {
-                // No product found with the given ID
-                return null;
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    String productName = resultSet.getString("productName");
+                    String productCategory = resultSet.getString("productCategory");
+                    Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierID"));
+                    return new Product(productId, productName, productCategory, productSupplier);
+                }
             }
-        } finally {
-            // Close the resources (ResultSet, PreparedStatement, and Connection) in a finally block
-            if (resultSet != null) {
-                resultSet.close();
-            }
-            if (preparedStatement != null) {
-                preparedStatement.close();
-            }
-            if (connection != null) {
-                connection.close();
-            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+        return null;
     }
-    
-    
 
     // get low stock products
     public List<Product> getLowStockProducts(int threshold) throws SQLException {
@@ -150,7 +128,8 @@ public class ProductDAO {
     }
 
     // Update products
-    public void updateProduct(String productId, String productName, String productCategory, Supplier productSupplier) throws SQLException {
+    public void updateProduct(String productId, String productName, String productCategory, Supplier productSupplier)
+            throws SQLException {
         String sql = "UPDATE Product SET productName = ?, productCategory = ? supplierID ? WHERE productId = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -166,6 +145,7 @@ public class ProductDAO {
             }
         }
     }
+
     public static void deleteProduct(String productId) {
         String query = "DELETE FROM Product WHERE productId = ?";
 
@@ -184,8 +164,6 @@ public class ProductDAO {
             e.printStackTrace(); // Handle database-related errors
         }
     }
-         
-
 
     // list for products by a certain category
     public List<Product> getProductsByCategory(String productCategory) throws SQLException {

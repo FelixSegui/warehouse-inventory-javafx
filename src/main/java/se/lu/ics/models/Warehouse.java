@@ -28,6 +28,14 @@ public class Warehouse {
         products.remove(product);
     }
 
+    public void addWarehouseStock(Stock warehouseStock) {
+        warehouseStocks.add(warehouseStock);
+    }
+
+    public void removeWarehouseStock(Stock warehouseStock) {
+        warehouseStocks.remove(warehouseStock);
+    }
+
     public String getWarehouseId() {
         return warehouseId;
     }
