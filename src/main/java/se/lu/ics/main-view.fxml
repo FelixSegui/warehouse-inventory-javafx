@@ -103,8 +103,8 @@
                   <Pane layoutX="290.0" layoutY="17.0" prefHeight="108.0" prefWidth="296.0">
                      <children>
                         <Text layoutX="114.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add product" />
-                        <ComboBox fx:id="warehouseComboBoxProductName" layoutX="73.0" layoutY="37.0" prefWidth="150.0" />
-                        <ComboBox fx:id="warehouseComboBoxProductWarehouse" layoutX="73.0" layoutY="67.0" prefWidth="150.0" />
+                        <ComboBox fx:id="warehouseComboBoxProductId" layoutX="73.0" layoutY="37.0" prefWidth="150.0" />
+                        <ComboBox fx:id="warehouseComboBoxWarehouseId" layoutX="73.0" layoutY="67.0" prefWidth="150.0" />
                         <Text layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Product" />
                         <Text layoutY="85.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warehouse" />
                      </children>

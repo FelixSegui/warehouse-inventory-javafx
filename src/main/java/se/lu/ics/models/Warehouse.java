@@ -11,7 +11,7 @@ public class Warehouse {
 
     private ObservableList<Product> products = FXCollections.observableArrayList();
 
-    private ObservableList<WarehouseStock> warehouseStocks = FXCollections.observableArrayList();
+    private ObservableList<Stock> warehouseStocks = FXCollections.observableArrayList();
 
     public Warehouse(String warehouseId, String warehouseName, int warehouseMaxCapacity, String warehouseAddress) {
         this.warehouseId = warehouseId;
@@ -67,11 +67,11 @@ public class Warehouse {
         this.products = products;
     }
 
-    public ObservableList<WarehouseStock> getWarehouseStocks() {
+    public ObservableList<Stock> getWarehouseStocks() {
         return warehouseStocks;
     }
 
-    public void setWarehouseStocks(ObservableList<WarehouseStock> warehouseStocks) {
+    public void setWarehouseStocks(ObservableList<Stock> warehouseStocks) {
         this.warehouseStocks = warehouseStocks;
     }
 
