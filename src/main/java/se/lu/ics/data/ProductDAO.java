@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import se.lu.ics.models.Product;
 import se.lu.ics.models.Supplier;
+import se.lu.ics.models.Warehouse;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -276,4 +277,30 @@ public class ProductDAO {
     public static ObservableList<Product> getProductList() {
         return productList;
     }
+
+
+//Amount of products within the system
+public static List<String> getAmountOfProducts() { 
+    String sql = "SELECT COUNT(*) FROM products";
+    List<String> tableNames = new ArrayList<>();
+
+    try (Connection connection = ConnectionHandler.getConnection();
+    PreparedStatement statement = connection.prepareStatement(sql);
+         ResultSet resultSet = statement.executeQuery()) {
+        while (resultSet.next()) {
+            String tableName = resultSet.getString("column_name");
+            tableNames.add(tableName);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return tableNames;
+}
+
+public ObservableList<Product> getproductList() {
+    return productList;
+}
+
+
 }
