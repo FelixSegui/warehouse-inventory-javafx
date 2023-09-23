@@ -16,14 +16,14 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Text?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="822.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="822.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainController">
 
   <tabs>
     <Tab text="Product">
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="657.0" prefWidth="879.0" style="-fx-background-color: grey;">
                <children>
-                  <Pane layoutX="20.0" layoutY="21.0" prefHeight="302.0" prefWidth="335.0" style="-fx-background-color: white;">
+                  <Pane layoutX="20.0" layoutY="14.0" prefHeight="302.0" prefWidth="335.0" style="-fx-background-color: white;">
                      <children>
                         <Text layoutX="96.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create new product" wrappingWidth="142.34521484375" />
                         <TextField fx:id="productTextFieldName" layoutX="69.0" layoutY="43.0" prefHeight="26.0" prefWidth="182.0" promptText="Fill out name" />
@@ -32,8 +32,10 @@
                         <ComboBox fx:id="productComboBoxCategory" layoutX="69.0" layoutY="78.0" prefHeight="26.0" prefWidth="182.0" promptText="Choose category" />
                         <ComboBox fx:id="productComboBoxSupplier" layoutX="69.0" layoutY="116.0" prefHeight="26.0" prefWidth="182.0" promptText="Choose supplier" />
                         <Text layoutX="8.0" layoutY="134.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" />
-                        <Button fx:id="productButtonCreate" layoutX="112.0" layoutY="152.0" mnemonicParsing="false" onAction="#buttonProductAdd_OnClick" prefHeight="26.0" prefWidth="96.0" text="Create" />
-                        <Button fx:id="productButtonDelete" layoutX="133.0" layoutY="215.0" mnemonicParsing="false" onAction="#productButtonDelete_OnClick" text="Delete" />
+                        <Button fx:id="productButtonCreate" layoutX="59.0" layoutY="152.0" mnemonicParsing="false" onAction="#buttonProductAdd_OnClick" prefHeight="25.0" prefWidth="60.0" text="Create" />
+                        <Button fx:id="productButtonDelete" layoutX="125.0" layoutY="151.0" mnemonicParsing="false" onAction="#productButtonDelete_OnClick" text="Delete" />
+                        <Button fx:id="buttonUpdate" layoutX="184.0" layoutY="152.0" mnemonicParsing="false" onAction="#buttonUpdateProduct_OnClick" text="Update" />
+                        <TextArea fx:id="displayUpdate" layoutX="16.0" layoutY="188.0" prefHeight="76.0" prefWidth="283.0" />
                      </children>
                   </Pane>
                   <TableView fx:id="productTableView" layoutX="20.0" layoutY="331.0" prefHeight="256.0" prefWidth="780.0">
