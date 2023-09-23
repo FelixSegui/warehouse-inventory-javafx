@@ -288,7 +288,7 @@ public class MainController {
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
         System.out.println(SupplierDAO.getSupplierList());
-
+        // Populate comboboxes in Supplier tab with supplier id
         productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
@@ -523,7 +523,9 @@ public class MainController {
 
                 // Optionally, update the supplier list from the database
                 SupplierDAO.updateSupplierListFromDB();
-
+                //Uppdates the combobox with supplier id when a new supplier is added
+                productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
                 // Set a success message in the label
                 supplierMessageLabel.setText(supplierName + " has been added.");
             } catch (Exception e) {
