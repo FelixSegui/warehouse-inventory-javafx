@@ -64,6 +64,9 @@ public class MainController {
     @FXML
     private TableColumn<Warehouse, String> columnWarehouseAddress;
 
+    @FXML
+    private TextArea displayWarehouse;
+
     // Product
 
     @FXML
@@ -462,9 +465,11 @@ public void buttonUpdateProduct_OnClick() {
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
+             // Display a success message to the user
+             displayWarehouse.setText("Warehouse created successfully.");
             } catch (Exception e) {
                 // Handle other exceptions that may occur
-                e.printStackTrace(); // You can replace this with proper error handling.
+                displayWarehouse.setText("Error: " + e.getMessage()); 
             }
             warehouseTableView.refresh();
             WarehouseDAO.updateWarehouseListFromDB();
@@ -502,9 +507,10 @@ public void buttonUpdateProduct_OnClick() {
                 textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
                         + warehouseId + " with stock level " + stockLevel);
             }
-        } catch (Exception e) {
-            // Handle other exceptions that may occur
-            e.printStackTrace(); // You can replace this with proper error handling.
+        } catch (NumberFormatException e) {
+            textAreaDisplayStock.setText("Please enter a valid stock level.");
+        } catch (Exception ex) {
+            textAreaDisplayStock.setText("An error occurred while adding stock: " + ex.getMessage());
         }
         warehouseTableView.refresh();
         WarehouseDAO.updateWarehouseListFromDB();
@@ -596,9 +602,8 @@ public void buttonUpdateProduct_OnClick() {
             StockDAO.updateProductAndWarehouseListsFromDB();
             warehouseProductTableView.setItems(StockDAO.getStockList());
 
-        } catch (Exception e) {
-            // Handle other exceptions that may occur
-            e.printStackTrace(); // You can replace this with proper error handling.
+        } catch (Exception ex) {
+            textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
         }
 
     }
