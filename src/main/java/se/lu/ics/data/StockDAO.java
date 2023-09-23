@@ -62,6 +62,7 @@ public class StockDAO {
 
                 warhouse.addWarehouseStock(stock);
                 product.addWarehouseStock(stock);
+
             }
         } catch (SQLException e) {
             e.printStackTrace();

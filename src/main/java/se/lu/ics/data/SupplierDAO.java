@@ -73,22 +73,28 @@ public class SupplierDAO {
         return supplierId;
     }
 
-    public static String updateSupplier(String supplierId, String supplierName, String supplierEmail) {
+    public static void updateSupplier(Supplier supplier, String newSupplierName, String newSupplierEmail) {
         String query = "UPDATE Supplier SET supplierName = ?, supplierEmail = ? WHERE supplierId = ?";
-        try (Connection connection = ConnectionHandler.getConnection()) {
-            PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString(1, supplierName);
-            statement.setString(2, supplierEmail); // Set email parameter with lowercase
-            statement.setString(3, supplierId);
+
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(query)) {
+
+            statement.setString(1, newSupplierName);
+            statement.setString(2, newSupplierEmail); // Set email parameter with lowercase
+            statement.setString(3, supplier.getSupplierId());
+
             int rowsUpdated = statement.executeUpdate();
+
             if (rowsUpdated > 0) {
-                return "Supplier updated successfully";
+                // Update the supplier object
+                supplier.setSupplierName(newSupplierName);
+                supplier.setSupplierEmail(newSupplierEmail); // Set email parameter with lowercase
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // Handle database-related errors
         }
-        return "Supplier not found";
     }
+
 
     public static void deleteSupplier(String supplierId) {
         String query = "DELETE FROM Supplier WHERE supplierId = ?";

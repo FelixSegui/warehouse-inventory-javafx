@@ -131,7 +131,7 @@ public class MainController {
     private TextArea productInformationById;
 
     @FXML
-    private TextArea displayUpdate;
+    private TextArea textAreaDisplayProductUpdate;
 
     @FXML
     private TextArea productTextAreaNoP;
@@ -149,6 +149,9 @@ public class MainController {
 
     @FXML
     private Button supplierButtonShowById;
+
+    @FXML
+    private Button buttonUpdateSupplier;
 
     @FXML
     private TextField supplierTextFieldName;
@@ -217,7 +220,7 @@ public class MainController {
 
     @FXML
     private Button ButtonmetadataButtonNamesOfTables;
-    
+
     @FXML
     private TextArea metaNamesOfAllTables;
 
@@ -236,10 +239,8 @@ public class MainController {
     @FXML
     private Button buttonmetadataButtonNamesOfColumnsInProduct;
 
-   @FXML
+    @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
-
-
 
     // Excel
     @FXML
@@ -360,7 +361,7 @@ public class MainController {
          productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
     }
 
-      // find product from a certain productId
+    // find product from a certain productId
     @FXML
     public void buttonProductId_OnClick() {
         try {
@@ -378,12 +379,12 @@ public class MainController {
             }
         } catch (SQLException e) {
             // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); 
+            e.printStackTrace();
         }
 
     }
 
-    //show product from a certain category
+    // show product from a certain category
     @FXML
     public void productButtonSearchCategory_OnClick() {
         try {
@@ -411,39 +412,37 @@ public class MainController {
 
     }
 
-//Update product
+    // Update product
 
-public void buttonUpdateProduct_OnClick() {
-    try {
-        Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
+    public void buttonUpdateProduct_OnClick() {
+        try {
+            Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
-        if (selectedProduct != null) {
-            String productId = selectedProduct.getProductId();
-            String newProductName = productTextFieldName.getText();
-            String newProductCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
-            Supplier newProductSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
+            if (selectedProduct != null) {
+                String productId = selectedProduct.getProductId();
+                String newProductName = productTextFieldName.getText();
+                String newProductCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+                Supplier newProductSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
 
-            if (newProductName == null || newProductName.isEmpty() || newProductCategory == null || 
-                newProductCategory.isEmpty() || newProductSupplier == null) {
-                textAreaDisplayUpdate.setText("Please fill in all fields.");
+                if (newProductName == null || newProductName.isEmpty() ||
+                        newProductCategory.isEmpty() || newProductSupplier == null) {
+                    textAreaDisplayProductUpdate.setText("Please fill in all fields.");
+                } else {
+                    // Update the selected product with the new values
+                    ProductDAO.updateProduct(selectedProduct, newProductName, newProductCategory, newProductSupplier);
+                    textAreaDisplayProductUpdate.setText("Product with ID " + productId + " has been updated.");
+                    // Refresh the data in the table view to reflect the changes
+                    ProductDAO.updateProductListFromDB();
+                    productTableView.refresh();
+                }
             } else {
-                // Update the selected product with the new values
-                ProductDAO.updateProduct(selectedProduct, newProductName, newProductCategory, newProductSupplier);
-                textAreaDisplayUpdate.setText("Product with ID " + productId + " has been updated.");
-                // Refresh the data in the table view to reflect the changes
-                ProductDAO.updateProductListFromDB();
-                productTableView.refresh(); 
+                textAreaDisplayProductUpdate.setText("Please select a product from the table.");
             }
-        } else {
-            textAreaDisplayUpdate.setText("Please select a product from the table.");
+        } catch (Exception e) {
+            textAreaDisplayProductUpdate.setText("Error: " + e.getMessage()); // Display an error message
+            e.printStackTrace(); // Log the exception
         }
-    } catch (Exception e) {
-        textAreaDisplayUpdate.setText("Error: " + e.getMessage()); // Display an error message
-        e.printStackTrace(); // Log the exception
     }
-}
-
-
 
     // Buttons in warehouse tab
 
@@ -480,11 +479,11 @@ public void buttonUpdateProduct_OnClick() {
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-             // Display a success message to the user
-             displayWarehouse.setText("Warehouse created successfully.");
+                // Display a success message to the user
+                displayWarehouse.setText("Warehouse created successfully.");
             } catch (Exception e) {
                 // Handle other exceptions that may occur
-                displayWarehouse.setText("Error: " + e.getMessage()); 
+                displayWarehouse.setText("Error: " + e.getMessage());
             }
             warehouseTableView.refresh();
             WarehouseDAO.updateWarehouseListFromDB();
@@ -565,6 +564,7 @@ public void buttonUpdateProduct_OnClick() {
             }
         }
     }
+
     @FXML
     public void buttonSupplierId_OnClick() {
         try {
@@ -577,7 +577,7 @@ public void buttonUpdateProduct_OnClick() {
 
             } else {
                 // Display an error message in the label or somewhere else
-                //productInformationById.setText("Please select a Supplier ID.");
+                // productInformationById.setText("Please select a Supplier ID.");
             }
         } catch (SQLException e) {
             // Handle the SQLException here, such as logging or displaying an error message.
@@ -586,8 +586,36 @@ public void buttonUpdateProduct_OnClick() {
 
     }
 
+    public void buttonUpdateSupplier_OnClick() {
+        try {
+            Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
 
-    // Update stock
+            if (selectedSupplier != null) {
+                String supplierId = selectedSupplier.getSupplierId();
+                String newSupplierName = supplierTextFieldName.getText();
+                String newSupplierEmail = supplierTextFieldEmail.getText();
+
+                if (newSupplierName == null || newSupplierName.isEmpty() ||
+                        newSupplierEmail.isEmpty()) {
+                    supplierMessageLabel.setText("Please fill in all fields.");
+                } else {
+                    // Update the selected supplier with the new values
+                    SupplierDAO.updateSupplier(selectedSupplier, newSupplierName, newSupplierEmail);
+                    supplierMessageLabel.setText("Supplier with ID " + supplierId + " has been updated.");
+                    // Refresh the data in the table view to reflect the changes
+                    SupplierDAO.updateSupplierListFromDB();
+                    supplierTableView.refresh();
+                }
+            } else {
+                supplierMessageLabel.setText("Please select a supplier from the table.");
+            }
+        } catch (Exception e) {
+            supplierMessageLabel.setText("Error: " + e.getMessage()); // Display an error message
+            e.printStackTrace(); // Log the exception
+        }
+    }
+    
+
     @FXML
     public void buttonUpdateStock_OnClick() {
         try {
@@ -637,9 +665,9 @@ public void buttonUpdateProduct_OnClick() {
         }
     }
 
-     //Makes sql querry for metadata name of all tables
-     @FXML
-     private void buttonmetadataButtonNamesOfTables_OnClick(ActionEvent event) {
+
+    @FXML
+    private void buttonmetadataButtonNamesOfTables_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
@@ -652,9 +680,8 @@ public void buttonUpdateProduct_OnClick() {
      }
 
 
-  //Makes sql querry for metadata names for all primary keys
-     @FXML
-     private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
+        @FXML
+    private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
@@ -666,9 +693,9 @@ public void buttonUpdateProduct_OnClick() {
          }
      }
 
- //Makes sql querry for metadata names for all foreign keys
-     @FXML
-     private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
+
+         @FXML
+    private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
@@ -680,9 +707,9 @@ public void buttonUpdateProduct_OnClick() {
          }
      }
 
-//Makes sql querry for metadata names for all column names in Product
-     @FXML
-     private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
+
+          @FXML
+    private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getColumnNamesForProduct();
@@ -693,8 +720,6 @@ public void buttonUpdateProduct_OnClick() {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
          }
      }
+    }
 
 
-
-
-}
