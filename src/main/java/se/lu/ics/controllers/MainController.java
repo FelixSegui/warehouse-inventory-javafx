@@ -407,24 +407,31 @@ public class MainController {
 
 public void buttonUpdateProduct_OnClick() {
     try {
-        String productId = columnProductId.getCellData(productTableView.getSelectionModel().getSelectedItem());
-        String newProductName = productTextFieldName.getText();
-        String newProductCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
-        Supplier newProductSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
+        Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
-        if (productId == null || newProductName == null || newProductCategory == null || newProductSupplier == null) {
-            textAreaDisplayUpdate.setText("Please fill in all fields.");
+        if (selectedProduct != null) {
+            String productId = selectedProduct.getProductId();
+            String newProductName = productTextFieldName.getText();
+            String newProductCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+            Supplier newProductSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
+
+            if (newProductName == null || newProductName.isEmpty() || newProductCategory == null || 
+                newProductCategory.isEmpty() || newProductSupplier == null) {
+                textAreaDisplayUpdate.setText("Please fill in all fields.");
+            } else {
+                // Update the selected product with the new values
+                ProductDAO.updateProduct(selectedProduct, newProductName, newProductCategory, newProductSupplier);
+                textAreaDisplayUpdate.setText("Product with ID " + productId + " has been updated.");
+                // Refresh the data in the table view to reflect the changes
+                ProductDAO.updateProductListFromDB();
+                productTableView.refresh(); 
+            }
         } else {
-            // Get the corresponding Product object from the selected product ID
-            Product product = ProductDAO.getProductNameById(productId);
-            ProductDAO.updateProduct(product, newProductName, newProductCategory, newProductSupplier);
-            textAreaDisplayUpdate.setText("Product with ID " + productId + " has been updated.");
-            // Refresh the data in the table view to reflect the changes
-            ProductDAO.updateProductListFromDB();
-            productTableView.refresh(); 
+            textAreaDisplayUpdate.setText("Please select a product from the table.");
         }
     } catch (Exception e) {
-        e.printStackTrace(); 
+        textAreaDisplayUpdate.setText("Error: " + e.getMessage()); // Display an error message
+        e.printStackTrace(); // Log the exception
     }
 }
 
