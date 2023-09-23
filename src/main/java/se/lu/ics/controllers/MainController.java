@@ -248,6 +248,12 @@ public class MainController {
     @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
 
+     @FXML
+    private Button buttonmetadataButtonHigestColumn;
+
+   @FXML
+    private TextArea metaTextFieldHigestNumber;
+
     // Excel
     @FXML
     private Button excelButtonOpen;
@@ -772,6 +778,22 @@ public class MainController {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
          }
      }
+
+
+  @FXML
+    private void buttonmetadataButtonHigestColumn_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
+     
+         // Display the SQL query result in the TextArea
+         metaTextFieldHigestNumber.clear();
+         for (String tableName : tableNames) {
+            metaTextFieldHigestNumber.appendText(tableName + "\n");
+         }
+     }
+
+
     }
 
 
