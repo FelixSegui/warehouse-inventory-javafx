@@ -129,21 +129,26 @@ public class ProductDAO {
     }
 
     // Update products
-    public void updateProduct(String productId, String productName, String productCategory, Supplier productSupplier)
-            throws SQLException {
-        String sql = "UPDATE Product SET productName = ?, productCategory = ? supplierID ? WHERE productId = ?";
-
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, productId);
-            statement.setString(2, productName);
-            statement.setString(4, productCategory);
-            statement.setString(5, SupplierDAO.getSupplierById(productSupplier.getSupplierId()).getSupplierId());
-
-            int rowsUpdated = statement.executeUpdate();
-
-            if (rowsUpdated == 0) {
-                throw new SQLException("Failed to update product. Product with ID not found.");
+    public static void updateProduct(Product product, String newProductName, String newProductCategory, Supplier newProductSupplier) throws SQLException {
+        String updateQuery = "UPDATE Product SET productName = ?, productCategory = ?, supplierId = ? WHERE productId = ?";
+        
+        try (Connection connection = ConnectionHandler.getConnection()) {
+            PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
+            updateStatement.setString(1, newProductName);
+            updateStatement.setString(2, newProductCategory);
+            updateStatement.setString(3, newProductSupplier.getSupplierId());
+            updateStatement.setString(4, product.getProductId());
+            
+            int rowsUpdated = updateStatement.executeUpdate();
+            
+            if (rowsUpdated > 0) {
+                // Update was successful, update the in-memory product's data
+                product.setProductName(newProductName);
+                product.setProductCategory(newProductCategory);
+                product.setProductSupplier(newProductSupplier);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 

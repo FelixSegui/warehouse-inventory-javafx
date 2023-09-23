@@ -88,6 +88,9 @@ public class MainController {
     private Button productButtonDelete;
 
     @FXML
+    private Button buttonUpdate;
+
+    @FXML
     private TableColumn<Product, String> columnProductId;
 
     @FXML
@@ -123,6 +126,9 @@ public class MainController {
 
     @FXML
     private TextArea productInformationById;
+
+    @FXML
+    private TextArea displayUpdate;
 
     // Supplier
 
@@ -343,6 +349,84 @@ public class MainController {
         productTableView.setItems(ProductDAO.getProductList());
     }
 
+      // find product from a certain productId
+    @FXML
+    public void buttonProductId_OnClick() {
+        try {
+            String productId = productComboBoxProductId.getValue();
+
+            if (productId != null) {
+                Product product = ProductDAO.getProductNameById(productId);
+                productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
+                        + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
+                        + "Product supplier: " + product.getProductSupplier());
+
+            } else {
+                // Display an error message in the label or somewhere else
+                productInformationById.setText("Please select a product ID.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); 
+        }
+
+    }
+
+    //show product from a certain category
+    @FXML
+    public void productButtonSearchCategory_OnClick() {
+        try {
+            String productCategory = productComboBoxCategoryShowProduct.getValue();
+
+            if (productCategory != null) {
+                ObservableList<Product> products = ProductDAO.getProductsByCategory(productCategory);
+
+                // tableviewProductCategory.setItems(products);
+
+                columnProductSearchCategoryId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+                columnProductSearchCategoryName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+                columnProductSearchCategorySupplier.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
+
+                tableviewProductCategory.setItems(ProductDAO.getProductsByCategory(productCategory));
+
+            } else {
+                // Display an error message in the label or somewhere else
+                productInformationById.setText("Please select a product Category.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); // You can replace this with appropriate error handling.
+        }
+
+    }
+
+//Update product
+
+public void buttonUpdateProduct_OnClick() {
+    try {
+        String productId = columnProductId.getCellData(productTableView.getSelectionModel().getSelectedItem());
+        String newProductName = productTextFieldName.getText();
+        String newProductCategory = productComboBoxCategory.getSelectionModel().getSelectedItem();
+        Supplier newProductSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
+
+        if (productId == null || newProductName == null || newProductCategory == null || newProductSupplier == null) {
+            textAreaDisplayUpdate.setText("Please fill in all fields.");
+        } else {
+            // Get the corresponding Product object from the selected product ID
+            Product product = ProductDAO.getProductNameById(productId);
+            ProductDAO.updateProduct(product, newProductName, newProductCategory, newProductSupplier);
+            textAreaDisplayUpdate.setText("Product with ID " + productId + " has been updated.");
+            // Refresh the data in the table view to reflect the changes
+            ProductDAO.updateProductListFromDB();
+            productTableView.refresh(); 
+        }
+    } catch (Exception e) {
+        e.printStackTrace(); 
+    }
+}
+
+
+
     // Buttons in warehouse tab
 
     @FXML
@@ -481,57 +565,6 @@ public class MainController {
 
     }
 
-    // find product from a certain productId
-    @FXML
-    public void buttonProductId_OnClick() {
-        try {
-            String productId = productComboBoxProductId.getValue();
-
-            if (productId != null) {
-                Product product = ProductDAO.getProductNameById(productId);
-                productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
-                        + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
-                        + "Product supplier: " + product.getProductSupplier());
-
-            } else {
-                // Display an error message in the label or somewhere else
-                productInformationById.setText("Please select a product ID.");
-            }
-        } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
-        }
-
-    }
-
-    //show product from a certain category
-    @FXML
-    public void productButtonSearchCategory_OnClick() {
-        try {
-            String productCategory = productComboBoxCategoryShowProduct.getValue();
-
-            if (productCategory != null) {
-                ObservableList<Product> products = ProductDAO.getProductsByCategory(productCategory);
-
-                // tableviewProductCategory.setItems(products);
-
-                columnProductSearchCategoryId.setCellValueFactory(new PropertyValueFactory<>("productId"));
-                columnProductSearchCategoryName.setCellValueFactory(new PropertyValueFactory<>("productName"));
-                columnProductSearchCategorySupplier.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
-
-                tableviewProductCategory.setItems(ProductDAO.getProductsByCategory(productCategory));
-
-            } else {
-                // Display an error message in the label or somewhere else
-                productInformationById.setText("Please select a product Category.");
-            }
-        } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
-        }
-
-    }
-
 
     // Update stock
     @FXML
@@ -542,11 +575,7 @@ public class MainController {
             String stockLevelString = textFieldAddStock.getText();
 
             if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-                // Display an error message or take appropriate action to inform the user.
-                // For example, showing a dialog or setting an error label.
-                // System.out.println("Please fill in all fields.");
                 textAreaDisplayUpdate.setText("Please fill in all fields.");
-
             } else {
 
                 int stockLevel = Integer.parseInt(stockLevelString);
