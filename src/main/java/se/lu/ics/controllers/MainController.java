@@ -724,7 +724,7 @@ public class MainController {
 
 
     @FXML
-    private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
+    private void buttonmetadataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
