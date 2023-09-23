@@ -225,7 +225,7 @@ public class MainController {
 
     // Metadata
     @FXML
-    private Button ButtonmetadataButtonNamesOfTables;
+    private Button buttonMetaDataNamesOfTables;
 
     @FXML
     private TextArea metaNamesOfAllTables;
@@ -247,6 +247,12 @@ public class MainController {
 
     @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
+
+     @FXML
+    private Button buttonmetadataButtonHigestColumn;
+
+   @FXML
+    private TextArea metaTextFieldHigestNumber;
 
     // Excel
     @FXML
@@ -733,70 +739,72 @@ public class MainController {
     }
 
     // Buttons for Metadata tab
+@FXML
+    private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllTables.clear();
+         for (String tableName : tableNames) {
+             metaNamesOfAllTables.appendText(tableName + "\n");
+         }
+     }
 
-    // Makes sql querry for metadata
-    @FXML
-    private void onExecuteButton_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = WarehouseDAO.getTableNamesFromInformationSchema();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllTables.clear();
-        for (String tableName : tableNames) {
-            metaNamesOfAllTables.appendText(tableName + "\n");
-        }
-    }
-
-    @FXML
-    private void buttonmetadataButtonNamesOfTables_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllTables.clear();
-        for (String tableName : tableNames) {
-            metaNamesOfAllTables.appendText(tableName + "\n");
-        }
-    }
 
     @FXML
-    private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllPrimaryKeys.clear();
-        for (String tableName : tableNames) {
+    private void buttonmetadataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllPrimaryKeys.clear();
+         for (String tableName : tableNames) {
             metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
-        }
-    }
+         }
+     }
+
 
     @FXML
     private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllForeignKeys.clear();
-        for (String tableName : tableNames) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllForeignKeys.clear();
+         for (String tableName : tableNames) {
             metaNamesOfAllForeignKeys.appendText(tableName + "\n");
-        }
-    }
+         }
+     }
+
 
     @FXML
     private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = MetaDAO.getColumnNamesForProduct();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllColumnsInProduct.clear();
-        for (String tableName : tableNames) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
+     
+         // Display the SQL query result in the TextArea
+         metaNamesOfAllColumnsInProduct.clear();
+         for (String tableName : tableNames) {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
-        }
-    }
+         }
+     }
+
+
+  @FXML
+    private void buttonmetadataButtonHigestColumn_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
+     
+         // Display the SQL query result in the TextArea
+         metaTextFieldHigestNumber.clear();
+         for (String tableName : tableNames) {
+            metaTextFieldHigestNumber.appendText(tableName + "\n");
+         }
+     }
 }

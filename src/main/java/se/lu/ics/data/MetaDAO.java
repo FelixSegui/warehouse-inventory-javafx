@@ -96,7 +96,26 @@ public static List<String> getColumnNamesForProduct() {
         return tableNames;
     }
 
+//Name of table with highes number of rows
+public static List<String> getColumnNamesForHighest() { 
+        String sql = "SELECT TOP 1 t.NAME AS TABLE_NAME, SUM(p.rows) AS NumberOfRows FROM sys.tables t JOIN sys.partitions p ON t.object_id = p.object_id WHERE p.index_id IN(0, 1) GROUP BY t.NAME ORDER BY NumberOfRows DESC";
+        List<String> tableNames = new ArrayList<>();
 
+        try (Connection connection = ConnectionHandler.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String tableName = resultSet.getString("TABLE_NAME");
+                 String NumberOfRows = resultSet.getString("NUmberOfRows");
+                tableNames.add(tableName);
+                tableNames.add(NumberOfRows);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tableNames;
+    }
 
 
 
