@@ -340,8 +340,12 @@ public class MainController {
                 // Anropa createProduct-metoden från productDAO-instansen med användarens input
                 // och den genererade ID:n
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
+                
+                //Uppdates the count of product list when a new product is added
                 productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
-                     productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+
+                //uppdates the combo box with product id when a new product is added
+                productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
                 // Hantera andra undantag som kan uppstå
@@ -366,7 +370,9 @@ public class MainController {
         ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
         ProductDAO.updateProductListFromDB();
         productTableView.setItems(ProductDAO.getProductList());
+        //Uppdates the count of product list when a new product is added
          productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
+        //uppdates the combo box with product id when a new product is added
         productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
     }
