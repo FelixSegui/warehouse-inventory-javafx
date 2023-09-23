@@ -216,6 +216,12 @@ public class MainController {
             "Groceries",
             "Fashion");
 
+    @FXML
+    private Button stockButtonSearchStock;
+
+   @FXML
+    private TextArea stockTextAreaDisplayStock50;
+
     // Metadata
 
     @FXML
@@ -650,6 +656,22 @@ public class MainController {
         }
 
     }
+
+       @FXML
+    private void stockButtonSearchStock_OnClick(ActionEvent event) {
+         // Assuming you have an established database connection
+         // Create a WarehouseDAO instance and fetch table names
+         List<String> tableNames = ProductDAO.getProductsBelow50();
+     
+         // Display the SQL query result in the TextArea
+         stockTextAreaDisplayStock50.clear();
+         for (String tableName : tableNames) {
+            stockTextAreaDisplayStock50.appendText(tableName + "\n");
+         }
+     }
+
+
+
 
     // Makes sql querry for metadata
     @FXML
