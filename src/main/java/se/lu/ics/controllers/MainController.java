@@ -225,7 +225,7 @@ public class MainController {
 
     // Metadata
     @FXML
-    private Button buttonmetadataNamesOfTables;
+    private Button buttonMetaDataNamesOfTables;
 
     @FXML
     private TextArea metaNamesOfAllTables;
@@ -710,7 +710,7 @@ public class MainController {
      //Buttons for Metadata tab
 
     @FXML
-    private void buttonmetadataNamesOfTables_OnClick(ActionEvent event) {
+    private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
          List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
