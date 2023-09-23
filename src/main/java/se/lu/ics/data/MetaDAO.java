@@ -17,11 +17,6 @@ public class MetaDAO {
         this.connection = connection;
     }
 
-    private ObservableList<String> metaList = FXCollections.observableArrayList(); 
-    private ObservableList<String> metaList2 = FXCollections.observableArrayList(); 
-    private ObservableList<String> metaList3 = FXCollections.observableArrayList(); 
-    private ObservableList<String> metaList4 = FXCollections.observableArrayList();
-
 
     // Metadata from database (table names)
     public static List<String> getTableNamesFromInformationSchema() { 
@@ -42,9 +37,6 @@ public class MetaDAO {
         return tableNames;
     }
 
-    public ObservableList<String> getMetaList() {
-        return metaList;
-    }
 
  //Names of all primary keys in our database
  public static List<String> getPrimaryKeysFromInformationSchema() { 
@@ -64,13 +56,6 @@ public class MetaDAO {
 
         return tableNames;
     }
-
-    public ObservableList<String> getMetaList2() {
-        return metaList2;
-    }
-
-
-
 
 
 //Names of all foreign keys in our database
@@ -92,10 +77,6 @@ public class MetaDAO {
         return tableNames;
     }
 
-    public ObservableList<String> getMetaList3() {
-        return metaList2;
-    }
-
 //Names of all columns in the Product table of your database
 public static List<String> getColumnNamesForProduct() { 
         String sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Product'";
@@ -115,9 +96,6 @@ public static List<String> getColumnNamesForProduct() {
         return tableNames;
     }
 
-    public ObservableList<String> getMetaList4() {
-        return metaList2;
-    }
 
 
 
