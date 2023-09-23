@@ -23,6 +23,7 @@ public class ProductDAO {
     }
 
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
+    private static ObservableList<String> amountOfProducsList = FXCollections.observableArrayList();
 
     // Populate the list from the database
     static {
@@ -280,27 +281,25 @@ public class ProductDAO {
 
 
 //Amount of products within the system
-public static List<String> getAmountOfProducts() { 
-    String sql = "SELECT COUNT(*) FROM products";
-    List<String> tableNames = new ArrayList<>();
+public static String getAmountOfProducts() { 
+    String sql = "SELECT COUNT(*) AS total_count FROM Product";
+    String totalCount = "0";  // Default value in case of an error
 
     try (Connection connection = ConnectionHandler.getConnection();
-    PreparedStatement statement = connection.prepareStatement(sql);
+         PreparedStatement statement = connection.prepareStatement(sql);
          ResultSet resultSet = statement.executeQuery()) {
-        while (resultSet.next()) {
-            String tableName = resultSet.getString("column_name");
-            tableNames.add(tableName);
+        if (resultSet.next()) {
+            totalCount = resultSet.getString("total_count");
         }
     } catch (SQLException e) {
         e.printStackTrace();
     }
 
-    return tableNames;
+    return totalCount;
 }
 
-public ObservableList<Product> getproductList() {
-    return productList;
+public ObservableList<String> getamountOfProducsList() {
+    return amountOfProducsList;
 }
-
 
 }
