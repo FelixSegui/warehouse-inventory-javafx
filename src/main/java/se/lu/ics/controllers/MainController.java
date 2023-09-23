@@ -485,6 +485,9 @@ public class MainController {
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
                 // Display a success message to the user
                 displayWarehouse.setText("Warehouse created successfully.");
+                //Uppdates the combobox in stock with warehouse id when a new warehouse is added
+                warehouseComboBoxWarehouseId.setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
                 // Handle other exceptions that may occur
                 displayWarehouse.setText("Error: " + e.getMessage());
