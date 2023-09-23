@@ -133,6 +133,9 @@ public class MainController {
     @FXML
     private TextArea displayUpdate;
 
+    @FXML
+    private TextArea productTextAreaNoP;
+
     // Supplier
 
     @FXML
@@ -254,6 +257,8 @@ public class MainController {
         System.out.println(ProductDAO.getProductList());
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
+        productTextAreaNoP.setText(ProductDAO.getAmountOfProducts());
+
 
         // populate comboboxes in Product tab
         ObservableList<String> categories = FXCollections.observableArrayList(
