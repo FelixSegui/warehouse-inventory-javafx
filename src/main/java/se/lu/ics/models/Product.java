@@ -25,7 +25,6 @@ public class Product {
         this.productSupplier = productSupplier;
     }
 
-
     public void addWarehouseStock(Stock warehouseStock) {
         stocksList.add(warehouseStock);
     }
@@ -82,10 +81,18 @@ public class Product {
         this.stocksList = stocksList;
 
     }
+
     public String getSupplierId() {
         return productSupplier.getSupplierId();
-      
+
     }
 
+    public ObservableList<Warehouse> getWarehousesList() {
+        return warehousesList;
+    }
+
+    public void setWarehousesList(ObservableList<Warehouse> warehousesList) {
+        this.warehousesList = warehousesList;
+    }
 
 }
