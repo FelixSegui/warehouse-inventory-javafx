@@ -25,7 +25,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -114,13 +117,7 @@ public class MainController {
     private TableColumn<Product, String> columnProductSearchCategorySupplier;
 
     @FXML
-    private ComboBox<String> productComboBoxProductId;
-
-    @FXML
     private ComboBox<String> productComboBoxCategoryShowProduct;
-
-    @FXML
-    private Button productButtonShowId;
 
     @FXML
     private TableView<Product> tableviewProductId;
@@ -282,8 +279,31 @@ public class MainController {
 
         productComboBoxCategoryShowProduct.setItems(categories);
 
-        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+        // Bind the selected item in the TableView to a property in the controller
+    ObjectProperty<Product> selectedProduct = new SimpleObjectProperty<>();
+
+                selectedProduct.addListener((observable, oldValue, newValue) -> {
+                    if (newValue != null) {
+                        productComboBoxCategory.setValue(newValue.getProductCategory());
+                        productComboBoxSupplier.setValue(newValue.getProductSupplier());
+                        productTextFieldName.setText(newValue.getProductName());
+                        productInformationById.setText("Product name: "
+                        + newValue.getProductName() + "\n" + "Product category: " + newValue.getProductCategory() + "\n"
+                        + "Product supplier: " + newValue.getProductSupplier());
+
+                        
+                        // You can bind other properties to additional controls here
+                    } else {
+                        // Clear ComboBoxes and other UI elements if nothing is selected
+                        productComboBoxCategory.setValue(null);
+                        // Clear other controls as needed
+                    }
+                });
+            
+                // Bind the TableView's selected item to the selectedProduct property
+                productTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+                    selectedProduct.set(newValue);
+                });
 
         // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
@@ -349,9 +369,6 @@ public class MainController {
                 // Uppdates the count of product list when a new product is added
                 productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
-                // uppdates the combo box with product id when a new product is added
-                productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
                 // uppdates the combo box in stock tab with product id when a new product is
                 // added
@@ -382,33 +399,10 @@ public class MainController {
         productTableView.setItems(ProductDAO.getProductList());
         // Uppdates the count of product list when a new product is added
         productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
-        // uppdates the combo box with product id when a new product is added
-        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-    }
-
-    // Display product using productId
-    @FXML
-    public void buttonProductId_OnClick() {
-        try {
-            String productId = productComboBoxProductId.getValue();
-
-            if (productId != null) {
-                Product product = ProductDAO.getProductNameById(productId);
-                productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
-                        + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
-                        + "Product supplier: " + product.getProductSupplier());
-
-            } else {
-                // Display an error message in the label or somewhere else
-                productInformationById.setText("Please select a product ID.");
-            }
-        } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace();
-        }
 
     }
+
+
 
     // Display product using category
     @FXML

@@ -57,8 +57,6 @@
                   </TableView>
                   <Pane layoutX="378.0" layoutY="13.0" prefHeight="310.0" prefWidth="422.0" style="-fx-background-color: white; -fx-border-color: black;">
                      <children>
-                        <ComboBox fx:id="productComboBoxProductId" layoutX="14.0" layoutY="46.0" prefHeight="26.0" prefWidth="150.0" promptText="Select ID" />
-                        <Button fx:id="productButtonSearchId" layoutX="59.0" layoutY="78.0" mnemonicParsing="false" onAction="#buttonProductId_OnClick" text="Confirm" />
                         <ComboBox fx:id="productComboBoxCategoryShowProduct" layoutX="224.0" layoutY="14.0" prefWidth="150.0" promptText="Select category" />
                         <TableView fx:id="tableviewProductCategory" layoutX="182.0" layoutY="91.0" prefHeight="212.0" prefWidth="235.0">
                           <columns>
