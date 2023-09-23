@@ -23,7 +23,6 @@ public class ProductDAO {
     }
 
     private static ObservableList<Product> productList = FXCollections.observableArrayList();
-    private static ObservableList<String> amountOfProducsList = FXCollections.observableArrayList();
 
     // Populate the list from the database
     static {
@@ -221,20 +220,6 @@ public class ProductDAO {
         return products;
     }
 
-    // to get products below 50
-    public List<Product> getProductsBelowStockThreshold() throws SQLException {
-        List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM Product WHERE stock < 50";
-        try (Statement statement = connection.createStatement();
-                ResultSet resultSet = statement.executeQuery(sql)) {
-            while (resultSet.next()) {
-                Product product = mapResultSetToProduct(resultSet);
-                products.add(product);
-            }
-        }
-        return products;
-    }
-
     // list of all products in a certain warehouse
     public List<Product> getProductsByWarehouse(String warehouseId) throws SQLException {
         List<Product> products = new ArrayList<>();
@@ -298,8 +283,33 @@ public static String getAmountOfProducts() {
     return totalCount;
 }
 
-public ObservableList<String> getamountOfProducsList() {
-    return amountOfProducsList;
+
+//Amount of products with stock below 50
+public static List<String> getProductsBelow50() {
+    String sql = "SELECT p.productId, p.productName, s.stock FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
+    List<String> productsList = new ArrayList<>();
+
+    try (Connection connection = ConnectionHandler.getConnection();
+         PreparedStatement statement = connection.prepareStatement(sql);
+         ResultSet resultSet = statement.executeQuery()) {
+        while (resultSet.next()) {
+            String productId = resultSet.getString("productId");
+            String productName = resultSet.getString("productName");
+            String stock = resultSet.getString("stock");
+            
+            String productInfo = "Product ID: " + productId + ", Product Name: " + productName + ", Stock: " + stock;
+            productsList.add(productInfo);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return productsList;
 }
+
+
+
+
+
 
 }
