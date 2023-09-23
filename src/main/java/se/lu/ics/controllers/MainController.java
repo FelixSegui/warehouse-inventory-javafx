@@ -40,6 +40,18 @@ public class MainController {
     @FXML
     private TableView<Warehouse> warehouseTableView;
 
+     @FXML
+    private TableColumn<Warehouse, String> columnWarehouseId;
+
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseName;
+
+    @FXML
+    private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
+
+    @FXML
+    private TableColumn<Warehouse, String> columnWarehouseAddress;
+
     @FXML
     private Button warehouseButtonCreate;
 
@@ -53,22 +65,9 @@ public class MainController {
     private TextField addressTextField;
 
     @FXML
-    private TableColumn<Warehouse, String> columnWarehouseId;
-
-    @FXML
-    private TableColumn<Warehouse, String> columnWarehouseName;
-
-    @FXML
-    private TableColumn<Warehouse, Integer> columnWarehouseMaxCapacity;
-
-    @FXML
-    private TableColumn<Warehouse, String> columnWarehouseAddress;
-
-    @FXML
     private TextArea displayWarehouse;
 
     // Product
-
     @FXML
     private TableView<Product> productTableView;
 
@@ -107,8 +106,10 @@ public class MainController {
 
     @FXML
     private TableColumn<Product, String> columnProductSearchCategoryId;
+
     @FXML
     private TableColumn<Product, String> columnProductSearchCategoryName;
+
     @FXML
     private TableColumn<Product, String> columnProductSearchCategorySupplier;
 
@@ -223,7 +224,6 @@ public class MainController {
     private TextArea stockTextAreaDisplayStock50;
 
     // Metadata
-
     @FXML
     private Button ButtonmetadataButtonNamesOfTables;
 
@@ -281,8 +281,7 @@ public class MainController {
         productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
-        // Supplier!
-
+        // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
         columnSupplierName.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
         columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
@@ -322,6 +321,8 @@ public class MainController {
     }
 
     // Buttons in product tab
+
+    //Add product
     @FXML
     public void buttonProductAdd_OnClick() {
         String productName = productTextFieldName.getText();
@@ -377,7 +378,7 @@ public class MainController {
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
     }
 
-    // find product from a certain productId
+    //Display product using productId
     @FXML
     public void buttonProductId_OnClick() {
         try {
@@ -400,7 +401,7 @@ public class MainController {
 
     }
 
-    // show product from a certain category
+    //Display product using category
     @FXML
     public void productButtonSearchCategory_OnClick() {
         try {
@@ -429,7 +430,6 @@ public class MainController {
     }
 
     // Update product
-
     public void buttonUpdateProduct_OnClick() {
         try {
             Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
@@ -460,23 +460,11 @@ public class MainController {
         }
     }
 
+
+
     // Buttons in warehouse tab
 
-    @FXML
-    private void supplierButtonDelete_OnClick() {
-
-        Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
-
-        // Check if a product is selected
-        if (selectedSupplier != null)
-            ;
-
-        String supplierId = selectedSupplier.getSupplierId();
-        SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
-        SupplierDAO.updateSupplierListFromDB();
-        supplierTableView.setItems(SupplierDAO.getSupplierList());
-    }
-
+    //Add warehouse
     @FXML
     public void buttonWarehouseAdd_OnClick() {
         String warehouseName = warehouseTextfieldName.getText();
@@ -506,6 +494,148 @@ public class MainController {
         }
     }
 
+    // Buttons in supplier tab
+
+    //Add supplier
+    @FXML
+    public void buttonSupplierAdd_OnClick() {
+        String supplierName = supplierTextFieldName.getText();
+        String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
+
+        if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
+            // Display an error message in the label if either name or email is empty
+            supplierMessageLabel.setText("Please enter the supplier's name and email.");
+        } else {
+            try {
+                // Generate a supplier ID (You can use a similar method as for products)
+                String supplierId = SupplierDAO.generateSupplierId();
+
+                // Call the createSupplier method from the SupplierDAO instance with user input
+                // and the generated ID
+                SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
+
+                // Optionally, refresh a table or list of suppliers if you have one
+                supplierTableView.refresh();
+
+                // Optionally, update the supplier list from the database
+                SupplierDAO.updateSupplierListFromDB();
+
+                // Set a success message in the label
+                supplierMessageLabel.setText(supplierName + " has been added.");
+            } catch (Exception e) {
+                // Handle other exceptions that may occur
+                supplierMessageLabel.setText("An error occurred: " + e.getMessage());
+            }
+        }
+    }
+
+    //Delete Supplier
+    @FXML
+    private void supplierButtonDelete_OnClick() {
+
+        Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
+
+        // Check if a product is selected
+        if (selectedSupplier != null)
+            ;
+
+        String supplierId = selectedSupplier.getSupplierId();
+        SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
+        SupplierDAO.updateSupplierListFromDB();
+        supplierTableView.setItems(SupplierDAO.getSupplierList());
+    }
+
+    //Display supplier using supplierId
+    @FXML
+    public void buttonSupplierId_OnClick() {
+        try {
+            String supplierId = productComboBoxSupplierId.getValue();
+
+            if (supplierId != null) {
+                Supplier supplier = SupplierDAO.getSupplierById(supplierId);
+                supplierInformationById.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
+                        + supplier.getSupplierName() + "\n" + "Supplier email: " + supplier.getSupplierEmail());
+
+            } else {
+                // Display an error message in the label or somewhere else
+                // productInformationById.setText("Please select a Supplier ID.");
+            }
+        } catch (SQLException e) {
+            // Handle the SQLException here, such as logging or displaying an error message.
+            e.printStackTrace(); // You can replace this with appropriate error handling.
+        }
+
+    }
+    
+    //Update Supplier
+    public void buttonUpdateSupplier_OnClick() {
+        try {
+            Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
+
+            if (selectedSupplier != null) {
+                String supplierId = selectedSupplier.getSupplierId();
+                String newSupplierName = supplierTextFieldName.getText();
+                String newSupplierEmail = supplierTextFieldEmail.getText();
+
+                if (newSupplierName == null || newSupplierName.isEmpty() ||
+                        newSupplierEmail.isEmpty()) {
+                    supplierMessageLabel.setText("Please fill in all fields.");
+                } else {
+                    // Update the selected supplier with the new values
+                    SupplierDAO.updateSupplier(selectedSupplier, newSupplierName, newSupplierEmail);
+                    supplierMessageLabel.setText("Supplier with ID " + supplierId + " has been updated.");
+                    // Refresh the data in the table view to reflect the changes
+                    SupplierDAO.updateSupplierListFromDB();
+                    supplierTableView.refresh();
+                }
+            } else {
+                supplierMessageLabel.setText("Please select a supplier from the table.");
+            }
+        } catch (Exception e) {
+            supplierMessageLabel.setText("Error: " + e.getMessage()); // Display an error message
+            e.printStackTrace(); // Log the exception
+        }
+    }
+    
+    
+    @FXML
+    public void buttonUpdateStock_OnClick() {
+        try {
+            String productId = columnProductStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String warehouseId = columnWarehouseStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String stockLevelString = textFieldAddStock.getText();
+
+            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
+                textAreaDisplayUpdate.setText("Please fill in all fields.");
+            } else {
+
+                int stockLevel = Integer.parseInt(stockLevelString);
+
+                // Get the corresponding Warehouse object from the selected product ID
+                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
+
+                // Get the corresponding Product object from the selected product ID
+                Product product = ProductDAO.getProductNameById(productId);
+
+                // Call the createStock method with the Product and Warehouse objects and other
+                // parameters
+                StockDAO.updateStock(product, warehouse, stockLevel);
+
+                textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
+                        + warehouseId + " with stock level " + stockLevel);
+            }
+            StockDAO.updateProductAndWarehouseListsFromDB();
+            warehouseProductTableView.setItems(StockDAO.getStockList());
+
+        } catch (Exception ex) {
+            textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
+        }
+
+    }
+
+    //Buttons stock tab
+
+    //Add stock
     @FXML
     public void buttonAddStock_OnClick() {
 
@@ -547,127 +677,8 @@ public class MainController {
 
     }
 
-    // Buttons in supplier tab
-
+    //Search for stock
     @FXML
-    public void buttonSupplierAdd_OnClick() {
-        String supplierName = supplierTextFieldName.getText();
-        String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
-
-        if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
-            // Display an error message in the label if either name or email is empty
-            supplierMessageLabel.setText("Please enter the supplier's name and email.");
-        } else {
-            try {
-                // Generate a supplier ID (You can use a similar method as for products)
-                String supplierId = SupplierDAO.generateSupplierId();
-
-                // Call the createSupplier method from the SupplierDAO instance with user input
-                // and the generated ID
-                SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
-
-                // Optionally, refresh a table or list of suppliers if you have one
-                supplierTableView.refresh();
-
-                // Optionally, update the supplier list from the database
-                SupplierDAO.updateSupplierListFromDB();
-
-                // Set a success message in the label
-                supplierMessageLabel.setText(supplierName + " has been added.");
-            } catch (Exception e) {
-                // Handle other exceptions that may occur
-                supplierMessageLabel.setText("An error occurred: " + e.getMessage());
-            }
-        }
-    }
-
-    @FXML
-    public void buttonSupplierId_OnClick() {
-        try {
-            String supplierId = productComboBoxSupplierId.getValue();
-
-            if (supplierId != null) {
-                Supplier supplier = SupplierDAO.getSupplierById(supplierId);
-                supplierInformationById.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
-                        + supplier.getSupplierName() + "\n" + "Supplier email: " + supplier.getSupplierEmail());
-
-            } else {
-                // Display an error message in the label or somewhere else
-                // productInformationById.setText("Please select a Supplier ID.");
-            }
-        } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
-        }
-
-    }
-
-    public void buttonUpdateSupplier_OnClick() {
-        try {
-            Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
-
-            if (selectedSupplier != null) {
-                String supplierId = selectedSupplier.getSupplierId();
-                String newSupplierName = supplierTextFieldName.getText();
-                String newSupplierEmail = supplierTextFieldEmail.getText();
-
-                if (newSupplierName == null || newSupplierName.isEmpty() ||
-                        newSupplierEmail.isEmpty()) {
-                    supplierMessageLabel.setText("Please fill in all fields.");
-                } else {
-                    // Update the selected supplier with the new values
-                    SupplierDAO.updateSupplier(selectedSupplier, newSupplierName, newSupplierEmail);
-                    supplierMessageLabel.setText("Supplier with ID " + supplierId + " has been updated.");
-                    // Refresh the data in the table view to reflect the changes
-                    SupplierDAO.updateSupplierListFromDB();
-                    supplierTableView.refresh();
-                }
-            } else {
-                supplierMessageLabel.setText("Please select a supplier from the table.");
-            }
-        } catch (Exception e) {
-            supplierMessageLabel.setText("Error: " + e.getMessage()); // Display an error message
-            e.printStackTrace(); // Log the exception
-        }
-    }
-    
-
-    @FXML
-    public void buttonUpdateStock_OnClick() {
-        try {
-            String productId = columnProductStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
-            String warehouseId = columnWarehouseStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
-            String stockLevelString = textFieldAddStock.getText();
-
-            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-                textAreaDisplayUpdate.setText("Please fill in all fields.");
-            } else {
-
-                int stockLevel = Integer.parseInt(stockLevelString);
-
-                // Get the corresponding Warehouse object from the selected product ID
-                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
-
-                // Get the corresponding Product object from the selected product ID
-                Product product = ProductDAO.getProductNameById(productId);
-
-                // Call the createStock method with the Product and Warehouse objects and other
-                // parameters
-                StockDAO.updateStock(product, warehouse, stockLevel);
-
-                textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
-                        + warehouseId + " with stock level " + stockLevel);
-            }
-            StockDAO.updateProductAndWarehouseListsFromDB();
-            warehouseProductTableView.setItems(StockDAO.getStockList());
-
-        } catch (Exception ex) {
-            textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
-        }
-
-    }
-
-       @FXML
     private void stockButtonSearchStock_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
@@ -682,6 +693,7 @@ public class MainController {
 
 
 
+     //Buttons for Metadata tab
 
     // Makes sql querry for metadata
     @FXML
@@ -712,7 +724,7 @@ public class MainController {
      }
 
 
-        @FXML
+    @FXML
     private void metaNamesOfAllPrimaryKeys_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
@@ -726,7 +738,7 @@ public class MainController {
      }
 
 
-         @FXML
+    @FXML
     private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
@@ -740,7 +752,7 @@ public class MainController {
      }
 
 
-          @FXML
+    @FXML
     private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
