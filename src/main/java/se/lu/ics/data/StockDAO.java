@@ -35,8 +35,8 @@ public class StockDAO {
 
                 Stock stock = new Stock(product, warehouse, stockLevel);
                 stocksList.add(stock);
-                product.addWarehouseStock(stock);
-                warehouse.addWarehouseStock(stock);
+                product.addStock(stock);
+                warehouse.addStock(stock);
             }
 
     
@@ -60,8 +60,8 @@ public class StockDAO {
                 Stock stock = new Stock(product, warhouse, stockLevel);
                 stocksList.add(stock);
 
-                warhouse.addWarehouseStock(stock);
-                product.addWarehouseStock(stock);
+                warhouse.addStock(stock);
+                product.addStock(stock);
 
             }
         } catch (SQLException e) {
