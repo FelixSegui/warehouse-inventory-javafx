@@ -348,6 +348,10 @@ public class MainController {
                 //uppdates the combo box with product id when a new product is added
                 productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+                
+                //uppdates the combo box in stock tab with product id when a new product is added
+                warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
                 // Hantera andra undantag som kan uppstå
                 e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
