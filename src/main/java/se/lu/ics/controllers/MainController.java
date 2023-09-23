@@ -709,21 +709,6 @@ public class MainController {
 
      //Buttons for Metadata tab
 
-    // Makes sql querry for metadata
-    @FXML
-    private void onExecuteButton_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
-        List<String> tableNames = WarehouseDAO.getTableNamesFromInformationSchema();
-
-        // Display the SQL query result in the TextArea
-        metaNamesOfAllTables.clear();
-        for (String tableName : tableNames) {
-            metaNamesOfAllTables.appendText(tableName + "\n");
-        }
-    }
-
-
     @FXML
     private void buttonmetadataNamesOfTables_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
