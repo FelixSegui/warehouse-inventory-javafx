@@ -39,7 +39,6 @@ public class StockDAO {
                 warehouse.addStock(stock);
             }
 
-    
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -72,15 +71,15 @@ public class StockDAO {
 
     public static void updateStock(Product product, Warehouse warehouse, int newStockLevel) throws SQLException {
         String updateQuery = "UPDATE Stock SET stock = ? WHERE productId = ? AND warehouseId = ?";
-        
+
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
             updateStatement.setInt(1, newStockLevel);
             updateStatement.setString(2, product.getProductId());
             updateStatement.setString(3, warehouse.getWarehouseId());
-            
+
             int rowsUpdated = updateStatement.executeUpdate();
-            
+
             if (rowsUpdated > 0) {
                 // Update was successful, update the in-memory stocksList
                 Stock existingStock = findStock(product, warehouse);
@@ -95,14 +94,14 @@ public class StockDAO {
 
     public static void deleteStock(Product product, Warehouse warehouse) throws SQLException {
         String deleteQuery = "DELETE FROM Stock WHERE productId = ? AND warehouseId = ?";
-        
+
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement deleteStatement = connection.prepareStatement(deleteQuery);
             deleteStatement.setString(1, product.getProductId());
             deleteStatement.setString(2, warehouse.getWarehouseId());
-            
+
             int rowsDeleted = deleteStatement.executeUpdate();
-            
+
             if (rowsDeleted > 0) {
                 // Delete was successful, update the in-memory stocksList
                 Stock existingStock = findStock(product, warehouse);
@@ -117,7 +116,7 @@ public class StockDAO {
             e.printStackTrace();
         }
     }
-    
+
     // Helper method to find a stock in the in-memory list
     private static Stock findStock(Product product, Warehouse warehouse) {
         for (Stock stock : stocksList) {
@@ -126,31 +125,8 @@ public class StockDAO {
             }
         }
         return null;
+
     }
-
-
-        // Method to control combined stock level based on warehouse capacity
-        public static void controlStockLevel(Warehouse warehouse) {
-            int maxCapacity = warehouse.getWarehouseMaxCapacity(); // Assuming you have a getMaxCapacity method in Warehouse class
-            int totalStock = 0;
-    
-            // Calculate the total stock level for all products in the warehouse
-            for (Stock stock : stocksList) {
-                if (stock.getWarehouse().equals(warehouse)) {
-                    totalStock += stock.getStockLevel();
-                }
-            }
-    
-            if (totalStock > maxCapacity) {
-          
-    
-                throw new IllegalArgumentException("Total stock exceeds warehouse capacity");
-            }
-        }
-    
-    
-    
-
 
     // Other methods...
 

@@ -40,7 +40,7 @@ public class MainController {
     @FXML
     private TableView<Warehouse> warehouseTableView;
 
-     @FXML
+    @FXML
     private TableColumn<Warehouse, String> columnWarehouseId;
 
     @FXML
@@ -220,7 +220,7 @@ public class MainController {
     @FXML
     private Button stockButtonSearchStock;
 
-   @FXML
+    @FXML
     private TextArea stockTextAreaDisplayStock50;
 
     // Metadata
@@ -270,9 +270,7 @@ public class MainController {
         System.out.println(ProductDAO.getProductList());
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
-         productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
-
-
+        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
         // populate comboboxes in Product tab
         ObservableList<String> categories = FXCollections.observableArrayList(
@@ -328,7 +326,7 @@ public class MainController {
 
     // Buttons in product tab
 
-    //Add product
+    // Add product
     @FXML
     public void buttonProductAdd_OnClick() {
         String productName = productTextFieldName.getText();
@@ -347,17 +345,18 @@ public class MainController {
                 // Anropa createProduct-metoden från productDAO-instansen med användarens input
                 // och den genererade ID:n
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
-                
-                //Uppdates the count of product list when a new product is added
-                productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
 
-                //uppdates the combo box with product id when a new product is added
+                // Uppdates the count of product list when a new product is added
+                productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+
+                // uppdates the combo box with product id when a new product is added
                 productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-                
-                //uppdates the combo box in stock tab with product id when a new product is added
+                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+
+                // uppdates the combo box in stock tab with product id when a new product is
+                // added
                 warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
                 // Hantera andra undantag som kan uppstå
                 e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
@@ -381,14 +380,14 @@ public class MainController {
         ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
         ProductDAO.updateProductListFromDB();
         productTableView.setItems(ProductDAO.getProductList());
-        //Uppdates the count of product list when a new product is added
-         productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
-        //uppdates the combo box with product id when a new product is added
+        // Uppdates the count of product list when a new product is added
+        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+        // uppdates the combo box with product id when a new product is added
         productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
     }
 
-    //Display product using productId
+    // Display product using productId
     @FXML
     public void buttonProductId_OnClick() {
         try {
@@ -411,7 +410,7 @@ public class MainController {
 
     }
 
-    //Display product using category
+    // Display product using category
     @FXML
     public void productButtonSearchCategory_OnClick() {
         try {
@@ -470,11 +469,9 @@ public class MainController {
         }
     }
 
-
-
     // Buttons in warehouse tab
 
-    //Add warehouse
+    // Add warehouse
     @FXML
     public void buttonWarehouseAdd_OnClick() {
         String warehouseName = warehouseTextfieldName.getText();
@@ -493,12 +490,14 @@ public class MainController {
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-                 //Uppdates the combobox in stock with warehouse id when a new warehouse is added
-                warehouseComboBoxWarehouseId.setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+                // Uppdates the combobox in stock with warehouse id when a new warehouse is
+                // added
+                warehouseComboBoxWarehouseId
+                        .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
+                                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
                 // Display a success message to the user
                 displayWarehouse.setText("Warehouse created successfully.");
-               
+
             } catch (Exception e) {
                 // Handle other exceptions that may occur
                 displayWarehouse.setText("Error: " + e.getMessage());
@@ -510,7 +509,7 @@ public class MainController {
 
     // Buttons in supplier tab
 
-    //Add supplier
+    // Add supplier
     @FXML
     public void buttonSupplierAdd_OnClick() {
         String supplierName = supplierTextFieldName.getText();
@@ -533,9 +532,9 @@ public class MainController {
 
                 // Optionally, update the supplier list from the database
                 SupplierDAO.updateSupplierListFromDB();
-                //Uppdates the combobox with supplier id when a new supplier is added
+                // Uppdates the combobox with supplier id when a new supplier is added
                 productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
                 // Set a success message in the label
                 supplierMessageLabel.setText(supplierName + " has been added.");
             } catch (Exception e) {
@@ -545,7 +544,7 @@ public class MainController {
         }
     }
 
-    //Delete Supplier
+    // Delete Supplier
     @FXML
     private void supplierButtonDelete_OnClick() {
 
@@ -561,7 +560,7 @@ public class MainController {
         supplierTableView.setItems(SupplierDAO.getSupplierList());
     }
 
-    //Display supplier using supplierId
+    // Display supplier using supplierId
     @FXML
     public void buttonSupplierId_OnClick() {
         try {
@@ -582,8 +581,8 @@ public class MainController {
         }
 
     }
-    
-    //Update Supplier
+
+    // Update Supplier
     public void buttonUpdateSupplier_OnClick() {
         try {
             Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
@@ -612,46 +611,10 @@ public class MainController {
             e.printStackTrace(); // Log the exception
         }
     }
-    
-    
-    @FXML
-    public void buttonUpdateStock_OnClick() {
-        try {
-            String productId = columnProductStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
-            String warehouseId = columnWarehouseStockId.getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
-            String stockLevelString = textFieldAddStock.getText();
 
-            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-                textAreaDisplayUpdate.setText("Please fill in all fields.");
-            } else {
+    // Buttons stock tab
 
-                int stockLevel = Integer.parseInt(stockLevelString);
-
-                // Get the corresponding Warehouse object from the selected product ID
-                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
-
-                // Get the corresponding Product object from the selected product ID
-                Product product = ProductDAO.getProductNameById(productId);
-
-                // Call the createStock method with the Product and Warehouse objects and other
-                // parameters
-                StockDAO.updateStock(product, warehouse, stockLevel);
-
-                textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
-                        + warehouseId + " with stock level " + stockLevel);
-            }
-            StockDAO.updateProductAndWarehouseListsFromDB();
-            warehouseProductTableView.setItems(StockDAO.getStockList());
-
-        } catch (Exception ex) {
-            textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
-        }
-
-    }
-
-    //Buttons stock tab
-
-    //Add stock
+    // Add stock
     @FXML
     public void buttonAddStock_OnClick() {
 
@@ -660,6 +623,7 @@ public class MainController {
         String stockLevelString = textFieldAddStock.getText();
 
         try {
+
             if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
                 // Display an error message or take appropriate action to inform the user.
                 // For example, showing a dialog or setting an error label.
@@ -676,6 +640,17 @@ public class MainController {
                 // Get the corresponding Product object from the selected product ID
                 Product product = ProductDAO.getProductNameById(productId);
 
+                // Check if stock level is exceeding max capacity
+                int totalStockInWarehouse = 0;
+                for (Stock stockInWarehouse : StockDAO.getStockList()) {
+                    if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
+                        totalStockInWarehouse += stockInWarehouse.getStockLevel();
+                    }
+                }
+                if (stockLevel + totalStockInWarehouse > warehouse.getWarehouseMaxCapacity()) {
+                    throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
+                }
+
                 // Call the createStock method with the Product and Warehouse objects and other
                 // parameters
                 StockDAO.createStock(product, warehouse, stockLevel);
@@ -683,33 +658,88 @@ public class MainController {
                 textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
                         + warehouseId + " with stock level " + stockLevel);
             }
-        
+            StockDAO.updateProductAndWarehouseListsFromDB();
+
         } catch (NumberFormatException e) {
             textAreaDisplayStock.setText("Invalid stock level. Please enter a valid number.");
+        } catch (IllegalArgumentException e) {
+            textAreaDisplayStock.setText("Error: " + e.getMessage());
         } catch (Exception ex) {
             textAreaDisplayStock.setText("Error adding stock: " + ex.getMessage());
         }
     }
 
-    //Search for stock
+    @FXML
+    public void buttonUpdateStock_OnClick() {
+        try {
+            String productId = columnProductStockId
+                    .getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String warehouseId = columnWarehouseStockId
+                    .getCellData(warehouseProductTableView.getSelectionModel().getSelectedItem());
+            String stockLevelString = textFieldAddStock.getText();
+
+            if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
+                textAreaDisplayUpdate.setText("Please fill in all fields.");
+            } else {
+
+                int stockLevel = Integer.parseInt(stockLevelString);
+
+                // Get the corresponding Warehouse object from the selected product ID
+                Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
+
+                // Get the corresponding Product object from the selected product ID
+                Product product = ProductDAO.getProductNameById(productId);
+                if (stockLevel < 0) {
+                    throw new IllegalArgumentException("Stock level cannot be negative.");
+                }
+                if (stockLevel > warehouse.getWarehouseMaxCapacity()) {
+                    throw new IllegalArgumentException("Stock level cannot exceed warehouse capacity.");
+                }
+                
+                // Check if stock level is exceeding max capacity
+                int totalStockInWarehouse = 0;
+                for (Stock stockInWarehouse : StockDAO.getStockList()) {
+                    if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
+                        totalStockInWarehouse += stockInWarehouse.getStockLevel();
+                    }
+                }
+                if (stockLevel + totalStockInWarehouse > warehouse.getWarehouseMaxCapacity()) {
+                    throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
+                }
+                // Call the createStock method with the Product and Warehouse objects and other
+                // parameters
+                StockDAO.updateStock(product, warehouse, stockLevel);
+
+                textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
+                        + warehouseId + " with stock level " + stockLevel);
+            }
+            StockDAO.updateProductAndWarehouseListsFromDB();
+            warehouseProductTableView.setItems(StockDAO.getStockList());
+
+        } catch (IllegalArgumentException e) {
+            textAreaDisplayUpdate.setText("Error: " + e.getMessage());
+        } catch (Exception ex) {
+            textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
+        }
+
+    }
+
+    // Search for stock
     @FXML
     private void stockButtonSearchStock_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = ProductDAO.getProductsBelow50();
-     
-         // Display the SQL query result in the TextArea
-         stockTextAreaDisplayStock50.clear();
-         for (String tableName : tableNames) {
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = ProductDAO.getProductsBelow50();
+
+        // Display the SQL query result in the TextArea
+        stockTextAreaDisplayStock50.clear();
+        for (String tableName : tableNames) {
             stockTextAreaDisplayStock50.appendText(tableName + "\n");
-         }
-     }
+        }
+    }
 
-
-
-     //Buttons for Metadata tab
-
-    @FXML
+    // Buttons for Metadata tab
+@FXML
     private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
          // Assuming you have an established database connection
          // Create a WarehouseDAO instance and fetch table names
@@ -777,8 +807,4 @@ public class MainController {
             metaTextFieldHigestNumber.appendText(tableName + "\n");
          }
      }
-
-
-    }
-
-
+}
