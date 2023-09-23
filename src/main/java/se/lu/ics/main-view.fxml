@@ -231,6 +231,8 @@
                   <TextArea fx:id="metaNamesOfAllForeignKeys" layoutX="582.0" layoutY="74.0" prefHeight="135.0" prefWidth="200.0" />
                   <Button fx:id="buttonmetadataButtonNamesOfColumnsInProduct" layoutX="50.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfColumnsInProduct_OnClick" text="Names of  columns in Product" />
                   <TextArea fx:id="metaNamesOfAllColumnsInProduct" layoutX="50.0" layoutY="347.0" prefHeight="200.0" prefWidth="200.0" />
+                  <Button fx:id="buttonmetadataButtonHigestColumn" layoutX="351.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonmetadataButtonHigestColumn_OnClick" text="Higest number of rows" />
+                  <TextArea fx:id="metaTextFieldHigestNumber" layoutX="321.0" layoutY="341.0" prefHeight="200.0" prefWidth="200.0" />
                </children>
                <effect>
                   <ColorAdjust brightness="0.1" contrast="-0.03" hue="-0.28" saturation="-0.09" />
