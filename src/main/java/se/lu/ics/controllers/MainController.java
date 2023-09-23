@@ -483,11 +483,12 @@ public class MainController {
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-                // Display a success message to the user
-                displayWarehouse.setText("Warehouse created successfully.");
-                //Uppdates the combobox in stock with warehouse id when a new warehouse is added
+                 //Uppdates the combobox in stock with warehouse id when a new warehouse is added
                 warehouseComboBoxWarehouseId.setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+                // Display a success message to the user
+                displayWarehouse.setText("Warehouse created successfully.");
+               
             } catch (Exception e) {
                 // Handle other exceptions that may occur
                 displayWarehouse.setText("Error: " + e.getMessage());
