@@ -286,7 +286,7 @@ public static String getAmountOfProducts() {
 
 //Amount of products with stock below 50
 public static List<String> getProductsBelow50() {
-    String sql = "SELECT p.productId, p.productName, s.stock FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
+    String sql = "SELECT p.productId, p.productName, s.stock, s.warehouseId FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
     List<String> productsList = new ArrayList<>();
 
     try (Connection connection = ConnectionHandler.getConnection();
@@ -296,8 +296,9 @@ public static List<String> getProductsBelow50() {
             String productId = resultSet.getString("productId");
             String productName = resultSet.getString("productName");
             String stock = resultSet.getString("stock");
+            String warehouseId = resultSet.getString("warehouseId");
             
-            String productInfo = "Product ID: " + productId + ", Product Name: " + productName + ", Stock: " + stock;
+            String productInfo = productId + ", " + productName + ", " + stock+ ", " + warehouseId;
             productsList.add(productInfo);
         }
     } catch (SQLException e) {
