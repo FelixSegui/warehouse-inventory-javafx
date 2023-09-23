@@ -671,14 +671,21 @@ public class MainController {
                 textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
                         + warehouseId + " with stock level " + stockLevel);
             }
+        } catch (SQLException e) {
+            String errorMessage = "SQL Error: ";
+            // Check the SQL error code
+            String sqlState = e.getSQLState();
+            if (sqlState.equals("45000")) {
+                errorMessage += "Warehouse capacity exceeded. Please check the stock level.";
+            } else {
+                errorMessage += e.getMessage(); // For other SQL errors, display the default error message.
+            }
+            textAreaDisplayStock.setText(errorMessage);
         } catch (NumberFormatException e) {
-            textAreaDisplayStock.setText("Please enter a valid stock level.");
+            textAreaDisplayStock.setText("Invalid stock level. Please enter a valid number.");
         } catch (Exception ex) {
-            textAreaDisplayStock.setText("An error occurred while adding stock: " + ex.getMessage());
+            textAreaDisplayStock.setText("Error adding stock: " + ex.getMessage());
         }
-        warehouseTableView.refresh();
-        WarehouseDAO.updateWarehouseListFromDB();
-
     }
 
     //Search for stock
