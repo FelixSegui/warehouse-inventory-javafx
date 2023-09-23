@@ -51,8 +51,22 @@ public class Warehouse {
     }
 
     public void setWarehouseMaxCapacity(int warehouseMaxCapacity) {
+        if (warehouseMaxCapacity < 0) {
+            throw new IllegalArgumentException("Maximum capacity can't be negative");
+        }
+        
+        int currentStockLevel = 0;
+        for (Stock stock : stocksList) {
+            currentStockLevel += stock.getStockLevel();
+        }
+    
+        if (warehouseMaxCapacity < currentStockLevel) {
+            throw new IllegalArgumentException("Maximum capacity cannot be set lower than the current stock level");
+        }
+    
         this.warehouseMaxCapacity = warehouseMaxCapacity;
     }
+    
 
     public void setWarehouseAddress(String warehouseAddress) {
         this.warehouseAddress = warehouseAddress;

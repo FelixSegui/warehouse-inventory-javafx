@@ -32,8 +32,21 @@ public class Stock {
         return stockLevel;
     }
 
-    public void setStockLevel(int stockLevel) {
-        this.stockLevel = stockLevel;
+    public void setStockLevel(int stockLevel){
+        if (stockLevel < 0){
+                throw new IllegalArgumentException("Stock can't be negative");
+        }   else if (stockLevel > this.warehouse.getWarehouseMaxCapacity() - this.checkCapacity()){
+                throw new IllegalArgumentException("Stock can't be higher than max capacity");
+        }   else {
+            this.stockLevel = stockLevel;
+        }
+    }
+    private int checkCapacity(){
+        int totalStock = 0;
+        for (Stock stock : this.warehouse.getStocksList()){
+            totalStock += stock.getStockLevel();
+        } return totalStock;
+        
     }
 
 }
