@@ -341,6 +341,8 @@ public class MainController {
                 // och den genererade ID:n
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
                 productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
+                     productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
                 // Hantera andra undantag som kan uppstå
                 e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
@@ -365,6 +367,8 @@ public class MainController {
         ProductDAO.updateProductListFromDB();
         productTableView.setItems(ProductDAO.getProductList());
          productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
+        productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
     }
 
     // find product from a certain productId
