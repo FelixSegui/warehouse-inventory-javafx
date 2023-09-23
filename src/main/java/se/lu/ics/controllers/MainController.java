@@ -257,7 +257,8 @@ public class MainController {
         System.out.println(ProductDAO.getProductList());
 
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
-        productTextAreaNoP.setText(ProductDAO.getAmountOfProducts());
+         productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
+
 
 
         // populate comboboxes in Product tab
@@ -332,6 +333,7 @@ public class MainController {
                 // Anropa createProduct-metoden från productDAO-instansen med användarens input
                 // och den genererade ID:n
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
+                productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
             } catch (Exception e) {
                 // Hantera andra undantag som kan uppstå
                 e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
@@ -355,6 +357,7 @@ public class MainController {
         ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
         ProductDAO.updateProductListFromDB();
         productTableView.setItems(ProductDAO.getProductList());
+         productTextAreaNoP.setText("Amount of products:" +" " + ProductDAO.getAmountOfProducts());
     }
 
       // find product from a certain productId
