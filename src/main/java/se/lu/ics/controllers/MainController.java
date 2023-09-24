@@ -233,11 +233,6 @@ public class MainController {
     @FXML
     private TextArea textAreaDisplayUpdate;
 
-    public ObservableList<String> categoriesList = FXCollections.observableArrayList(
-            "Chargers",
-            "Laptops",
-            "Phone Cases,");
-
     @FXML
     private Button stockButtonSearchStock;
 
