@@ -164,9 +164,6 @@ public class MainController {
     private Button supplierButtonDelete;
 
     @FXML
-    private Button supplierButtonShowById;
-
-    @FXML
     private Button buttonUpdateSupplier;
 
     @FXML
@@ -174,12 +171,6 @@ public class MainController {
 
     @FXML
     private TextField supplierTextFieldEmail;
-
-    @FXML
-    private TextArea supplierInformationById;
-
-    @FXML
-    private ComboBox<String> productComboBoxSupplierId;
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierId;
@@ -339,9 +330,7 @@ public class MainController {
         supplierTableviewShowByid.setItems(ProductDAO.getProductList());
 
         System.out.println(SupplierDAO.getSupplierList());
-        // Populate comboboxes in Supplier tab with supplier id
-        productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
-                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+
 
         // Create an ObjectProperty to track the selected supplier
         ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
@@ -583,9 +572,7 @@ public class MainController {
 
                 // Optionally, update the supplier list from the database
                 SupplierDAO.updateSupplierListFromDB();
-                // Uppdates the combobox with supplier id when a new supplier is added
-                productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
-                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+          
                 // Set a success message in the label
                 supplierMessageLabel.setText(supplierName + " has been added.");
             } catch (Exception e) {
@@ -616,28 +603,7 @@ public class MainController {
 
     }
 
-    // Display supplier using supplierId
-    @FXML
-    public void buttonSupplierId_OnClick() {
-        try {
-            ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
 
-            selectedSupplier.addListener((observable, oldSupplier, newSupplier) -> {
-                if (newSupplier != null) {
-
-                    supplierTableviewShowByid.setItems(newSupplier.getProducts());
-
-                } else {
-                    // Display an error message in the label or somewhere else
-                    // productInformationById.setText("Please select a Supplier ID.");
-                }
-            });
-        } catch (Exception e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
-        }
-
-    }
 
     // Update Supplier
     public void buttonUpdateSupplier_OnClick() {
