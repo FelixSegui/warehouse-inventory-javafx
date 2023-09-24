@@ -246,7 +246,7 @@ public class MainController {
     private Button stockButtonSearchStock;
 
     @FXML
-    private TextArea stockTextAreaDisplayStock50;
+    private TextArea stockTextAreaDisplayStock;
 
     @FXML
     private Label stockLabel;
@@ -281,6 +281,7 @@ public class MainController {
 
     @FXML
     private TextArea metaTextFieldHigestNumber;
+
 
 
 
@@ -320,10 +321,14 @@ public class MainController {
                 productComboBoxCategory.setValue(newValue.getProductCategory());
                 productComboBoxSupplier.setValue(newValue.getProductSupplier());
                 productTextFieldName.setText(newValue.getProductName());
+        
+                // Calculate the total stock for the selected product using the StockDAO
+                int totalStock = StockDAO.getTotalStockForOneProduct(newValue.getProductId());
+        
                 productInformationById.setText("Product name: "
                         + newValue.getProductName() + "\n" + "Product category: " + newValue.getProductCategory() + "\n"
-                        + "Product supplier: " + newValue.getProductSupplier());
-
+                        + "Product supplier: " + newValue.getProductSupplier() + "\n" + "Total stock level: " + totalStock);
+        
                 // You can bind other properties to additional controls here
             } else {
                 // Clear ComboBoxes and other UI elements if nothing is selected
@@ -331,7 +336,7 @@ public class MainController {
                 // Clear other controls as needed
             }
         });
-
+        
         // Bind the TableView's selected item to the selectedProduct property
         productTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             selectedProduct.set(newValue);
@@ -725,7 +730,7 @@ public class MainController {
                 // parameters
                 StockDAO.createStock(product, warehouse, stockLevel);
 
-                textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
+                stockTextAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
                         + warehouseId + " with stock level " + stockLevel);
             }
             StockDAO.updateProductAndWarehouseListsFromDB();
@@ -802,9 +807,9 @@ public class MainController {
         List<String> tableNames = ProductDAO.getProductsBelow50();
 
         // Display the SQL query result in the TextArea
-        stockTextAreaDisplayStock50.clear();
+        stockTextAreaDisplayStock.clear();
         for (String tableName : tableNames) {
-            stockTextAreaDisplayStock50.appendText(tableName + "\n");
+            stockTextAreaDisplayStock.appendText(tableName + "\n");
         }
     }
 
