@@ -104,7 +104,6 @@ public class SupplierDAO {
         }
     }
 
-
     public static void deleteSupplier(String supplierId) {
         String query = "DELETE FROM Supplier WHERE supplierId = ?";
 
@@ -145,14 +144,6 @@ public class SupplierDAO {
             e.printStackTrace();
         }
         return null;
-    }
-
-    public Supplier readSupplier(String supplierId){
-        for (Supplier supplier : supplierList){
-            if (supplier.getSupplierId().equals(supplierId)){
-                return supplier;
-            }
-        } return null;
     }
 
     public static ObservableList<Supplier> getSupplierList() {
