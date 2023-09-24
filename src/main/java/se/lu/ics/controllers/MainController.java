@@ -567,6 +567,11 @@ public class MainController {
             // Display an error message or take appropriate action to inform the user.
             // For example, showing a dialog or setting an error label.
             System.out.println("Please fill in all fields.");
+            // chech if warehouse exceed capacity
+        } else if (Integer.parseInt(warehouseMaxCapacityStr) < 0) {
+            System.out.println("Warehouse capacity can not be negative.");
+            
+        
         } else {
             try {
                 // Generate a UUID-based product ID
