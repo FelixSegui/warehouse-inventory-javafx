@@ -76,8 +76,7 @@ public class MainController {
     @FXML
     private Button warehouseButtonShowWarehouseStock;
 
-    @FXML
-    private ComboBox<String> warehouseComboBoxShowWarehouseStock;
+ 
 
     @FXML
     private TextField warehouseTextfieldName;
@@ -445,9 +444,7 @@ public class MainController {
                     selectedWarehouse.set(newWarehouse);
                 });
 
-        warehouseComboBoxShowWarehouseStock
-                .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
-                        .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+  
 
         // populate comboboxes in warehouse tab
         warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
@@ -518,6 +515,10 @@ public class MainController {
             productTableView.setItems(ProductDAO.getProductList());
             // Uppdates the count of product list when a new product is added
             productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+                       textAreaDisplayProductUpdate.setText(productId + " has been deleted.");
+        } else {
+            textAreaDisplayProductUpdate.setText("Please select a product from the table.");
+       
         }
         StockDAO.updateProductAndWarehouseListsFromDB();
         warehouseProductTableView.setItems(StockDAO.getStockList());
