@@ -234,9 +234,9 @@ public class MainController {
     private TextArea textAreaDisplayUpdate;
 
     public ObservableList<String> categoriesList = FXCollections.observableArrayList(
-            "Electronics",
-            "Groceries",
-            "Fashion");
+            "Chargers",
+            "Laptops",
+            "Phone Cases,");
 
     @FXML
     private Button stockButtonSearchStock;
@@ -295,9 +295,9 @@ public class MainController {
 
         // populate comboboxes in Product tab
         ObservableList<String> categories = FXCollections.observableArrayList(
-                "Electronics",
-                "Fashion",
-                "Groceries");
+                "Chargers",
+                "Laptops",
+                "Phone Cases");
 
         productComboBoxCategory.setItems(categories);
 
