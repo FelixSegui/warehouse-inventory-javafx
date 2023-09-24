@@ -249,11 +249,10 @@ public class ProductDAO {
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
 
-        String supplierId = resultSet.getString("supplierId");
-        String supplierName = resultSet.getString("supplierName");
-        String supplierEmail = resultSet.getString("supplierEmail");
+        String supplierId = resultSet.getString("supplierID");
+       
 
-        Supplier productSupplier = new Supplier(supplierId, supplierName, supplierEmail);
+        Supplier productSupplier = SupplierDAO.getSupplierById(supplierId);
         return new Product(productId, productName, productCategory, productSupplier);
     }
 
