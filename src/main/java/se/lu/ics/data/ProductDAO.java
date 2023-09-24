@@ -113,6 +113,8 @@ public class ProductDAO {
         return null;
     }
 
+
+
     // get low stock products
     public List<Product> getLowStockProducts(int threshold) throws SQLException {
         String sql = "SELECT * FROM Product WHERE stock < ?";
@@ -193,6 +195,25 @@ public class ProductDAO {
 
     }
 
+        //Find all products with a certain supplierId
+    public static ObservableList<Product> getProductsBySupplierId(String supplierId) throws SQLException{
+        String sql = "SELECT * FROM Product WHERE supplierID = ?";
+        ObservableList<Product> products = FXCollections.observableArrayList();
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, supplierId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    Product product = mapResultSetToProduct(resultSet);
+                    products.add(product);
+                
+            }
+        } 
+        }
+
+        return products;
+    }
+
     // calcualate total products
     public int getTotalProductCount() throws SQLException {
         String sql = "SELECT COUNT(*) AS total FROM Product";
@@ -205,21 +226,6 @@ public class ProductDAO {
         }
     }
 
-    // list of products from a certain supplier
-    public List<Product> getProductsBySupplier(String supplierId) throws SQLException {
-        List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM Product WHERE supplierId = ?";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, supplierId);
-            try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    Product product = mapResultSetToProduct(resultSet);
-                    products.add(product);
-                }
-            }
-        }
-        return products;
-    }
 
     // list of all products in a certain warehouse
     public List<Product> getProductsByWarehouse(String warehouseId) throws SQLException {
@@ -248,7 +254,6 @@ public class ProductDAO {
         String supplierEmail = resultSet.getString("supplierEmail");
 
         Supplier productSupplier = new Supplier(supplierId, supplierName, supplierEmail);
-
         return new Product(productId, productName, productCategory, productSupplier);
     }
 

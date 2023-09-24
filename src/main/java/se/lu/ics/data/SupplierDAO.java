@@ -39,6 +39,8 @@ public class SupplierDAO {
                 String supplierEmail = resultSet.getString("supplierEmail"); // Retrieve email with lowercase
                 Supplier supplier = new Supplier(supplierId, supplierName, supplierEmail); // Pass email
                 supplierList.add(supplier);
+
+
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -144,6 +146,15 @@ public class SupplierDAO {
         }
         return null;
     }
+
+    public Supplier readSupplier(String supplierId){
+        for (Supplier supplier : supplierList){
+            if (supplier.getSupplierId().equals(supplierId)){
+                return supplier;
+            }
+        } return null;
+    }
+
     public static ObservableList<Supplier> getSupplierList() {
         return supplierList;
     }
