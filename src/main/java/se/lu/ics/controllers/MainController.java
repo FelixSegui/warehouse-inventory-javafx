@@ -334,6 +334,10 @@ public class MainController {
         columnSupplierEmail.setCellValueFactory(new PropertyValueFactory<>("supplierEmail"));
         supplierTableView.setItems(SupplierDAO.getSupplierList());
 
+        supplierTablecolumnShowProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+        supplierTablecolumnShowProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+        supplierTableviewShowByid.setItems(ProductDAO.getProductList());
+
         System.out.println(SupplierDAO.getSupplierList());
         // Populate comboboxes in Supplier tab with supplier id
         productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
@@ -344,26 +348,19 @@ public class MainController {
 
         selectedSupplier.addListener((observable, oldSupplier, newSupplier) -> {
             if (newSupplier != null) {
+                try {
+                    String supplierId = newSupplier.getSupplierId();
 
-                supplierTextFieldEmail.setText(newSupplier.getSupplierEmail());
-                supplierTextFieldName.setText(newSupplier.getSupplierName());
-              
-
-                // Configure the cell value factories for the two columns
-                supplierTablecolumnShowProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
-                supplierTablecolumnShowProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
-                supplierTableviewShowByid.setItems(newSupplier.getProducts());
-
-                supplierTableviewShowByid.refresh();
-
-                System.out.println(newSupplier.getProducts());
-            } else {
-                // Clear the TableView if nothing is selected
-
+                    supplierTextFieldEmail.setText(newSupplier.getSupplierEmail());
+                    supplierTextFieldName.setText(newSupplier.getSupplierName());
+                    supplierTableviewShowByid.refresh();
+                    supplierTableviewShowByid.setItems(ProductDAO.getProductsBySupplierId(supplierId));
+                } catch (SQLException e) {
+                    // Handle the exception appropriately (e.g., show an error message)
+                    e.printStackTrace();
+                }
             }
         });
-
-       
 
         // Bind the TableView's selected item to the selectedSupplier property
         supplierTableView.getSelectionModel().selectedItemProperty()
@@ -623,18 +620,19 @@ public class MainController {
     @FXML
     public void buttonSupplierId_OnClick() {
         try {
-            String supplierId = productComboBoxSupplierId.getValue();
+            ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
 
-            if (supplierId != null) {
-                Supplier supplier = SupplierDAO.getSupplierById(supplierId);
-                supplierInformationById.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
-                        + supplier.getSupplierName() + "\n" + "Supplier email: " + supplier.getSupplierEmail());
+            selectedSupplier.addListener((observable, oldSupplier, newSupplier) -> {
+                if (newSupplier != null) {
 
-            } else {
-                // Display an error message in the label or somewhere else
-                // productInformationById.setText("Please select a Supplier ID.");
-            }
-        } catch (SQLException e) {
+                    supplierTableviewShowByid.setItems(newSupplier.getProducts());
+
+                } else {
+                    // Display an error message in the label or somewhere else
+                    // productInformationById.setText("Please select a Supplier ID.");
+                }
+            });
+        } catch (Exception e) {
             // Handle the SQLException here, such as logging or displaying an error message.
             e.printStackTrace(); // You can replace this with appropriate error handling.
         }
