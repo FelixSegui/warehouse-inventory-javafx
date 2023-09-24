@@ -245,10 +245,10 @@ public class MainController {
     @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
 
-     @FXML
+    @FXML
     private Button buttonmetadataButtonHigestColumn;
 
-   @FXML
+    @FXML
     private TextArea metaTextFieldHigestNumber;
 
     // Excel
@@ -280,30 +280,29 @@ public class MainController {
         productComboBoxCategoryShowProduct.setItems(categories);
 
         // Bind the selected item in the TableView to a property in the controller
-    ObjectProperty<Product> selectedProduct = new SimpleObjectProperty<>();
+        ObjectProperty<Product> selectedProduct = new SimpleObjectProperty<>();
 
-                selectedProduct.addListener((observable, oldValue, newValue) -> {
-                    if (newValue != null) {
-                        productComboBoxCategory.setValue(newValue.getProductCategory());
-                        productComboBoxSupplier.setValue(newValue.getProductSupplier());
-                        productTextFieldName.setText(newValue.getProductName());
-                        productInformationById.setText("Product name: "
+        selectedProduct.addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                productComboBoxCategory.setValue(newValue.getProductCategory());
+                productComboBoxSupplier.setValue(newValue.getProductSupplier());
+                productTextFieldName.setText(newValue.getProductName());
+                productInformationById.setText("Product name: "
                         + newValue.getProductName() + "\n" + "Product category: " + newValue.getProductCategory() + "\n"
                         + "Product supplier: " + newValue.getProductSupplier());
 
-                        
-                        // You can bind other properties to additional controls here
-                    } else {
-                        // Clear ComboBoxes and other UI elements if nothing is selected
-                        productComboBoxCategory.setValue(null);
-                        // Clear other controls as needed
-                    }
-                });
-            
-                // Bind the TableView's selected item to the selectedProduct property
-                productTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-                    selectedProduct.set(newValue);
-                });
+                // You can bind other properties to additional controls here
+            } else {
+                // Clear ComboBoxes and other UI elements if nothing is selected
+                productComboBoxCategory.setValue(null);
+                // Clear other controls as needed
+            }
+        });
+
+        // Bind the TableView's selected item to the selectedProduct property
+        productTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            selectedProduct.set(newValue);
+        });
 
         // Supplier
         columnSupplierId.setCellValueFactory(new PropertyValueFactory<>("supplierId"));
@@ -369,7 +368,6 @@ public class MainController {
                 // Uppdates the count of product list when a new product is added
                 productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
-
                 // uppdates the combo box in stock tab with product id when a new product is
                 // added
                 warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
@@ -390,19 +388,19 @@ public class MainController {
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
-        if (selectedProduct != null)
-            ;
+        if (selectedProduct != null) {
 
-        String productId = selectedProduct.getProductId();
-        ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
-        ProductDAO.updateProductListFromDB();
-        productTableView.setItems(ProductDAO.getProductList());
-        // Uppdates the count of product list when a new product is added
-        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+            String productId = selectedProduct.getProductId();
+            ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
+            ProductDAO.updateProductListFromDB();
+            productTableView.setItems(ProductDAO.getProductList());
+            // Uppdates the count of product list when a new product is added
+            productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+        }
+        StockDAO.updateProductAndWarehouseListsFromDB();
+        warehouseProductTableView.setItems(StockDAO.getStockList());
 
     }
-
-
 
     // Display product using category
     @FXML
@@ -619,9 +617,7 @@ public class MainController {
         try {
 
             if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-                // Display an error message or take appropriate action to inform the user.
-                // For example, showing a dialog or setting an error label.
-                // System.out.println("Please fill in all fields.");
+
                 textAreaDisplayStock.setText("Please fill in all fields.");
 
             } else {
@@ -689,7 +685,7 @@ public class MainController {
                 if (stockLevel > warehouse.getWarehouseMaxCapacity()) {
                     throw new IllegalArgumentException("Stock level cannot exceed warehouse capacity.");
                 }
-                
+
                 // Check if stock level is exceeding max capacity
                 int totalStockInWarehouse = 0;
                 for (Stock stockInWarehouse : StockDAO.getStockList()) {
@@ -733,72 +729,68 @@ public class MainController {
     }
 
     // Buttons for Metadata tab
-@FXML
+    @FXML
     private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
-     
-         // Display the SQL query result in the TextArea
-         metaNamesOfAllTables.clear();
-         for (String tableName : tableNames) {
-             metaNamesOfAllTables.appendText(tableName + "\n");
-         }
-     }
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
 
+        // Display the SQL query result in the TextArea
+        metaNamesOfAllTables.clear();
+        for (String tableName : tableNames) {
+            metaNamesOfAllTables.appendText(tableName + "\n");
+        }
+    }
 
     @FXML
     private void buttonmetadataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
-     
-         // Display the SQL query result in the TextArea
-         metaNamesOfAllPrimaryKeys.clear();
-         for (String tableName : tableNames) {
-            metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
-         }
-     }
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
 
+        // Display the SQL query result in the TextArea
+        metaNamesOfAllPrimaryKeys.clear();
+        for (String tableName : tableNames) {
+            metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
+        }
+    }
 
     @FXML
     private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
-     
-         // Display the SQL query result in the TextArea
-         metaNamesOfAllForeignKeys.clear();
-         for (String tableName : tableNames) {
-            metaNamesOfAllForeignKeys.appendText(tableName + "\n");
-         }
-     }
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
 
+        // Display the SQL query result in the TextArea
+        metaNamesOfAllForeignKeys.clear();
+        for (String tableName : tableNames) {
+            metaNamesOfAllForeignKeys.appendText(tableName + "\n");
+        }
+    }
 
     @FXML
     private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
-     
-         // Display the SQL query result in the TextArea
-         metaNamesOfAllColumnsInProduct.clear();
-         for (String tableName : tableNames) {
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = MetaDAO.getColumnNamesForProduct();
+
+        // Display the SQL query result in the TextArea
+        metaNamesOfAllColumnsInProduct.clear();
+        for (String tableName : tableNames) {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
-         }
-     }
+        }
+    }
 
-
-  @FXML
+    @FXML
     private void buttonmetadataButtonHigestColumn_OnClick(ActionEvent event) {
-         // Assuming you have an established database connection
-         // Create a WarehouseDAO instance and fetch table names
-         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
-     
-         // Display the SQL query result in the TextArea
-         metaTextFieldHigestNumber.clear();
-         for (String tableName : tableNames) {
+        // Assuming you have an established database connection
+        // Create a WarehouseDAO instance and fetch table names
+        List<String> tableNames = MetaDAO.getColumnNamesForHighest();
+
+        // Display the SQL query result in the TextArea
+        metaTextFieldHigestNumber.clear();
+        for (String tableName : tableNames) {
             metaTextFieldHigestNumber.appendText(tableName + "\n");
-         }
-     }
+        }
+    }
 }
