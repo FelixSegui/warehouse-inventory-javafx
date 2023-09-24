@@ -142,7 +142,7 @@
                         <TextField fx:id="supplierTextFieldEmail" layoutX="83.0" layoutY="65.0" prefHeight="26.0" prefWidth="157.0" />
                         <Text layoutX="17.0" layoutY="82.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
                         <Button fx:id="buttonUpdateSupplier" layoutX="155.0" layoutY="101.0" mnemonicParsing="false" onAction="#buttonUpdateSupplier_OnClick" text="Update" />
-                        <Label fx:id="supplierLabel" layoutX="24.0" layoutY="146.0" prefHeight="29.0" prefWidth="321.0" />
+                        <Label fx:id="supplierMessageLabel" layoutX="24.0" layoutY="146.0" prefHeight="29.0" prefWidth="321.0" />
                         <Button fx:id="supplierButtonDelete" layoutX="240.0" layoutY="101.0" mnemonicParsing="false" onAction="#supplierButtonDelete_OnClick" text="Delete" />
                         <Button fx:id="supplierButtonCreate" layoutX="56.0" layoutY="101.0" mnemonicParsing="false" onAction="#buttonSupplierAdd_OnClick" text="Create" />
                      </children>
