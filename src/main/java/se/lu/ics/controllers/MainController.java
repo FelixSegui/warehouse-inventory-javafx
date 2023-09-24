@@ -155,6 +155,9 @@ public class MainController {
     private TableView<Supplier> supplierTableView;
 
     @FXML
+    private TableView<Product> supplierTableviewShowByid;
+
+    @FXML
     private Button supplierButtonCreate;
 
     @FXML
@@ -186,6 +189,14 @@ public class MainController {
 
     @FXML
     private TableColumn<Supplier, String> columnSupplierEmail;
+
+    @FXML
+    private TableColumn<Supplier, String> supplierTablecolumnShowProductId;
+
+    @FXML
+    private TableColumn<Supplier, String> supplierTablecolumnShowProductName;
+
+
 
     @FXML
     private Label supplierMessageLabel;
@@ -329,6 +340,28 @@ public class MainController {
         // Populate comboboxes in Supplier tab with supplier id
         productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+
+                // Bind the selected item in the TableView to a property in the controller
+        ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
+
+        selectedSupplier.addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                supplierTextFieldName.setText(newValue.getSupplierName());
+                supplierTextFieldEmail.setText(newValue.getSupplierEmail());
+                supplierTablecolumnShowProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+                supplierTablecolumnShowProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+        
+                // Set the items in the TableView to the products of the selected supplier
+                supplierTableviewShowByid.setItems(selectedSupplier.get().getProducts());
+                
+            
+
+                // You can bind other properties to additional controls here
+            } else {
+                // Clear ComboBoxes and other UI elements if nothing is selected
+                // Clear other controls as needed
+            }
+        });
 
         // Warehouse
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
