@@ -1,6 +1,5 @@
 package se.lu.ics.controllers;
 
-import se.lu.ics.data.ConnectionHandler;
 import se.lu.ics.data.MetaDAO;
 import se.lu.ics.data.ProductDAO;
 import se.lu.ics.data.StockDAO;
@@ -13,16 +12,11 @@ import se.lu.ics.models.Supplier;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputControl;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Button;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 import javafx.beans.property.ObjectProperty;
@@ -94,7 +88,7 @@ public class MainController {
     @FXML
     private TextArea displayWarehouse;
 
-    @FXML 
+    @FXML
     private Label warehouseLabel;
 
     // Product
@@ -282,8 +276,6 @@ public class MainController {
     @FXML
     private TextArea metaTextFieldHigestNumber;
 
-
-
     // Excel
     @FXML
     private Button excelButtonOpen;
@@ -362,7 +354,6 @@ public class MainController {
                     supplierTableviewShowByid.refresh();
                     supplierTableviewShowByid.setItems(ProductDAO.getProductsBySupplierId(supplierId));
                 } catch (SQLException e) {
-                    // Handle the exception appropriately (e.g., show an error message)
                     e.printStackTrace();
                 }
             }
@@ -383,17 +374,16 @@ public class MainController {
 
         warehouseTableColumnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         warehouseTableColumnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
-        
+
         ObjectProperty<Warehouse> selectedWarehouse = new SimpleObjectProperty<>();
-        
+
         selectedWarehouse.addListener((observable, oldWarehouse, newWarehouse) -> {
             if (newWarehouse != null) {
                 try {
                     warehouseTextfieldName.setText(newWarehouse.getWarehouseName());
 
-                    System.out.println(newWarehouse.getWarehouseId() + " hej");
                     String warehouseId = newWarehouse.getWarehouseId();
-        
+
                     // Update the TableView for displaying products
                     warehouseTableViewShowProducts.refresh();
                     warehouseTableViewShowProducts.setItems(StockDAO.getProductsByWarehouseId(warehouseId));
@@ -409,8 +399,6 @@ public class MainController {
                 .addListener((observable, oldWarehouse, newWarehouse) -> {
                     selectedWarehouse.set(newWarehouse);
                 });
-        
-    
 
         warehouseComboBoxShowWarehouseStock
                 .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
@@ -445,8 +433,7 @@ public class MainController {
         Supplier productSupplier = productComboBoxSupplier.getSelectionModel().getSelectedItem();
 
         if (productName.isEmpty() || productCategory.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
+
             System.out.println("Please fill in all fields.");
         } else {
             try {
@@ -465,8 +452,7 @@ public class MainController {
                 warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                         .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
-                // Hantera andra undantag som kan uppstå
-                e.printStackTrace(); // Du kan ersätta detta med korrekt felhantering.
+                e.printStackTrace();
             }
             productTableView.refresh();
             ProductDAO.updateProductListFromDB();
@@ -479,11 +465,10 @@ public class MainController {
 
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
-        // Check if a product is selected
         if (selectedProduct != null) {
 
             String productId = selectedProduct.getProductId();
-            ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
+            ProductDAO.deleteProduct(productId);
             ProductDAO.updateProductListFromDB();
             productTableView.setItems(ProductDAO.getProductList());
             // Uppdates the count of product list when a new product is added
@@ -501,7 +486,6 @@ public class MainController {
             String productCategory = productComboBoxCategoryShowProduct.getValue();
 
             if (productCategory != null) {
-                ObservableList<Product> products = ProductDAO.getProductsByCategory(productCategory);
 
                 // tableviewProductCategory.setItems(products);
 
@@ -512,12 +496,10 @@ public class MainController {
                 tableviewProductCategory.setItems(ProductDAO.getProductsByCategory(productCategory));
 
             } else {
-                // Display an error message in the label or somewhere else
                 productInformationById.setText("Please select a product Category.");
             }
         } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
+            e.printStackTrace(); 
         }
 
     }
@@ -540,7 +522,6 @@ public class MainController {
                     // Update the selected product with the new values
                     ProductDAO.updateProduct(selectedProduct, newProductName, newProductCategory, newProductSupplier);
                     textAreaDisplayProductUpdate.setText("Product with ID " + productId + " has been updated.");
-                    // Refresh the data in the table view to reflect the changes
                     ProductDAO.updateProductListFromDB();
                     productTableView.refresh();
                 }
@@ -548,8 +529,8 @@ public class MainController {
                 textAreaDisplayProductUpdate.setText("Please select a product from the table.");
             }
         } catch (Exception e) {
-            textAreaDisplayProductUpdate.setText("Error: " + e.getMessage()); // Display an error message
-            e.printStackTrace(); // Log the exception
+            textAreaDisplayProductUpdate.setText("Error: " + e.getMessage()); 
+            e.printStackTrace(); 
         }
     }
 
@@ -560,12 +541,11 @@ public class MainController {
     public void buttonWarehouseAdd_OnClick() {
         String warehouseName = warehouseTextfieldName.getText();
         String warehouseMaxCapacityStr = warehouseTextfieldMaxStock.getText();
-        String address = addressTextField.getText(); // Assuming you have an addressTextField for user input.
+        String address = addressTextField.getText(); 
 
         // Check if any of the fields are empty
         if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
-            // Display an error message or take appropriate action to inform the user.
-            // For example, showing a dialog or setting an error label.
+      
             System.out.println("Please fill in all fields.");
             // chech if warehouse exceed capacity
         } else if (Integer.parseInt(warehouseMaxCapacityStr) < 0) {
@@ -579,16 +559,13 @@ public class MainController {
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-                // Uppdates the combobox in stock with warehouse id when a new warehouse is
-                // added
+
                 warehouseComboBoxWarehouseId
                         .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-                // Display a success message to the user
                 displayWarehouse.setText("Warehouse created successfully.");
 
             } catch (Exception e) {
-                // Handle other exceptions that may occur
                 displayWarehouse.setText("Error: " + e.getMessage());
             }
             warehouseTableView.refresh();
@@ -596,7 +573,6 @@ public class MainController {
         }
     }
 
-    // Display stock and product using warehouse id
 
     // Buttons in supplier tab
 
@@ -607,27 +583,19 @@ public class MainController {
         String supplierEmail = supplierTextFieldEmail.getText(); // Add email field
 
         if (supplierName.isEmpty() || supplierEmail.isEmpty()) {
-            // Display an error message in the label if either name or email is empty
             supplierMessageLabel.setText("Please enter the supplier's name and email.");
         } else {
             try {
-                // Generate a supplier ID (You can use a similar method as for products)
                 String supplierId = SupplierDAO.generateSupplierId();
 
-                // Call the createSupplier method from the SupplierDAO instance with user input
-                // and the generated ID
                 SupplierDAO.createSupplier(supplierId, supplierName, supplierEmail); // Include email
 
-                // Optionally, refresh a table or list of suppliers if you have one
                 supplierTableView.refresh();
 
-                // Optionally, update the supplier list from the database
                 SupplierDAO.updateSupplierListFromDB();
 
-                // Set a success message in the label
                 supplierMessageLabel.setText(supplierName + " has been added.");
             } catch (Exception e) {
-                // Handle other exceptions that may occur
                 supplierMessageLabel.setText("An error occurred: " + e.getMessage());
             }
         }
@@ -643,7 +611,7 @@ public class MainController {
         if (selectedSupplier != null) {
 
             String supplierId = selectedSupplier.getSupplierId();
-            SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
+            SupplierDAO.deleteSupplier(supplierId); 
             SupplierDAO.updateSupplierListFromDB();
             supplierTableView.setItems(SupplierDAO.getSupplierList());
         }
@@ -668,10 +636,9 @@ public class MainController {
                         newSupplierEmail.isEmpty()) {
                     supplierMessageLabel.setText("Please fill in all fields.");
                 } else {
-                    // Update the selected supplier with the new values
                     SupplierDAO.updateSupplier(selectedSupplier, newSupplierName, newSupplierEmail);
                     supplierMessageLabel.setText("Supplier with ID " + supplierId + " has been updated.");
-                    // Refresh the data in the table view to reflect the changes
+
                     SupplierDAO.updateSupplierListFromDB();
                     supplierTableView.refresh();
                 }
@@ -679,8 +646,8 @@ public class MainController {
                 supplierMessageLabel.setText("Please select a supplier from the table.");
             }
         } catch (Exception e) {
-            supplierMessageLabel.setText("Error: " + e.getMessage()); // Display an error message
-            e.printStackTrace(); // Log the exception
+            supplierMessageLabel.setText("Error: " + e.getMessage()); 
+            e.printStackTrace(); 
         }
     }
 
@@ -690,7 +657,7 @@ public class MainController {
     @FXML
     public void buttonAddStock_OnClick() {
 
-        String productId = warehouseComboBoxProductId.getValue(); // Get the selected product ID
+        String productId = warehouseComboBoxProductId.getValue(); 
         String warehouseId = warehouseComboBoxWarehouseId.getValue();
         String stockLevelString = textFieldAddStock.getText();
 
@@ -704,13 +671,10 @@ public class MainController {
 
                 int stockLevel = Integer.parseInt(stockLevelString);
 
-                // Get the corresponding Warehouse object from the selected product ID
                 Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
 
-                // Get the corresponding Product object from the selected product ID
                 Product product = ProductDAO.getProductNameById(productId);
 
-                // Check if stock level is exceeding max capacity
                 int totalStockInWarehouse = 0;
                 for (Stock stockInWarehouse : StockDAO.getStockList()) {
                     if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
@@ -721,8 +685,6 @@ public class MainController {
                     throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
                 }
 
-                // Call the createStock method with the Product and Warehouse objects and other
-                // parameters
                 StockDAO.createStock(product, warehouse, stockLevel);
 
                 textAreaDisplayStock.setText("Product with ID " + productId + "has been added to warehouse with ID "
@@ -754,10 +716,8 @@ public class MainController {
 
                 int stockLevel = Integer.parseInt(stockLevelString);
 
-                // Get the corresponding Warehouse object from the selected product ID
                 Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
 
-                // Get the corresponding Product object from the selected product ID
                 Product product = ProductDAO.getProductNameById(productId);
                 if (stockLevel < 0) {
                     throw new IllegalArgumentException("Stock level cannot be negative.");
@@ -766,7 +726,6 @@ public class MainController {
                     throw new IllegalArgumentException("Stock level cannot exceed warehouse capacity.");
                 }
 
-                // Check if stock level is exceeding max capacity
                 int totalStockInWarehouse = 0;
                 for (Stock stockInWarehouse : StockDAO.getStockList()) {
                     if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
@@ -776,8 +735,7 @@ public class MainController {
                 if (stockLevel + totalStockInWarehouse > warehouse.getWarehouseMaxCapacity()) {
                     throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
                 }
-                // Call the createStock method with the Product and Warehouse objects and other
-                // parameters
+
                 StockDAO.updateStock(product, warehouse, stockLevel);
 
                 textAreaDisplayUpdate.setText("Product with ID " + productId + "has been updated to warehouse with ID "
@@ -797,11 +755,9 @@ public class MainController {
     // Search for stock
     @FXML
     private void stockButtonSearchStock_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = ProductDAO.getProductsBelow50();
 
-        // Display the SQL query result in the TextArea
         stockTextAreaDisplayStock50.clear();
         for (String tableName : tableNames) {
             stockTextAreaDisplayStock50.appendText(tableName + "\n");
@@ -811,11 +767,9 @@ public class MainController {
     // Buttons for Metadata tab
     @FXML
     private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
 
-        // Display the SQL query result in the TextArea
         metaNamesOfAllTables.clear();
         for (String tableName : tableNames) {
             metaNamesOfAllTables.appendText(tableName + "\n");
@@ -824,11 +778,9 @@ public class MainController {
 
     @FXML
     private void buttonMetaDataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
 
-        // Display the SQL query result in the TextArea
         metaNamesOfAllPrimaryKeys.clear();
         for (String tableName : tableNames) {
             metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
@@ -837,11 +789,9 @@ public class MainController {
 
     @FXML
     private void buttonMetaDataNamesOfAllForeignKeys_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
 
-        // Display the SQL query result in the TextArea
         metaNamesOfAllForeignKeys.clear();
         for (String tableName : tableNames) {
             metaNamesOfAllForeignKeys.appendText(tableName + "\n");
@@ -850,11 +800,9 @@ public class MainController {
 
     @FXML
     private void buttonMetaDataNamesOfColumnsInProduct_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
 
-        // Display the SQL query result in the TextArea
         metaNamesOfAllColumnsInProduct.clear();
         for (String tableName : tableNames) {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
@@ -863,11 +811,9 @@ public class MainController {
 
     @FXML
     private void buttonMetaDataHigestColumn_OnClick(ActionEvent event) {
-        // Assuming you have an established database connection
-        // Create a WarehouseDAO instance and fetch table names
+
         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
 
-        // Display the SQL query result in the TextArea
         metaTextFieldHigestNumber.clear();
         for (String tableName : tableNames) {
             metaTextFieldHigestNumber.appendText(tableName + "\n");
