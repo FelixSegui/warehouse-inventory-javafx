@@ -33,7 +33,8 @@
                         <Button fx:id="productButtonCreate" layoutX="66.0" layoutY="152.0" mnemonicParsing="false" onAction="#buttonProductAdd_OnClick" prefHeight="25.0" prefWidth="60.0" text="Create" />
                         <Button fx:id="productButtonDelete" layoutX="131.0" layoutY="152.0" mnemonicParsing="false" onAction="#productButtonDelete_OnClick" text="Delete" />
                         <Button fx:id="buttonUpdate" layoutX="193.0" layoutY="152.0" mnemonicParsing="false" onAction="#buttonUpdateProduct_OnClick" text="Update" />
-                        <TextArea fx:id="textAreaDisplayProductUpdate" layoutX="21.0" layoutY="200.0" prefHeight="76.0" prefWidth="283.0" />
+                        <TextArea fx:id="textAreaDisplayProductUpdate" layoutX="19.0" layoutY="218.0" prefHeight="76.0" prefWidth="283.0" />
+                        <Label layoutX="94.0" layoutY="190.0" prefHeight="17.0" prefWidth="126.0" />
                      </children>
                      <effect>
                         <ColorAdjust contrast="-0.05" hue="-0.26" saturation="-0.14" />
@@ -92,6 +93,7 @@
                         <Text layoutX="1.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Max Stock Capacity" />
                         <TextField fx:id="addressTextField" layoutX="115.0" layoutY="76.0" />
                         <Text layoutX="65.0" layoutY="95.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Adress" />
+                        <Label fx:id="warehouseLabel" layoutX="19.0" layoutY="159.0" prefHeight="17.0" prefWidth="114.0" />
                      </children>
                      <effect>
                         <ColorAdjust contrast="-0.05" hue="-0.26" saturation="-0.14" />
@@ -129,7 +131,7 @@
                         <TextField fx:id="supplierTextFieldEmail" layoutX="83.0" layoutY="65.0" prefHeight="26.0" prefWidth="157.0" />
                         <Text layoutX="17.0" layoutY="82.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
                         <Button fx:id="buttonUpdateSupplier" layoutX="155.0" layoutY="101.0" mnemonicParsing="false" onAction="#buttonUpdateSupplier_OnClick" text="Update" />
-                        <Label fx:id="supplierMessageLabel" layoutX="24.0" layoutY="146.0" prefHeight="29.0" prefWidth="321.0" />
+                        <Label fx:id="supplierLabel" layoutX="24.0" layoutY="146.0" prefHeight="29.0" prefWidth="321.0" />
                         <Button fx:id="supplierButtonDelete" layoutX="240.0" layoutY="101.0" mnemonicParsing="false" onAction="#supplierButtonDelete_OnClick" text="Delete" />
                         <Button fx:id="supplierButtonCreate" layoutX="56.0" layoutY="101.0" mnemonicParsing="false" onAction="#buttonSupplierAdd_OnClick" text="Create" />
                      </children>
@@ -190,7 +192,7 @@
                         <TextField fx:id="textFieldAddStock" layoutX="27.0" layoutY="104.0" prefHeight="25.0" prefWidth="74.0" promptText="Set Stock" />
                         <ComboBox fx:id="warehouseComboBoxWarehouseId" layoutX="29.0" layoutY="149.0" prefHeight="26.0" prefWidth="197.0" promptText="Choose existing warehouse" />
                         <Button fx:id="warehouseButtonAddStock" layoutX="349.0" layoutY="149.0" mnemonicParsing="false" onAction="#buttonAddStock_OnClick" text="Confirm" />
-                        <Label fx:id="stockLabelAddSuccess" layoutX="190.0" layoutY="196.0" text="Label" />
+                        <Label fx:id="stockLabel" layoutX="104.0" layoutY="196.0" prefHeight="17.0" prefWidth="200.0" />
                         <Button fx:id="stockButtonSearchStock" layoutX="106.0" layoutY="225.0" mnemonicParsing="false" onAction="#stockButtonSearchStock_OnClick" text="Display product where stock &lt;50" />
                         <TextArea fx:id="stockTextAreaDisplayStock50" layoutX="64.0" layoutY="260.0" prefHeight="69.0" prefWidth="282.0" />
                      </children>

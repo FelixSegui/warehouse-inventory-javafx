@@ -85,6 +85,9 @@ public class MainController {
     @FXML
     private TextArea displayWarehouse;
 
+    @FXML 
+    private Label warehouseLabel;
+
     // Product
     @FXML
     private TableView<Product> productTableView;
@@ -149,6 +152,9 @@ public class MainController {
     @FXML
     private TextArea productTextAreaNoP;
 
+    @FXML
+    private Label productLabel;
+
     // Supplier
 
     @FXML
@@ -199,6 +205,9 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
+    @FXML
+    private Label supplierLabel;
+
     // Stock
     @FXML
     private TableView<Stock> warehouseProductTableView;
@@ -239,6 +248,9 @@ public class MainController {
     @FXML
     private TextArea stockTextAreaDisplayStock50;
 
+    @FXML
+    private Label stockLabel;
+
     // Metadata
     @FXML
     private Button buttonMetaDataNamesOfTables;
@@ -269,6 +281,8 @@ public class MainController {
 
     @FXML
     private TextArea metaTextFieldHigestNumber;
+
+
 
     // Excel
     @FXML
