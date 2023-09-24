@@ -162,6 +162,18 @@ public class StockDAO {
         return totalStock;
     }
 
+    public static ObservableList<Stock> getStocksByWarehouseId(String warehouseId) {
+        ObservableList<Stock> stocks = FXCollections.observableArrayList();
+    
+        for (Stock stock : getStockList()) { // assuming getStockList() is a method that returns all stock
+            if (stock.getWarehouse().getWarehouseId().equals(warehouseId)) {
+                stocks.add(stock);
+            }
+        }
+    
+        return stocks;
+    }
+    
     // Other methods...
 
     public static ObservableList<Stock> getStockList() {

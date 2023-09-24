@@ -38,7 +38,7 @@ public class MainController {
     private TableView<Warehouse> warehouseTableView;
 
     @FXML
-    private TableView<Product> warehouseTableViewShowProducts;
+    private TableView<Stock> warehouseTableViewShowProducts;
 
     @FXML
     private TableView<Warehouse> tableviewWarehouseId;
@@ -66,6 +66,9 @@ public class MainController {
 
     @FXML
     private TableColumn<Product, String> warehouseTableColumnProductName;
+
+    @FXML
+    private TableColumn<Stock, String> warehouseTableColumnStock;
 
     @FXML
     private Button warehouseButtonCreate;
@@ -376,9 +379,35 @@ public class MainController {
         columnWarehouseMaxCapacity.setCellValueFactory(new PropertyValueFactory<>("warehouseMaxCapacity"));
         columnWarehouseAddress.setCellValueFactory(new PropertyValueFactory<>("warehouseAddress"));
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
-
-        warehouseTableColumnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
-        warehouseTableColumnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+       
+       
+        warehouseTableColumnProductId.setCellValueFactory(cellData -> {
+            Object value = cellData.getValue();
+            if(value instanceof Stock) {
+                Stock stock = (Stock) value;
+                return new SimpleStringProperty(stock.getProduct().getProductId());
+            } else {
+                // Log or print the class of the value to debug the issue
+                System.err.println("Unexpected value class: " + value.getClass().getSimpleName());
+                return new SimpleStringProperty(""); // Return empty string if it's not a Stock object
+            }
+        });
+        
+        warehouseTableColumnProductName.setCellValueFactory(cellData -> {
+            Object value = cellData.getValue();
+            if(value instanceof Stock) {
+                Stock stock = (Stock) value;
+                return new SimpleStringProperty(stock.getProduct().getProductName());
+            } else {
+                // Log or print the class of the value to debug the issue
+                System.err.println("Unexpected value class: " + value.getClass().getSimpleName());
+                return new SimpleStringProperty(""); // Return empty string if it's not a Stock object
+            }
+        });
+    
+    
+    
+        warehouseTableColumnStock.setCellValueFactory(new PropertyValueFactory<>("stockLevel"));
 
         ObjectProperty<Warehouse> selectedWarehouse = new SimpleObjectProperty<>();
 
@@ -386,12 +415,14 @@ public class MainController {
             if (newWarehouse != null) {
                 try {
                     warehouseTextfieldName.setText(newWarehouse.getWarehouseName());
+                    addressTextField.setText(newWarehouse.getWarehouseAddress());
+                    warehouseTextfieldMaxStock.setText(String.valueOf(newWarehouse.getWarehouseMaxCapacity()));
 
                     String warehouseId = newWarehouse.getWarehouseId();
 
                     // Update the TableView for displaying products
                     warehouseTableViewShowProducts.refresh();
-                    warehouseTableViewShowProducts.setItems(StockDAO.getProductsByWarehouseId(warehouseId));
+                    warehouseTableViewShowProducts.setItems(StockDAO.getStocksByWarehouseId(warehouseId));
 
                 } catch (Exception e) {
                     // Handle the exception appropriately (e.g., show an error message)
