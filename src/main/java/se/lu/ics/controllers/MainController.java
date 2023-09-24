@@ -200,6 +200,9 @@ public class MainController {
     private TableColumn<Product, String> supplierTablecolumnShowProductName;
 
     @FXML
+    private TextArea TextAreaSupplierId;
+
+    @FXML
     private Label supplierMessageLabel;
 
    
@@ -323,6 +326,8 @@ public class MainController {
                         + newValue.getProductName() + "\n" + "Product category: " + newValue.getProductCategory() + "\n"
                         + "Product supplier: " + newValue.getProductSupplier() + "\n" + "Total stock level: " + totalStock);
         
+                
+
                 // You can bind other properties to additional controls here
             } else {
                 // Clear ComboBoxes and other UI elements if nothing is selected
@@ -360,6 +365,10 @@ public class MainController {
                     supplierTextFieldName.setText(newSupplier.getSupplierName());
                     supplierTableviewShowByid.refresh();
                     supplierTableviewShowByid.setItems(ProductDAO.getProductsBySupplierId(supplierId));
+
+                     TextAreaSupplierId.setText("supplier name: "
+                        + newSupplier.getSupplierName() + "\n" + "supplier email: " + newSupplier.getSupplierName());
+
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }
@@ -686,7 +695,9 @@ public class MainController {
             e.printStackTrace(); 
         }
     }
-
+  
+        
+                        
     // Buttons stock tab
 
     // Add stock

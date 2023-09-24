@@ -166,6 +166,7 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
+                  <TextArea fx:id="TextAreaSupplierId" layoutX="494.0" layoutY="386.0" prefHeight="200.0" prefWidth="296.0" />
                </children>
                <effect>
                   <ColorAdjust brightness="0.1" contrast="-0.03" hue="-0.28" saturation="-0.09" />
