@@ -86,9 +86,6 @@ public class MainController {
     private TextField addressTextField;
 
     @FXML
-    private TextArea displayWarehouse;
-
-    @FXML
     private Label warehouseLabel;
 
     // Product
@@ -184,7 +181,7 @@ public class MainController {
     @FXML
     private Button supplierButtonShowId;
 
-    @FXML 
+    @FXML
     private ComboBox<String> supplierComboBoxSupplierId;
 
     @FXML
@@ -209,7 +206,7 @@ public class MainController {
     private TableColumn<Product, String> supplierTablecolumnShowProductName;
 
     @FXML
-    private TextArea TextAreaSupplierId;
+    private TextArea textAreaSupplierId;
 
     @FXML
     private Label supplierMessageLabel;
@@ -285,29 +282,27 @@ public class MainController {
     @FXML
     private TextArea metaTextFieldHigestNumber;
 
-    // Excel
-    @FXML
-    private Button excelButtonOpen;
-
     public void initialize() {
 
         // Product
+
+        // Create category combobox in Product tab
+        ObservableList<String> categories = FXCollections.observableArrayList(
+                "Chargers",
+                "Laptops",
+                "Phone Cases");
+
+        // Populate tables in product tab
         columnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
         columnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         columnCategory.setCellValueFactory(new PropertyValueFactory<>("productCategory"));
         columnproductSupplier.setCellValueFactory(new PropertyValueFactory<>("productSupplier"));
         productTableView.setItems(ProductDAO.getProductList());
 
-        System.out.println(ProductDAO.getProductList());
-
+        // Populate comboboxes in product tab
         productComboBoxSupplier.setItems(SupplierDAO.getSupplierList());
-        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
-        // populate comboboxes in Product tab
-        ObservableList<String> categories = FXCollections.observableArrayList(
-                "Chargers",
-                "Laptops",
-                "Phone Cases");
+        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
         productComboBoxCategory.setItems(categories);
 
@@ -315,18 +310,20 @@ public class MainController {
 
         productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
+        
+        supplierComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
-                supplierComboBoxSupplierId.getValue();
-                supplierComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId).collect(Collectors.toCollection(FXCollections::observableArrayList)));
-
-        // Bind the selected item in the TableView to a property in the controller
+        // Adding listener to the product tableview
         ObjectProperty<Product> selectedProduct = new SimpleObjectProperty<>();
 
         selectedProduct.addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 productComboBoxCategory.setValue(newValue.getProductCategory());
                 productComboBoxSupplier.setValue(newValue.getProductSupplier());
+
                 productTextFieldName.setText(newValue.getProductName());
+                textAreaDisplayProductUpdate.clear();
 
                 // Calculate the total stock for the selected product using the StockDAO
                 int totalStock = StockDAO.getTotalStockForOneProduct(newValue.getProductId());
@@ -336,11 +333,9 @@ public class MainController {
                         + "Product supplier: " + newValue.getProductSupplier() + "\n" + "Total stock level: "
                         + totalStock);
 
-                // You can bind other properties to additional controls here
             } else {
                 // Clear ComboBoxes and other UI elements if nothing is selected
                 productComboBoxCategory.setValue(null);
-                // Clear other controls as needed
             }
         });
 
@@ -359,8 +354,6 @@ public class MainController {
         supplierTablecolumnShowProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         supplierTableviewShowByid.setItems(ProductDAO.getProductList());
 
-        System.out.println(SupplierDAO.getSupplierList());
-
         // Create an ObjectProperty to track the selected supplier
         ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
 
@@ -374,7 +367,6 @@ public class MainController {
                     supplierTableviewShowByid.refresh();
                     supplierTableviewShowByid.setItems(ProductDAO.getProductsBySupplierId(supplierId));
 
-                    
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }
@@ -478,21 +470,18 @@ public class MainController {
 
         if (productName.isEmpty() || productCategory.isEmpty()) {
 
-            System.out.println("Please fill in all fields.");
         } else {
             try {
                 // Generate a UUID-based product ID
                 String productId = ProductDAO.generateProductId();
 
-                // Anropa createProduct-metoden från productDAO-instansen med användarens input
-                // och den genererade ID:n
+
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
 
                 // Uppdates the count of product list when a new product is added
                 productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
-                // uppdates the combo box in stock tab with product id when a new product is
-                // added
+    
                 warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                         .collect(Collectors.toCollection(FXCollections::observableArrayList)));
             } catch (Exception e) {
@@ -559,8 +548,8 @@ public class MainController {
             if (productId != null) {
                 Product product = ProductDAO.getProductNameById(productId);
                 productInformationById.setText("Product ID: " + productId + "\n" + "Product name: "
-                + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
-                + "Product supplier: " + product.getProductSupplier());
+                        + product.getProductName() + "\n" + "Product category: " + product.getProductCategory() + "\n"
+                        + "Product supplier: " + product.getProductSupplier());
             } else {
                 // Display an error message in the label or somewhere else
                 productInformationById.setText("Please select a product ID.");
@@ -569,9 +558,8 @@ public class MainController {
             // Handle the SQLException here, such as logging or displaying an error message.
             e.printStackTrace(); // You can replace this with appropriate error handling.
         }
-   
-    }
 
+    }
 
     // Update product
     public void buttonUpdateProduct_OnClick() {
@@ -615,10 +603,10 @@ public class MainController {
         // Check if any of the fields are empty
         if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
 
-            System.out.println("Please fill in all fields.");
+            warehouseLabel.setText("Please fill in all fields.");
             // chech if warehouse exceed capacity
         } else if (Integer.parseInt(warehouseMaxCapacityStr) < 0) {
-            System.out.println("Warehouse capacity can not be negative.");
+            warehouseLabel.setText("Warehouse capacity can not be negative.");
 
         } else {
             try {
@@ -631,10 +619,10 @@ public class MainController {
                 warehouseComboBoxWarehouseId
                         .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-                displayWarehouse.setText("Warehouse created successfully.");
+                warehouseLabel.setText("Warehouse created successfully.");
 
             } catch (Exception e) {
-                displayWarehouse.setText("Error: " + e.getMessage());
+                warehouseLabel.setText("Error: " + e.getMessage());
             }
             warehouseTableView.refresh();
             WarehouseDAO.updateWarehouseListFromDB();
@@ -725,17 +713,17 @@ public class MainController {
             String supplierId = supplierComboBoxSupplierId.getValue();
             if (supplierId != null) {
                 Supplier supplier = SupplierDAO.getSupplierById(supplierId);
-                TextAreaSupplierId.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
-                + supplier.getSupplierName() + "\n" + "Supplier Email: " + supplier.getSupplierEmail());
+                textAreaSupplierId.setText("Supplier ID: " + supplierId + "\n" + "Supplier name: "
+                        + supplier.getSupplierName() + "\n" + "Supplier Email: " + supplier.getSupplierEmail());
             } else {
                 // Display an error message in the label or somewhere else
-                TextAreaSupplierId.setText("Please select a supplier ID.");
+                textAreaSupplierId.setText("Please select a supplier ID.");
             }
         } catch (SQLException e) {
             // Handle the SQLException here, such as logging or displaying an error message.
             e.printStackTrace(); // You can replace this with appropriate error handling.
         }
-   
+
     }
     // Buttons stock tab
 
