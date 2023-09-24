@@ -202,8 +202,7 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
-    @FXML
-    private Label supplierLabel;
+   
 
     // Stock
     @FXML
