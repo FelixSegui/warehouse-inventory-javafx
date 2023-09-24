@@ -44,6 +44,9 @@ public class MainController {
     private TableView<Warehouse> warehouseTableView;
 
     @FXML
+    private TableView<Product> warehouseTableViewShowProducts;
+
+    @FXML
     private TableView<Warehouse> tableviewWarehouseId;
 
     @FXML
@@ -63,6 +66,12 @@ public class MainController {
 
     @FXML
     private TableColumn<Warehouse, String> productTableViewStockForWarehouse;
+
+    @FXML
+    private TableColumn<Product, String> warehouseTableColumnProductId;
+
+    @FXML
+    private TableColumn<Product, String> warehouseTableColumnProductName;
 
     @FXML
     private Button warehouseButtonCreate;
@@ -340,7 +349,6 @@ public class MainController {
 
         System.out.println(SupplierDAO.getSupplierList());
 
-
         // Create an ObjectProperty to track the selected supplier
         ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
 
@@ -373,7 +381,36 @@ public class MainController {
         columnWarehouseAddress.setCellValueFactory(new PropertyValueFactory<>("warehouseAddress"));
         warehouseTableView.setItems(WarehouseDAO.getWarehouseList());
 
-        System.out.println(WarehouseDAO.getWarehouseList());
+        warehouseTableColumnProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
+        warehouseTableColumnProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
+        
+        ObjectProperty<Warehouse> selectedWarehouse = new SimpleObjectProperty<>();
+        
+        selectedWarehouse.addListener((observable, oldWarehouse, newWarehouse) -> {
+            if (newWarehouse != null) {
+                try {
+                    warehouseTextfieldName.setText(newWarehouse.getWarehouseName());
+
+                    System.out.println(newWarehouse.getWarehouseId() + " hej");
+                    String warehouseId = newWarehouse.getWarehouseId();
+        
+                    // Update the TableView for displaying products
+                    warehouseTableViewShowProducts.refresh();
+                    warehouseTableViewShowProducts.setItems(StockDAO.getProductsByWarehouseId(warehouseId));
+                } catch (Exception e) {
+                    // Handle the exception appropriately (e.g., show an error message)
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        // Bind the TableView's selected item to the selectedWarehouse property
+        warehouseTableView.getSelectionModel().selectedItemProperty()
+                .addListener((observable, oldWarehouse, newWarehouse) -> {
+                    selectedWarehouse.set(newWarehouse);
+                });
+        
+    
 
         warehouseComboBoxShowWarehouseStock
                 .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
@@ -581,7 +618,7 @@ public class MainController {
 
                 // Optionally, update the supplier list from the database
                 SupplierDAO.updateSupplierListFromDB();
-          
+
                 // Set a success message in the label
                 supplierMessageLabel.setText(supplierName + " has been added.");
             } catch (Exception e) {
@@ -611,8 +648,6 @@ public class MainController {
         warehouseProductTableView.setItems(StockDAO.getStockList());
 
     }
-
-
 
     // Update Supplier
     public void buttonUpdateSupplier_OnClick() {
