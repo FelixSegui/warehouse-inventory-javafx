@@ -222,13 +222,13 @@
                <children>
                   <Button fx:id="buttonMetaDataNamesOfTables" layoutX="30.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonMetaDataNamesOfTables_OnClick" prefHeight="25.0" prefWidth="240.0" text="Names of all tables in database" />
                   <TextArea fx:id="metaNamesOfAllTables" layoutX="50.0" layoutY="73.0" prefHeight="137.0" prefWidth="200.0" />
-                  <Button fx:id="ButtonmetadatabuttonNamesOfPrimarykeys" layoutX="351.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfPrimarykeys_OnClick" text="Names of all primary keys" />
+                  <Button fx:id="buttonMetaDataButtonNamesOfPrimarykeys" layoutX="351.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonMetaDataButtonNamesOfPrimarykeys_OnClick" text="Names of all primary keys" />
                   <TextArea fx:id="metaNamesOfAllPrimaryKeys" layoutX="329.0" layoutY="75.0" prefHeight="136.0" prefWidth="200.0" />
-                  <Button fx:id="buttonmetaNamesOfAllForeignKeys" layoutX="605.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonmetaNamesOfAllForeignKeys_OnClick" text="Names of all foreign keys" />
+                  <Button fx:id="buttonMetaDataNamesOfAllForeignKeys" layoutX="605.0" layoutY="39.0" mnemonicParsing="false" onAction="#buttonMetaDataNamesOfAllForeignKeys_OnClick" text="Names of all foreign keys" />
                   <TextArea fx:id="metaNamesOfAllForeignKeys" layoutX="582.0" layoutY="74.0" prefHeight="135.0" prefWidth="200.0" />
-                  <Button fx:id="buttonmetadataButtonNamesOfColumnsInProduct" layoutX="50.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonmetadataButtonNamesOfColumnsInProduct_OnClick" text="Names of  columns in Product" />
+                  <Button fx:id="uttonMetaDataNamesOfColumnsInProduct" layoutX="50.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonMetaDataNamesOfColumnsInProduct_OnClick" text="Names of  columns in Product" />
                   <TextArea fx:id="metaNamesOfAllColumnsInProduct" layoutX="50.0" layoutY="347.0" prefHeight="200.0" prefWidth="200.0" />
-                  <Button fx:id="buttonmetadataButtonHigestColumn" layoutX="351.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonmetadataButtonHigestColumn_OnClick" text="Higest number of rows" />
+                  <Button fx:id="buttonMetaDataHigestColumn" layoutX="351.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonMetaDataHigestColumn_OnClick" text="Higest number of rows" />
                   <TextArea fx:id="metaTextFieldHigestNumber" layoutX="321.0" layoutY="341.0" prefHeight="200.0" prefWidth="200.0" />
                </children>
                <effect>
