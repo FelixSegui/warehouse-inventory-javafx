@@ -56,7 +56,15 @@ public class SupplierDAO {
             int rowsInserted = statement.executeUpdate();
 
             if (rowsInserted > 0) {
-                // Supplier added successfully
+
+                Supplier supplier = new Supplier(supplierId, supplierName, supplierEmail); // Pass email
+                supplierList.add(supplier); 
+                
+                supplier.getProducts().forEach(product -> {
+                    product.setProductSupplier(supplier);
+                });
+                
+            
             }
         } catch (SQLException e) {
             // Error handling

@@ -191,12 +191,10 @@ public class MainController {
     private TableColumn<Supplier, String> columnSupplierEmail;
 
     @FXML
-    private TableColumn<Supplier, String> supplierTablecolumnShowProductId;
+    private TableColumn<Product, String> supplierTablecolumnShowProductId;
 
     @FXML
-    private TableColumn<Supplier, String> supplierTablecolumnShowProductName;
-
-
+    private TableColumn<Product, String> supplierTablecolumnShowProductName;
 
     @FXML
     private Label supplierMessageLabel;
@@ -341,27 +339,37 @@ public class MainController {
         productComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
-                // Bind the selected item in the TableView to a property in the controller
+        // Create an ObjectProperty to track the selected supplier
         ObjectProperty<Supplier> selectedSupplier = new SimpleObjectProperty<>();
 
-        selectedSupplier.addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) {
-                supplierTextFieldName.setText(newValue.getSupplierName());
-                supplierTextFieldEmail.setText(newValue.getSupplierEmail());
+        selectedSupplier.addListener((observable, oldSupplier, newSupplier) -> {
+            if (newSupplier != null) {
+
+                supplierTextFieldEmail.setText(newSupplier.getSupplierEmail());
+                supplierTextFieldName.setText(newSupplier.getSupplierName());
+              
+
+                // Configure the cell value factories for the two columns
                 supplierTablecolumnShowProductId.setCellValueFactory(new PropertyValueFactory<>("productId"));
                 supplierTablecolumnShowProductName.setCellValueFactory(new PropertyValueFactory<>("productName"));
-        
-                // Set the items in the TableView to the products of the selected supplier
-                supplierTableviewShowByid.setItems(selectedSupplier.get().getProducts());
-                
-            
+                supplierTableviewShowByid.setItems(newSupplier.getProducts());
 
-                // You can bind other properties to additional controls here
+                supplierTableviewShowByid.refresh();
+
+                System.out.println(newSupplier.getProducts());
             } else {
-                // Clear ComboBoxes and other UI elements if nothing is selected
-                // Clear other controls as needed
+                // Clear the TableView if nothing is selected
+
             }
         });
+
+       
+
+        // Bind the TableView's selected item to the selectedSupplier property
+        supplierTableView.getSelectionModel().selectedItemProperty()
+                .addListener((observable, oldSupplier, newSupplier) -> {
+                    selectedSupplier.set(newSupplier);
+                });
 
         // Warehouse
         columnWarehouseId.setCellValueFactory(new PropertyValueFactory<>("warehouseId"));
@@ -608,7 +616,6 @@ public class MainController {
         productTableView.setItems(ProductDAO.getProductList());
         StockDAO.updateProductAndWarehouseListsFromDB();
         warehouseProductTableView.setItems(StockDAO.getStockList());
-
 
     }
 

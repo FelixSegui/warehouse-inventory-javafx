@@ -30,6 +30,7 @@ public class Product {
     public void removeStock(Stock stock) {
         stocksList.remove(stock);
     }
+    
 
     public String getProductId() {
         return productId;
