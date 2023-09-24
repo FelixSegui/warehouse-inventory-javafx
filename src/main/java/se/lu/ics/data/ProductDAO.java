@@ -40,7 +40,7 @@ public class ProductDAO {
                 String productName = resultSet.getString("productName");
                 String productCategory = resultSet.getString("productCategory");
 
-                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierID"));
+                Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
 
                 Product product = new Product(productId, productName, productCategory, productSupplier);
                 productList.add(product);
@@ -68,7 +68,7 @@ public class ProductDAO {
     // Create new product
     public static void createProduct(String productId, String productName, String productCategory,
             Supplier productSupplier) {
-        String query = "INSERT INTO Product (productId, productName, productCategory, supplierID) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO Product (productId, productName, productCategory, supplierId) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, productId);
@@ -103,7 +103,7 @@ public class ProductDAO {
                 if (resultSet.next()) {
                     String productName = resultSet.getString("productName");
                     String productCategory = resultSet.getString("productCategory");
-                    Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierID"));
+                    Supplier productSupplier = SupplierDAO.getSupplierById(resultSet.getString("supplierId"));
                     return new Product(productId, productName, productCategory, productSupplier);
                 }
             }
@@ -112,8 +112,6 @@ public class ProductDAO {
         }
         return null;
     }
-
-
 
     // get low stock products
     public List<Product> getLowStockProducts(int threshold) throws SQLException {
@@ -131,7 +129,7 @@ public class ProductDAO {
         return lowStockProducts;
     }
 
-    // Update products
+    // Update product
     public static void updateProduct(Product product, String newProductName, String newProductCategory,
             Supplier newProductSupplier) throws SQLException {
         String updateQuery = "UPDATE Product SET productName = ?, productCategory = ?, supplierId = ? WHERE productId = ?";
@@ -195,9 +193,9 @@ public class ProductDAO {
 
     }
 
-        //Find all products with a certain supplierId
-    public static ObservableList<Product> getProductsBySupplierId(String supplierId) throws SQLException{
-        String sql = "SELECT * FROM Product WHERE supplierID = ?";
+    // Find all products with a certain supplierId
+    public static ObservableList<Product> getProductsBySupplierId(String supplierId) throws SQLException {
+        String sql = "SELECT * FROM Product WHERE supplierId = ?";
         ObservableList<Product> products = FXCollections.observableArrayList();
         try (Connection connection = ConnectionHandler.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -206,9 +204,9 @@ public class ProductDAO {
                 while (resultSet.next()) {
                     Product product = mapResultSetToProduct(resultSet);
                     products.add(product);
-                
+
+                }
             }
-        } 
         }
 
         return products;
@@ -225,7 +223,6 @@ public class ProductDAO {
             return 0;
         }
     }
-
 
     // list of all products in a certain warehouse
     public List<Product> getProductsByWarehouse(String warehouseId) throws SQLException {
@@ -249,8 +246,7 @@ public class ProductDAO {
         String productName = resultSet.getString("productName");
         String productCategory = resultSet.getString("productCategory");
 
-        String supplierId = resultSet.getString("supplierID");
-       
+        String supplierId = resultSet.getString("supplierId");
 
         Supplier productSupplier = SupplierDAO.getSupplierById(supplierId);
         return new Product(productId, productName, productCategory, productSupplier);

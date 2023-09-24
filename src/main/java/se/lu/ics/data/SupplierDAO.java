@@ -34,8 +34,8 @@ public class SupplierDAO {
                 ResultSet resultSet = statement.executeQuery()) {
             supplierList.clear();
             while (resultSet.next()) {
-                String supplierId = resultSet.getString("SupplierID");
-                String supplierName = resultSet.getString("SupplierName");
+                String supplierId = resultSet.getString("supplierId");
+                String supplierName = resultSet.getString("supplierName");
                 String supplierEmail = resultSet.getString("supplierEmail"); // Retrieve email with lowercase
                 Supplier supplier = new Supplier(supplierId, supplierName, supplierEmail); // Pass email
                 supplierList.add(supplier);
