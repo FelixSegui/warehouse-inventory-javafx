@@ -94,6 +94,9 @@ public class MainController {
     @FXML
     private TextArea displayWarehouse;
 
+    @FXML 
+    private Label warehouseLabel;
+
     // Product
     @FXML
     private TableView<Product> productTableView;
@@ -158,6 +161,9 @@ public class MainController {
     @FXML
     private TextArea productTextAreaNoP;
 
+    @FXML
+    private Label productLabel;
+
     // Supplier
 
     @FXML
@@ -199,6 +205,9 @@ public class MainController {
     @FXML
     private Label supplierMessageLabel;
 
+    @FXML
+    private Label supplierLabel;
+
     // Stock
     @FXML
     private TableView<Stock> warehouseProductTableView;
@@ -233,16 +242,14 @@ public class MainController {
     @FXML
     private TextArea textAreaDisplayUpdate;
 
-    public ObservableList<String> categoriesList = FXCollections.observableArrayList(
-            "Electronics",
-            "Groceries",
-            "Fashion");
-
     @FXML
     private Button stockButtonSearchStock;
 
     @FXML
     private TextArea stockTextAreaDisplayStock50;
+
+    @FXML
+    private Label stockLabel;
 
     // Metadata
     @FXML
@@ -252,28 +259,30 @@ public class MainController {
     private TextArea metaNamesOfAllTables;
 
     @FXML
-    private Button buttonmetadataButtonNamesOfPrimarykeys;
+    private Button buttonMetaDataButtonNamesOfPrimarykeys;
 
     @FXML
     private TextArea metaNamesOfAllPrimaryKeys;
 
     @FXML
-    private Button buttonmetaNamesOfAllForeignKeys;
+    private Button buttonMetaDataNamesOfAllForeignKeys;
 
     @FXML
     private TextArea metaNamesOfAllForeignKeys;
 
     @FXML
-    private Button buttonmetadataButtonNamesOfColumnsInProduct;
+    private Button buttonMetaDataNamesOfColumnsInProduct;
 
     @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
 
     @FXML
-    private Button buttonmetadataButtonHigestColumn;
+    private Button buttonMetaDataHigestColumn;
 
     @FXML
     private TextArea metaTextFieldHigestNumber;
+
+
 
     // Excel
     @FXML
@@ -295,9 +304,9 @@ public class MainController {
 
         // populate comboboxes in Product tab
         ObservableList<String> categories = FXCollections.observableArrayList(
-                "Electronics",
-                "Fashion",
-                "Groceries");
+                "Chargers",
+                "Laptops",
+                "Phone Cases");
 
         productComboBoxCategory.setItems(categories);
 
@@ -809,7 +818,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
+    private void buttonMetaDataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
@@ -822,7 +831,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
+    private void buttonMetaDataNamesOfAllForeignKeys_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
@@ -835,7 +844,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
+    private void buttonMetaDataNamesOfColumnsInProduct_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
@@ -848,7 +857,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonHigestColumn_OnClick(ActionEvent event) {
+    private void buttonMetaDataHigestColumn_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
