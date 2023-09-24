@@ -247,25 +247,25 @@ public class MainController {
     private TextArea metaNamesOfAllTables;
 
     @FXML
-    private Button buttonmetadataButtonNamesOfPrimarykeys;
+    private Button buttonMetaDataButtonNamesOfPrimarykeys;
 
     @FXML
     private TextArea metaNamesOfAllPrimaryKeys;
 
     @FXML
-    private Button buttonmetaNamesOfAllForeignKeys;
+    private Button buttonMetaDataNamesOfAllForeignKeys;
 
     @FXML
     private TextArea metaNamesOfAllForeignKeys;
 
     @FXML
-    private Button buttonmetadataButtonNamesOfColumnsInProduct;
+    private Button buttonMetaDataNamesOfColumnsInProduct;
 
     @FXML
     private TextArea metaNamesOfAllColumnsInProduct;
 
     @FXML
-    private Button buttonmetadataButtonHigestColumn;
+    private Button buttonMetaDataHigestColumn;
 
     @FXML
     private TextArea metaTextFieldHigestNumber;
@@ -805,7 +805,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
+    private void buttonMetaDataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
@@ -818,7 +818,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetaNamesOfAllForeignKeys_OnClick(ActionEvent event) {
+    private void buttonMetaDataNamesOfAllForeignKeys_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
@@ -831,7 +831,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonNamesOfColumnsInProduct_OnClick(ActionEvent event) {
+    private void buttonMetaDataNamesOfColumnsInProduct_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
@@ -844,7 +844,7 @@ public class MainController {
     }
 
     @FXML
-    private void buttonmetadataButtonHigestColumn_OnClick(ActionEvent event) {
+    private void buttonMetaDataHigestColumn_OnClick(ActionEvent event) {
         // Assuming you have an established database connection
         // Create a WarehouseDAO instance and fetch table names
         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
