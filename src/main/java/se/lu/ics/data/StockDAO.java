@@ -141,6 +141,27 @@ public class StockDAO {
 
     }
 
+    //Write a method that returns the total stock for one product
+    public static int getTotalStockForOneProduct(String productId) {
+        String query = "SELECT SUM(stock) AS total_stock FROM Stock WHERE productId = ?";
+        int totalStock = 0;
+    
+        try (Connection connection = ConnectionHandler.getConnection()) {
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, productId);
+            ResultSet resultSet = statement.executeQuery();
+    
+            while (resultSet.next()) {
+                totalStock = resultSet.getInt("total_stock");
+            }
+    
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    
+        return totalStock;
+    }
+
     // Other methods...
 
     public static ObservableList<Stock> getStockList() {
