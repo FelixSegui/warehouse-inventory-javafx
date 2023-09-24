@@ -564,13 +564,19 @@ public class MainController {
         Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
-        if (selectedSupplier != null)
-            ;
+        if (selectedSupplier != null) {
 
-        String supplierId = selectedSupplier.getSupplierId();
-        SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
-        SupplierDAO.updateSupplierListFromDB();
-        supplierTableView.setItems(SupplierDAO.getSupplierList());
+            String supplierId = selectedSupplier.getSupplierId();
+            SupplierDAO.deleteSupplier(supplierId); // Call the deleteProduct method in ProductDAO
+            SupplierDAO.updateSupplierListFromDB();
+            supplierTableView.setItems(SupplierDAO.getSupplierList());
+        }
+        ProductDAO.updateProductListFromDB();
+        productTableView.setItems(ProductDAO.getProductList());
+        StockDAO.updateProductAndWarehouseListsFromDB();
+        warehouseProductTableView.setItems(StockDAO.getStockList());
+
+
     }
 
     // Display supplier using supplierId
