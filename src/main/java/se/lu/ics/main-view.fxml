@@ -68,8 +68,10 @@
                            </columnResizePolicy>
                         </TableView>
                         <Button fx:id="productButtonSearchCategory" layoutX="269.0" layoutY="46.0" mnemonicParsing="false" onAction="#productButtonSearchCategory_OnClick" text="Confirm" />
-                        <TextArea fx:id="productInformationById" layoutX="15.0" layoutY="82.0" prefHeight="97.0" prefWidth="168.0" />
-                        <Text layoutX="14.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Display Product By:" />
+                        <TextArea fx:id="productInformationById" layoutX="14.0" layoutY="113.0" prefHeight="133.0" prefWidth="168.0" />
+                        <Text layoutX="14.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Display Product By:" />
+                        <ComboBox fx:id="productComboBoxProductId" layoutX="23.0" layoutY="47.0" prefWidth="150.0" promptText="ProductId" />
+                        <Button fx:id="productButtonShowId" layoutX="23.0" layoutY="81.0" mnemonicParsing="false" onAction="#buttonProductId_OnClick" text="Confirm" />
                      </children>
                      <effect>
                         <ColorAdjust contrast="-0.05" hue="-0.26" saturation="-0.14" />
@@ -169,7 +171,10 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
-                  <TextArea fx:id="TextAreaSupplierId" layoutX="494.0" layoutY="386.0" prefHeight="181.0" prefWidth="296.0" />
+                  <TextArea fx:id="TextAreaSupplierId" layoutX="494.0" layoutY="437.0" prefHeight="130.0" prefWidth="296.0" />
+                  <ComboBox fx:id="supplierComboBoxSupplierId" layoutX="494.0" layoutY="397.0" prefWidth="150.0" promptText="Choose supplier Id:" />
+                  <Text layoutX="496.0" layoutY="386.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Display supplier by Id ;" />
+                  <Button fx:id="supplierButtonShowId" layoutX="662.0" layoutY="398.0" mnemonicParsing="false" onAction="#buttonSupplierId_OnClick" text="Confirm" />
                </children>
                <effect>
                   <ColorAdjust brightness="0.1" contrast="-0.03" hue="-0.28" saturation="-0.09" />
