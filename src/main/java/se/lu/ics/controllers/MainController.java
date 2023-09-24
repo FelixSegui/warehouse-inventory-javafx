@@ -402,6 +402,7 @@ public class MainController {
                     // Update the TableView for displaying products
                     warehouseTableViewShowProducts.refresh();
                     warehouseTableViewShowProducts.setItems(StockDAO.getProductsByWarehouseId(warehouseId));
+
                 } catch (Exception e) {
                     // Handle the exception appropriately (e.g., show an error message)
                     e.printStackTrace();

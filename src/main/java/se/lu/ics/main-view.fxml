@@ -114,10 +114,11 @@
                         <ColorAdjust contrast="-0.05" />
                      </effect>
                   </TableView>
-                  <TableView fx:id="warehouseTableViewShowProducts" layoutX="507.0" layoutY="19.0" prefHeight="380.0" prefWidth="282.0">
+                  <TableView fx:id="warehouseTableViewShowProducts" layoutX="508.0" layoutY="17.0" prefHeight="380.0" prefWidth="282.0">
                     <columns>
                       <TableColumn fx:id="warehouseTableColumnProductId" prefWidth="75.0" text="Product Id" />
-                      <TableColumn fx:id="warehouseTableColumnProductName" prefWidth="75.0" text="Product name" />
+                      <TableColumn fx:id="warehouseTableColumnProductName" prefWidth="141.0" text="Product name" />
+                        <TableColumn fx:id="warehouseTableColumnStock" prefWidth="75.0" text="Stock" />
                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
