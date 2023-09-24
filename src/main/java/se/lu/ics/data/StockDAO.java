@@ -117,6 +117,19 @@ public class StockDAO {
         }
     }
 
+    public static ObservableList<Product> getProductsByWarehouseId(String warehouseId) {
+        ObservableList<Product> products = FXCollections.observableArrayList();
+    
+        for (Stock stock : StockDAO.getStockList()) {
+            if (stock.getWarehouse().getWarehouseId().equals(warehouseId)) {
+                products.add(stock.getProduct());
+            }
+        }
+    
+        return products;
+    }
+    
+
     // Helper method to find a stock in the in-memory list
     private static Stock findStock(Product product, Warehouse warehouse) {
         for (Stock stock : stocksList) {
