@@ -90,7 +90,7 @@ public class ProductDAO {
         }
     }
 
-    //Find product by productId
+    // Find product by productId
     public static Product getProductNameById(String productId) throws SQLException {
         String sql = "SELECT * FROM Product WHERE productId = ?";
 
@@ -130,18 +130,19 @@ public class ProductDAO {
     }
 
     // Update products
-    public static void updateProduct(Product product, String newProductName, String newProductCategory, Supplier newProductSupplier) throws SQLException {
+    public static void updateProduct(Product product, String newProductName, String newProductCategory,
+            Supplier newProductSupplier) throws SQLException {
         String updateQuery = "UPDATE Product SET productName = ?, productCategory = ?, supplierId = ? WHERE productId = ?";
-        
+
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
             updateStatement.setString(1, newProductName);
             updateStatement.setString(2, newProductCategory);
             updateStatement.setString(3, newProductSupplier.getSupplierId());
             updateStatement.setString(4, product.getProductId());
-            
+
             int rowsUpdated = updateStatement.executeUpdate();
-            
+
             if (rowsUpdated > 0) {
                 // Update was successful, update the in-memory product's data
                 product.setProductName(newProductName);
@@ -174,7 +175,7 @@ public class ProductDAO {
 
     // list for products by a certain category
     public static ObservableList<Product> getProductsByCategory(String productCategory) throws SQLException {
-        ObservableList <Product> products = FXCollections.observableArrayList();
+        ObservableList<Product> products = FXCollections.observableArrayList();
         String sql = "SELECT * FROM Product WHERE productCategory = ?";
         try (Connection connection = ConnectionHandler.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -252,10 +253,9 @@ public class ProductDAO {
     }
 
     public static String generateProductId() {
-        // You can use UUID.randomUUID() to generate a random UUID and then extract a
-        // portion of it as the product ID.
+
         UUID uuid = UUID.randomUUID();
-        String productId = "PROD_" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
+        String productId = "P" + uuid.toString().substring(0, 4); // Assuming you want an 8-character product ID
 
         return productId;
     }
@@ -264,53 +264,46 @@ public class ProductDAO {
         return productList;
     }
 
+    // Amount of products within the system
+    public static String getAmountOfProducts() {
+        String sql = "SELECT COUNT(*) AS total_count FROM Product";
+        String totalCount = "0"; // Default value in case of an error
 
-//Amount of products within the system
-public static String getAmountOfProducts() { 
-    String sql = "SELECT COUNT(*) AS total_count FROM Product";
-    String totalCount = "0";  // Default value in case of an error
-
-    try (Connection connection = ConnectionHandler.getConnection();
-         PreparedStatement statement = connection.prepareStatement(sql);
-         ResultSet resultSet = statement.executeQuery()) {
-        if (resultSet.next()) {
-            totalCount = resultSet.getString("total_count");
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery()) {
+            if (resultSet.next()) {
+                totalCount = resultSet.getString("total_count");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-    } catch (SQLException e) {
-        e.printStackTrace();
+
+        return totalCount;
     }
 
-    return totalCount;
-}
+    // Amount of products with stock below 50
+    public static List<String> getProductsBelow50() {
+        String sql = "SELECT p.productId, p.productName, s.stock, s.warehouseId FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
+        List<String> productsList = new ArrayList<>();
 
+        try (Connection connection = ConnectionHandler.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                String productId = resultSet.getString("productId");
+                String productName = resultSet.getString("productName");
+                String stock = resultSet.getString("stock");
+                String warehouseId = resultSet.getString("warehouseId");
 
-//Amount of products with stock below 50
-public static List<String> getProductsBelow50() {
-    String sql = "SELECT p.productId, p.productName, s.stock, s.warehouseId FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
-    List<String> productsList = new ArrayList<>();
-
-    try (Connection connection = ConnectionHandler.getConnection();
-         PreparedStatement statement = connection.prepareStatement(sql);
-         ResultSet resultSet = statement.executeQuery()) {
-        while (resultSet.next()) {
-            String productId = resultSet.getString("productId");
-            String productName = resultSet.getString("productName");
-            String stock = resultSet.getString("stock");
-            String warehouseId = resultSet.getString("warehouseId");
-            
-            String productInfo = productId + ", " + productName + ", " + stock+ ", " + warehouseId;
-            productsList.add(productInfo);
+                String productInfo = productId + ", " + productName + ", " + stock + ", " + warehouseId;
+                productsList.add(productInfo);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-    } catch (SQLException e) {
-        e.printStackTrace();
+
+        return productsList;
     }
-
-    return productsList;
-}
-
-
-
-
-
 
 }

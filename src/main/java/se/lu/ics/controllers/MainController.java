@@ -407,15 +407,17 @@ public class MainController {
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
-        if (selectedProduct != null)
-            ;
+        if (selectedProduct != null) {
 
-        String productId = selectedProduct.getProductId();
-        ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
-        ProductDAO.updateProductListFromDB();
-        productTableView.setItems(ProductDAO.getProductList());
-        // Uppdates the count of product list when a new product is added
-        productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+            String productId = selectedProduct.getProductId();
+            ProductDAO.deleteProduct(productId); // Call the deleteProduct method in ProductDAO
+            ProductDAO.updateProductListFromDB();
+            productTableView.setItems(ProductDAO.getProductList());
+            // Uppdates the count of product list when a new product is added
+            productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+        }
+        StockDAO.updateProductAndWarehouseListsFromDB();
+        warehouseProductTableView.setItems(StockDAO.getStockList());
 
     }
 
@@ -636,9 +638,7 @@ public class MainController {
         try {
 
             if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-                // Display an error message or take appropriate action to inform the user.
-                // For example, showing a dialog or setting an error label.
-                // System.out.println("Please fill in all fields.");
+
                 textAreaDisplayStock.setText("Please fill in all fields.");
 
             } else {

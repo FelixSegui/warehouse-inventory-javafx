@@ -65,10 +65,9 @@ public class SupplierDAO {
     }
 
     public static String generateSupplierId() {
-        // You can use UUID.randomUUID() to generate a random UUID and then extract a
-        // portion of it as the supplier ID.
+     
         UUID uuid = UUID.randomUUID();
-        String supplierId = "SUP_" + uuid.toString().substring(0, 4); // Assuming you want a 4-character supplier ID
+        String supplierId = "S" + uuid.toString().substring(0, 4); 
 
         return supplierId;
     }
