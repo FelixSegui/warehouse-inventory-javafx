@@ -106,9 +106,9 @@ public static List<String> getColumnNamesForHighest() {
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 String tableName = resultSet.getString("TABLE_NAME");
-                 String NumberOfRows = resultSet.getString("NUmberOfRows");
+                 String numberOfRows = resultSet.getString("NUmberOfRows");
                 tableNames.add(tableName);
-                tableNames.add(NumberOfRows);
+                tableNames.add(numberOfRows);
             }
         } catch (SQLException e) {
             e.printStackTrace();
