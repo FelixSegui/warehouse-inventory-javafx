@@ -47,7 +47,7 @@ public class SupplierDAO {
         }
     }
 
-    public static void createSupplier(String supplierId, String supplierName, String supplierEmail) {
+    public static void createSupplier(String supplierId, String supplierName, String supplierEmail) throws SQLException{
         String query = "INSERT INTO Supplier (supplierId, supplierName, supplierEmail) VALUES (?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
 
@@ -82,7 +82,7 @@ public class SupplierDAO {
         return supplierId;
     }
 
-    public static void updateSupplier(Supplier supplier, String newSupplierName, String newSupplierEmail) {
+    public static void updateSupplier(Supplier supplier, String newSupplierName, String newSupplierEmail) throws SQLException{
         String query = "UPDATE Supplier SET supplierName = ?, supplierEmail = ? WHERE supplierId = ?";
 
         try (Connection connection = ConnectionHandler.getConnection();
@@ -104,7 +104,7 @@ public class SupplierDAO {
         }
     }
 
-    public static void deleteSupplier(String supplierId) {
+    public static void deleteSupplier(String supplierId) throws SQLException{
         String query = "DELETE FROM Supplier WHERE supplierId = ?";
 
         try (Connection connection = ConnectionHandler.getConnection();

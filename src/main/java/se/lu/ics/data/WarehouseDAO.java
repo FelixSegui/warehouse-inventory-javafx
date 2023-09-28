@@ -49,7 +49,7 @@ public class WarehouseDAO {
     }
 
     // Create Warehouse
-    public static void createWarehouse(String warehouseId, String warehouseName, int MaxCapacity, String address) {
+    public static void createWarehouse(String warehouseId, String warehouseName, int MaxCapacity, String address) throws SQLException{
         String query = "INSERT INTO Warehouse (warehouseId, warehouseName, warehouseMaxCapacity, warehouseLocation) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
