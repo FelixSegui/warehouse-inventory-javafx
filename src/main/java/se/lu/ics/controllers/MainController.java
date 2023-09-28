@@ -310,7 +310,7 @@ public class MainController {
 
         productComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-        
+
         supplierComboBoxSupplierId.setItems(SupplierDAO.getSupplierList().stream().map(Supplier::getSupplierId)
                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
 
@@ -470,21 +470,31 @@ public class MainController {
 
         if (productName.isEmpty() || productCategory.isEmpty()) {
 
+            productLabel.setText("Please fill in all fields.");
+
         } else {
             try {
                 // Generate a UUID-based product ID
                 String productId = ProductDAO.generateProductId();
-
 
                 ProductDAO.createProduct(productId, productName, productCategory, productSupplier);
 
                 // Uppdates the count of product list when a new product is added
                 productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
 
-    
                 warehouseComboBoxProductId.setItems(ProductDAO.getProductList().stream().map(Product::getProductId)
                         .collect(Collectors.toCollection(FXCollections::observableArrayList)));
-            } catch (Exception e) {
+            } catch (SQLException e) {
+
+                if (e.getErrorCode() == 0) {
+                    productLabel.setText("No connection to database, check internet connection");
+                } else {
+                    productLabel.setText("Error: " + e.getMessage());
+                }
+
+            }
+
+            catch (Exception e) {
                 e.printStackTrace();
             }
             productTableView.refresh();
@@ -495,25 +505,30 @@ public class MainController {
     // Delete product
     @FXML
     private void productButtonDelete_OnClick() {
-
         Product selectedProduct = productTableView.getSelectionModel().getSelectedItem();
 
         if (selectedProduct != null) {
-
-            String productId = selectedProduct.getProductId();
-            ProductDAO.deleteProduct(productId);
-            ProductDAO.updateProductListFromDB();
-            productTableView.setItems(ProductDAO.getProductList());
-            // Uppdates the count of product list when a new product is added
-            productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
-            textAreaDisplayProductUpdate.setText(productId + " has been deleted.");
+            try {
+                String productId = selectedProduct.getProductId();
+                ProductDAO.deleteProduct(productId);
+                ProductDAO.updateProductListFromDB();
+                productTableView.setItems(ProductDAO.getProductList());
+                // Updates the count of product list when a new product is added
+                productTextAreaNoP.setText("Amount of products:" + " " + ProductDAO.getAmountOfProducts());
+                textAreaDisplayProductUpdate.setText(productId + " has been deleted.");
+            } catch (SQLException e) {
+                if (e.getErrorCode() == 0) {
+                    productLabel.setText("No connection to database, check internet connection");
+                } else {
+                    productLabel.setText("Error: " + e.getMessage());
+                }
+            }
         } else {
             textAreaDisplayProductUpdate.setText("Please select a product from the table.");
-
         }
+
         StockDAO.updateProductAndWarehouseListsFromDB();
         warehouseProductTableView.setItems(StockDAO.getStockList());
-
     }
 
     // Display product using category
@@ -582,8 +597,15 @@ public class MainController {
                     ProductDAO.updateProductListFromDB();
                     productTableView.refresh();
                 }
+
             } else {
                 textAreaDisplayProductUpdate.setText("Please select a product from the table.");
+            }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                productLabel.setText("No connection to database, check internet connection");
+            } else {
+                productLabel.setText("Error: " + e.getMessage());
             }
         } catch (Exception e) {
             textAreaDisplayProductUpdate.setText("Error: " + e.getMessage());
@@ -602,30 +624,30 @@ public class MainController {
 
         // Check if any of the fields are empty
         if (warehouseName.isEmpty() || warehouseMaxCapacityStr.isEmpty() || address.isEmpty()) {
-
             warehouseLabel.setText("Please fill in all fields.");
-            // chech if warehouse exceed capacity
-        } else if (Integer.parseInt(warehouseMaxCapacityStr) < 0) {
+        } else if (Integer.parseInt(warehouseMaxCapacityStr) < 0) { // Check if warehouse exceeds capacity
             warehouseLabel.setText("Warehouse capacity can not be negative.");
-
         } else {
             try {
                 // Generate a UUID-based product ID
                 String warehouseId = WarehouseDAO.generateWarehouseId();
                 int warehouseMaxCapacity = Integer.parseInt(warehouseMaxCapacityStr);
+
                 // Call the createWarehouse method with the address parameter
                 WarehouseDAO.createWarehouse(warehouseId, warehouseName, warehouseMaxCapacity, address);
-
                 warehouseComboBoxWarehouseId
                         .setItems(WarehouseDAO.getWarehouseList().stream().map(Warehouse::getWarehouseId)
                                 .collect(Collectors.toCollection(FXCollections::observableArrayList)));
                 warehouseLabel.setText("Warehouse created successfully.");
-
+            } catch (SQLException e) {
+                if (e.getErrorCode() == 0) {
+                    warehouseLabel.setText("No connection to database, check internet connection");
+                } else {
+                    warehouseLabel.setText("Error: " + e.getMessage());
+                }
             } catch (Exception e) {
-                warehouseLabel.setText("Error: " + e.getMessage());
+                e.printStackTrace();
             }
-            warehouseTableView.refresh();
-            WarehouseDAO.updateWarehouseListFromDB();
         }
     }
 
@@ -650,21 +672,27 @@ public class MainController {
                 SupplierDAO.updateSupplierListFromDB();
 
                 supplierMessageLabel.setText(supplierName + " has been added.");
-            } catch (Exception e) {
+            } catch (SQLException e) {
+                if (e.getErrorCode() == 0) {
+                    supplierMessageLabel.setText("No connection to database, check internet connection");
+                } else {
+                    supplierMessageLabel.setText("Error: " + e.getMessage());
+                }
+            }
+
+            catch (Exception e) {
                 supplierMessageLabel.setText("An error occurred, contact it: " + e.getMessage());
             }
         }
     }
-
-    // Delete Supplier
-    @FXML
-    private void supplierButtonDelete_OnClick() {
-
+// Delete Supplier
+@FXML
+private void supplierButtonDelete_OnClick() {
+    try {
         Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
 
         // Check if a product is selected
         if (selectedSupplier != null) {
-
             String supplierId = selectedSupplier.getSupplierId();
             SupplierDAO.deleteSupplier(supplierId);
             SupplierDAO.updateSupplierListFromDB();
@@ -672,12 +700,23 @@ public class MainController {
         } else {
             supplierMessageLabel.setText("Please select a supplier from the table.");
         }
+
         ProductDAO.updateProductListFromDB();
         productTableView.setItems(ProductDAO.getProductList());
         StockDAO.updateProductAndWarehouseListsFromDB();
         warehouseProductTableView.setItems(StockDAO.getStockList());
-
+    } catch (SQLException e) {
+        if (e.getErrorCode() == 0) {
+            supplierMessageLabel.setText("No connection to database, check internet connection");
+        } else {
+            supplierMessageLabel.setText("Error: " + e.getMessage());
+        }
+    } catch (Exception e) {
+        supplierMessageLabel.setText("Error: " + e.getMessage());
+        e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
     }
+}
+
 
     // Update Supplier
     public void buttonUpdateSupplier_OnClick() {
@@ -702,10 +741,18 @@ public class MainController {
             } else {
                 supplierMessageLabel.setText("Please select a supplier from the table.");
             }
-        } catch (Exception e) {
+        } catch (SQLException e) {
+        if (e.getErrorCode() == 0) {
+            supplierMessageLabel.setText("No connection to database, check internet connection");
+        } else {
             supplierMessageLabel.setText("Error: " + e.getMessage());
-            e.printStackTrace();
         }
+    } catch (Exception e) {
+        supplierMessageLabel.setText("Error: " + e.getMessage());
+        e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
+    }
+
+    
     }
 
     public void buttonSupplierId_OnClick() {

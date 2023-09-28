@@ -67,7 +67,7 @@ public class ProductDAO {
 
     // Create new product
     public static void createProduct(String productId, String productName, String productCategory,
-            Supplier productSupplier) {
+            Supplier productSupplier) throws SQLException{
         String query = "INSERT INTO Product (productId, productName, productCategory, supplierId) VALUES (?, ?, ?, ?)";
         try (Connection connection = ConnectionHandler.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(query);
@@ -85,8 +85,7 @@ public class ProductDAO {
 
             }
         } catch (SQLException e) {
-            // Handle the exception (log or throw)
-            e.printStackTrace();
+       System.out.println("Error: " + "could not reach the database, control the internet connection");
         }
     }
 
@@ -154,7 +153,7 @@ public class ProductDAO {
         }
     }
 
-    public static void deleteProduct(String productId) {
+    public static void deleteProduct(String productId) throws SQLException{
         String query = "DELETE FROM Product WHERE productId = ?";
 
         try (Connection connection = ConnectionHandler.getConnection();
