@@ -282,7 +282,7 @@ public class ProductDAO {
     }
 
     // Amount of products with stock below 50
-    public static List<String> getProductsBelow50() {
+    public static List<String> getProductsBelow50() throws SQLException {
         String sql = "SELECT p.productId, p.productName, s.stock, s.warehouseId FROM Product p JOIN Stock s ON p.productId = s.productId WHERE s.stock < 50";
         List<String> productsList = new ArrayList<>();
 
