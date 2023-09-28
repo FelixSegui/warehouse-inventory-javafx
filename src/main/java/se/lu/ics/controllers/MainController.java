@@ -570,8 +570,17 @@ public class MainController {
                 productInformationById.setText("Please select a product ID.");
             }
         } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
+
+            if (e.getErrorCode() == 0) {
+                productLabel.setText("No connection to database, check internet connection");
+            } else {
+                productLabel.setText("Error: " + e.getMessage());
+            }
+
+        }
+
+        catch (Exception e) {
+            e.printStackTrace();
         }
 
     }
@@ -685,38 +694,38 @@ public class MainController {
             }
         }
     }
-// Delete Supplier
-@FXML
-private void supplierButtonDelete_OnClick() {
-    try {
-        Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
 
-        // Check if a product is selected
-        if (selectedSupplier != null) {
-            String supplierId = selectedSupplier.getSupplierId();
-            SupplierDAO.deleteSupplier(supplierId);
-            SupplierDAO.updateSupplierListFromDB();
-            supplierTableView.setItems(SupplierDAO.getSupplierList());
-        } else {
-            supplierMessageLabel.setText("Please select a supplier from the table.");
-        }
+    // Delete Supplier
+    @FXML
+    private void supplierButtonDelete_OnClick() {
+        try {
+            Supplier selectedSupplier = supplierTableView.getSelectionModel().getSelectedItem();
 
-        ProductDAO.updateProductListFromDB();
-        productTableView.setItems(ProductDAO.getProductList());
-        StockDAO.updateProductAndWarehouseListsFromDB();
-        warehouseProductTableView.setItems(StockDAO.getStockList());
-    } catch (SQLException e) {
-        if (e.getErrorCode() == 0) {
-            supplierMessageLabel.setText("No connection to database, check internet connection");
-        } else {
+            // Check if a product is selected
+            if (selectedSupplier != null) {
+                String supplierId = selectedSupplier.getSupplierId();
+                SupplierDAO.deleteSupplier(supplierId);
+                SupplierDAO.updateSupplierListFromDB();
+                supplierTableView.setItems(SupplierDAO.getSupplierList());
+            } else {
+                supplierMessageLabel.setText("Please select a supplier from the table.");
+            }
+
+            ProductDAO.updateProductListFromDB();
+            productTableView.setItems(ProductDAO.getProductList());
+            StockDAO.updateProductAndWarehouseListsFromDB();
+            warehouseProductTableView.setItems(StockDAO.getStockList());
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                supplierMessageLabel.setText("No connection to database, check internet connection");
+            } else {
+                supplierMessageLabel.setText("Error: " + e.getMessage());
+            }
+        } catch (Exception e) {
             supplierMessageLabel.setText("Error: " + e.getMessage());
+            e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
         }
-    } catch (Exception e) {
-        supplierMessageLabel.setText("Error: " + e.getMessage());
-        e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
     }
-}
-
 
     // Update Supplier
     public void buttonUpdateSupplier_OnClick() {
@@ -742,17 +751,16 @@ private void supplierButtonDelete_OnClick() {
                 supplierMessageLabel.setText("Please select a supplier from the table.");
             }
         } catch (SQLException e) {
-        if (e.getErrorCode() == 0) {
-            supplierMessageLabel.setText("No connection to database, check internet connection");
-        } else {
+            if (e.getErrorCode() == 0) {
+                supplierMessageLabel.setText("No connection to database, check internet connection");
+            } else {
+                supplierMessageLabel.setText("Error: " + e.getMessage());
+            }
+        } catch (Exception e) {
             supplierMessageLabel.setText("Error: " + e.getMessage());
+            e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
         }
-    } catch (Exception e) {
-        supplierMessageLabel.setText("Error: " + e.getMessage());
-        e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
-    }
 
-    
     }
 
     public void buttonSupplierId_OnClick() {
@@ -766,73 +774,75 @@ private void supplierButtonDelete_OnClick() {
                 // Display an error message in the label or somewhere else
                 textAreaSupplierId.setText("Please select a supplier ID.");
             }
-        } catch (SQLException e) {
-            // Handle the SQLException here, such as logging or displaying an error message.
-            e.printStackTrace(); // You can replace this with appropriate error handling.
-        }
 
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                supplierMessageLabel.setText("No connection to database, check internet connection");
+            } else {
+                supplierMessageLabel.setText("Error: " + e.getMessage());
+            }
+        } catch (Exception e) {
+            supplierMessageLabel.setText("Error: " + e.getMessage());
+            e.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
+        }
     }
     // Buttons stock tab
 
     // Add stock
     @FXML
     public void buttonAddStock_OnClick() {
-
         try {
-
             String productId = warehouseComboBoxProductId.getValue();
             String warehouseId = warehouseComboBoxWarehouseId.getValue();
             String stockLevelString = textFieldAddStock.getText();
-            if (productId != null || warehouseId != null || textFieldAddStock.getText() != null) {
-
-                if (productId == null || warehouseId == null || textFieldAddStock.getText() == null) {
-
+    
+            if (productId != null && warehouseId != null && stockLevelString != null) {
+                if (productId.isEmpty() || warehouseId.isEmpty() || stockLevelString.isEmpty()) {
                     stockTextAreaDisplayStock.setText("Please fill in all fields and comboboxes.");
-
-                }
-
-                else if (Integer.parseInt(stockLevelString) < 0) {
-                    throw new IllegalArgumentException("Stock level cannot be negative.");
-                }
-
-                else {
-
+                } else {
                     int stockLevel = Integer.parseInt(stockLevelString);
-
+    
                     Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
-
                     Product product = ProductDAO.getProductNameById(productId);
-
+    
                     int totalStockInWarehouse = 0;
                     for (Stock stockInWarehouse : StockDAO.getStockList()) {
                         if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
                             totalStockInWarehouse += stockInWarehouse.getStockLevel();
                         }
                     }
+    
                     if (stockLevel + totalStockInWarehouse > warehouse.getWarehouseMaxCapacity()) {
                         throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
                     }
-
+    
                     StockDAO.createStock(product, warehouse, stockLevel);
-
-                    stockTextAreaDisplayStock
-                            .setText("Product with ID " + productId + "has been added to warehouse with ID "
-                                    + warehouseId + " with stock level " + stockLevel);
+    
+                    stockTextAreaDisplayStock.setText("Product with ID " + productId +
+                            " has been added to warehouse with ID " + warehouseId +
+                            " with stock level " + stockLevel);
+    
+                    StockDAO.updateProductAndWarehouseListsFromDB();
                 }
-                StockDAO.updateProductAndWarehouseListsFromDB();
             } else {
-
-                stockTextAreaDisplayStock.setText("Please select a Stock from the table.");
+                stockTextAreaDisplayStock.setText("Please select a Product, Warehouse, and enter a Stock Level.");
             }
-
         } catch (NumberFormatException e) {
             stockTextAreaDisplayStock.setText("Invalid stock level. Please enter a valid number.");
         } catch (IllegalArgumentException e) {
             stockTextAreaDisplayStock.setText("Error: " + e.getMessage());
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                stockTextAreaDisplayStock.setText("No connection to the database, check the internet connection");
+            } else {
+                stockTextAreaDisplayStock.setText("Error: " + e.getMessage());
+            }
         } catch (Exception ex) {
             stockTextAreaDisplayStock.setText("Error adding stock: " + ex.getMessage());
+            ex.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
         }
     }
+    
 
     @FXML
     public void buttonUpdateStock_OnClick() {
@@ -889,32 +899,48 @@ private void supplierButtonDelete_OnClick() {
                 warehouseProductTableView.setItems(StockDAO.getStockList());
 
             } else {
-
                 textAreaDisplayUpdate.setText("Please select a Stock from the table.");
             }
         } catch (NumberFormatException e) {
             textAreaDisplayUpdate.setText("Invalid stock level. Please enter a valid number.");
-
         } catch (IllegalArgumentException e) {
             textAreaDisplayUpdate.setText("Error: " + e.getMessage());
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                textAreaDisplayUpdate.setText("No connection to the database, check the internet connection");
+            } else {
+                textAreaDisplayUpdate.setText("Error: " + e.getMessage());
+            }
         } catch (Exception ex) {
             textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
         }
-
     }
-
     // Search for stock
     @FXML
     private void stockButtonSearchStock_OnClick(ActionEvent event) {
-
-        List<String> tableNames = ProductDAO.getProductsBelow50();
-
-        // Display the SQL query result in the TextArea
-        stockTextAreaDisplayStock.clear();
-        for (String tableName : tableNames) {
-            stockTextAreaDisplayStock.appendText(tableName + "\n");
+        try {
+            List<String> tableNames = ProductDAO.getProductsBelow50();
+    
+            // Display the SQL query result in the TextArea
+            stockTextAreaDisplayStock.clear();
+            for (String tableName : tableNames) {
+                stockTextAreaDisplayStock.appendText(tableName + "\n");
+            }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                textAreaDisplayUpdate.setText("No connection to the database, check the internet connection");
+            } else {
+                textAreaDisplayUpdate.setText("Error: " + e.getMessage());
+            }
         }
     }
+    
+
+    
+    
+    
+    
+    
 
     // Buttons for Metadata tab
     @FXML
