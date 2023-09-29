@@ -795,33 +795,33 @@ public class MainController {
             String productId = warehouseComboBoxProductId.getValue();
             String warehouseId = warehouseComboBoxWarehouseId.getValue();
             String stockLevelString = textFieldAddStock.getText();
-    
+
             if (productId != null && warehouseId != null && stockLevelString != null) {
                 if (productId.isEmpty() || warehouseId.isEmpty() || stockLevelString.isEmpty()) {
                     stockTextAreaDisplayStock.setText("Please fill in all fields and comboboxes.");
                 } else {
                     int stockLevel = Integer.parseInt(stockLevelString);
-    
+
                     Warehouse warehouse = WarehouseDAO.getWarehouseById(warehouseId);
                     Product product = ProductDAO.getProductNameById(productId);
-    
+
                     int totalStockInWarehouse = 0;
                     for (Stock stockInWarehouse : StockDAO.getStockList()) {
                         if (stockInWarehouse.getWarehouse().getWarehouseId().equals(warehouseId)) {
                             totalStockInWarehouse += stockInWarehouse.getStockLevel();
                         }
                     }
-    
+
                     if (stockLevel + totalStockInWarehouse > warehouse.getWarehouseMaxCapacity()) {
                         throw new IllegalArgumentException("Total stock level in the warehouse would exceed capacity.");
                     }
-    
+
                     StockDAO.createStock(product, warehouse, stockLevel);
-    
+
                     stockTextAreaDisplayStock.setText("Product with ID " + productId +
                             " has been added to warehouse with ID " + warehouseId +
                             " with stock level " + stockLevel);
-    
+
                     StockDAO.updateProductAndWarehouseListsFromDB();
                 }
             } else {
@@ -842,7 +842,6 @@ public class MainController {
             ex.printStackTrace(); // Consider replacing this with logging or a more user-friendly error message.
         }
     }
-    
 
     @FXML
     public void buttonUpdateStock_OnClick() {
@@ -915,12 +914,13 @@ public class MainController {
             textAreaDisplayUpdate.setText("An error occurred while updating the product: " + ex.getMessage());
         }
     }
+
     // Search for stock
     @FXML
     private void stockButtonSearchStock_OnClick(ActionEvent event) {
         try {
             List<String> tableNames = ProductDAO.getProductsBelow50();
-    
+
             // Display the SQL query result in the TextArea
             stockTextAreaDisplayStock.clear();
             for (String tableName : tableNames) {
@@ -934,28 +934,30 @@ public class MainController {
             }
         }
     }
-    
-
-    
-    
-    
-    
-    
 
     // Buttons for Metadata tab
     @FXML
     private void buttonMetaDataNamesOfTables_OnClick(ActionEvent event) {
+        try {
 
-        List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
+            List<String> tableNames = MetaDAO.getTableNamesFromInformationSchema();
 
-        metaNamesOfAllTables.clear();
-        for (String tableName : tableNames) {
-            metaNamesOfAllTables.appendText(tableName + "\n");
+            metaNamesOfAllTables.clear();
+            for (String tableName : tableNames) {
+                metaNamesOfAllTables.appendText(tableName + "\n");
+            }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                metaNamesOfAllTables.setText("No connection to the database, check the internet connection");
+            } else {
+                metaNamesOfAllTables.setText("Error: " + e.getMessage());
+            }
         }
     }
 
     @FXML
     private void buttonMetaDataButtonNamesOfPrimarykeys_OnClick(ActionEvent event) {
+        try {
 
         List<String> tableNames = MetaDAO.getPrimaryKeysFromInformationSchema();
 
@@ -963,10 +965,18 @@ public class MainController {
         for (String tableName : tableNames) {
             metaNamesOfAllPrimaryKeys.appendText(tableName + "\n");
         }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                metaNamesOfAllPrimaryKeys.setText("No connection to the database, check the internet connection");
+            } else {
+                metaNamesOfAllPrimaryKeys.setText("Error: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
     private void buttonMetaDataNamesOfAllForeignKeys_OnClick(ActionEvent event) {
+        try {
 
         List<String> tableNames = MetaDAO.getForeignKeysFromInformationSchema();
 
@@ -974,10 +984,18 @@ public class MainController {
         for (String tableName : tableNames) {
             metaNamesOfAllForeignKeys.appendText(tableName + "\n");
         }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                metaNamesOfAllForeignKeys.setText("No connection to the database, check the internet connection");
+            } else {
+                metaNamesOfAllForeignKeys.setText("Error: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
     private void buttonMetaDataNamesOfColumnsInProduct_OnClick(ActionEvent event) {
+        try {
 
         List<String> tableNames = MetaDAO.getColumnNamesForProduct();
 
@@ -985,16 +1003,31 @@ public class MainController {
         for (String tableName : tableNames) {
             metaNamesOfAllColumnsInProduct.appendText(tableName + "\n");
         }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                metaNamesOfAllColumnsInProduct.setText("No connection to the database, check the internet connection");
+            } else {
+                metaNamesOfAllColumnsInProduct.setText("Error: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
     private void buttonMetaDataHigestColumn_OnClick(ActionEvent event) {
+        try {
 
         List<String> tableNames = MetaDAO.getColumnNamesForHighest();
 
         metaTextFieldHigestNumber.clear();
         for (String tableName : tableNames) {
             metaTextFieldHigestNumber.appendText(tableName + "\n");
+        }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 0) {
+                metaTextFieldHigestNumber.setText("No connection to the database, check the internet connection");
+            } else {
+                metaTextFieldHigestNumber.setText("Error: " + e.getMessage());
+            }
         }
     }
 }
