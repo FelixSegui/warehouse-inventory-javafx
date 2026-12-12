@@ -1,0 +1,5 @@
+database.server.name = YOUR_SQL_SERVER
+database.server.port = 1433
+database.name = YOUR_DATABASE
+database.user.name = YOUR_USER
+database.user.password = YOUR_PASSWORD
